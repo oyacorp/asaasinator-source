@@ -1,0 +1,6 @@
+#!/bin/sh
+# Kiosk account (Alpine uses the built-in tc user).
+set -eu
+if ! id tc >/dev/null 2>&1; then
+  useradd -m -s /bin/bash tc
+fi

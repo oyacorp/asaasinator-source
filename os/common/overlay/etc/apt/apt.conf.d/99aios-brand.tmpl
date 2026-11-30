@@ -1,0 +1,2 @@
+// Debian: re-apply AI/OS branding after every dpkg run.
+DPkg::Post-Invoke { "if [ -x /usr/local/bin/aios-brand ]; then /usr/local/bin/aios-brand debian; fi"; };

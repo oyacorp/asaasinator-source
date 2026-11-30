@@ -1,0 +1,22 @@
+{
+  "format": "asaasinator-app",
+  "version": 1,
+  "exportedAt": "2026-11-28T16:00:00.0000000Z",
+  "name": "iss-tracker",
+  "tier": "free",
+  "manifest": {
+    "appId": "iss-tracker",
+    "appName": "ISS Tracker",
+    "theme": "midnight",
+    "dataSource": {
+      "type": "JSON_API",
+      "url": "https://api.wheretheiss.at/v1/satellites/25544",
+      "selectorOrRegex": ""
+    },
+    "ui": {
+      "html": "<div id='app-root'><h2>Where is the ISS?</h2><p class='sub'>Live position of the International Space Station. Press Refresh data to update.</p><div class='map'></div><div class='stats'></div></div>",
+      "css": "#app-root{box-sizing:border-box;min-height:100%;padding:20px;background:var(--panel,#ffffff);color:var(--text,#202124);font-family:var(--font,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif)}#app-root *{box-sizing:border-box}#app-root h2{margin:0 0 4px;font-size:20px}#app-root .sub{margin:0 0 16px;font-size:13px;color:var(--muted,#5f6368)}#app-root .card{background:var(--panel-2,#f8f9fb);border:1px solid var(--border,#d9dee6);border-radius:12px;padding:14px}#app-root button{border:0;border-radius:9px;padding:9px 14px;font-weight:600;font-size:13px;font-family:inherit;cursor:pointer;background:var(--accent,#1a73e8);color:#fff}#app-root button.ghost{background:transparent;color:var(--accent,#1a73e8);border:1px solid var(--border,#d9dee6)}#app-root a{color:var(--accent,#1a73e8)}#app-root .map{margin-bottom:14px;border-radius:12px;overflow:hidden;border:1px solid var(--border,#d9dee6)}#app-root .map svg{display:block;width:100%;height:auto;background:#0b1d33}#app-root .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}#app-root .stat .k{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted,#5f6368)}#app-root .stat .v{font-size:20px;font-weight:700;margin-top:4px}",
+      "js": "function rootOf(ctx) {\n  var c = ctx.container;\n  return (c.querySelector && c.querySelector('#app-root')) || c;\n}\n\nfunction fmtCoord(v, pos, neg) {\n  return Math.abs(v).toFixed(2) + '\\u00b0 ' + (v >= 0 ? pos : neg);\n}\nfunction renderData(data, ctx) {\n  var root = rootOf(ctx);\n  var lat = Number(data && data.latitude), lon = Number(data && data.longitude);\n  if (!isFinite(lat) || !isFinite(lon)) { onError(new Error('Unexpected response'), ctx); return; }\n  // Equirectangular map: x = lon + 180, y = 90 - lat, on a 360 x 180 canvas.\n  var x = lon + 180, y = 90 - lat, grid = '';\n  for (var gx = 0; gx <= 360; gx += 30) grid += '<line x1=\"' + gx + '\" y1=\"0\" x2=\"' + gx + '\" y2=\"180\" />';\n  for (var gy = 0; gy <= 180; gy += 30) grid += '<line x1=\"0\" y1=\"' + gy + '\" x2=\"360\" y2=\"' + gy + '\" />';\n  root.querySelector('.map').innerHTML =\n    '<svg viewBox=\"0 0 360 180\" role=\"img\" aria-label=\"ISS position on a world grid\">' +\n    '<g stroke=\"#1d3a5c\" stroke-width=\"0.5\">' + grid + '</g>' +\n    '<line x1=\"0\" y1=\"90\" x2=\"360\" y2=\"90\" stroke=\"#2f5a8a\" stroke-width=\"0.8\" />' +\n    '<circle cx=\"' + x + '\" cy=\"' + y + '\" r=\"9\" fill=\"#ff6b6b\" fill-opacity=\"0.25\" />' +\n    '<circle cx=\"' + x + '\" cy=\"' + y + '\" r=\"3.5\" fill=\"#ff6b6b\" />' +\n    '</svg>';\n  var stats = [\n    ['Latitude', fmtCoord(lat, 'N', 'S')],\n    ['Longitude', fmtCoord(lon, 'E', 'W')],\n    ['Altitude', Math.round(Number(data.altitude)) + ' km'],\n    ['Speed', Math.round(Number(data.velocity)).toLocaleString() + ' km/h'],\n    ['Sunlight', String(data.visibility || 'unknown')],\n    ['Updated', data.timestamp ? new Date(Number(data.timestamp) * 1000).toLocaleTimeString() : '-']\n  ];\n  root.querySelector('.stats').innerHTML = stats.map(function (s) {\n    return '<div class=\"card stat\"><div class=\"k\">' + ctx.escape(s[0]) + '</div><div class=\"v\">' + ctx.escape(s[1]) + '</div></div>';\n  }).join('');\n}\nfunction onError(err, ctx) {\n  rootOf(ctx).querySelector('.stats').innerHTML =\n    '<div class=\"card\">Could not reach the ISS API: ' + ctx.escape(err && err.message ? err.message : err) + '</div>';\n}\n"
+    }
+  }
+}

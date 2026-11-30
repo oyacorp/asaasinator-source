@@ -1,0 +1,22 @@
+{
+  "format": "asaasinator-app",
+  "version": 1,
+  "exportedAt": "2026-11-23T17:08:51.1018765Z",
+  "name": "hn-reader",
+  "tier": "free",
+  "manifest": {
+    "appId": "list",
+    "appName": "Searchable List",
+    "theme": "nord",
+    "dataSource": {
+      "type": "JSON_API",
+      "url": "https://hacker-news.firebaseio.com/v0/topstories.json",
+      "selectorOrRegex": ""
+    },
+    "ui": {
+      "html": "\u003Cdiv id=\u0027app-root\u0027\u003E\u003Cinput id=\u0027f\u0027 placeholder=\u0027Filter items\u2026\u0027\u003E\u003Cdiv class=\u0027items\u0027\u003E\u003C/div\u003E\u003C/div\u003E",
+      "css": "#app-root{padding:16px}#app-root input{width:100%;padding:9px;border:1px solid var(--border);border-radius:8px;margin-bottom:10px}#app-root .item{padding:8px 10px;border-bottom:1px solid var(--border)}",
+      "js": "function renderData(data, ctx) {\n  var list = Array.isArray(data) ? data : [];\n  var f = ctx.container.querySelector(\u0027#f\u0027), box = ctx.container.querySelector(\u0027.items\u0027);\n  function draw(){ box.innerHTML = list.filter(function(v){return String(v).indexOf(f.value)\u003E=0;})\n    .slice(0,50).map(function(v){return \u0027\u003Cdiv class=\u0022item\u0022\u003E\u0027\u002Bctx.escape(String(v))\u002B\u0027\u003C/div\u003E\u0027;}).join(\u0027\u0027); }\n  f.oninput = draw; draw();\n}"
+    }
+  }
+}

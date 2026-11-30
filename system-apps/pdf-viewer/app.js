@@ -1,0 +1,2 @@
+function mount(ctx){var r=ctx.container.querySelector&&ctx.container.querySelector('#app-root')||ctx.container,p=r.querySelector('#p'),m=r.querySelector('#msg');
+r.querySelector('#go').addEventListener('click',function(){ctx.post('sysCall',{op:'pdfOpen',path:p.value.trim()}).then(function(x){m.textContent=x&&x.success===false?x.error:'PDF opened';});});}
