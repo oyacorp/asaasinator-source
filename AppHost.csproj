@@ -1,0 +1,59 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <RootNamespace>asaasinator</RootNamespace>
+    <AssemblyName>AppHost</AssemblyName>
+    <ApplicationIcon>assets/asaasinator.ico</ApplicationIcon>
+    <Version>1.0.0</Version>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+    <InformationalVersion>1.0.0</InformationalVersion>
+    <SiteConfigText>$([System.IO.File]::ReadAllText('$(MSBuildProjectDirectory)/config/site.json'))</SiteConfigText>
+    <ShowRepoLink>$([System.Text.RegularExpressions.Regex]::IsMatch($(SiteConfigText), 'SHOW_REPO_LINK.{0,20}true'))</ShowRepoLink>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AssemblyMetadata Include="BuildDate" Value="$([System.DateTime]::UtcNow.ToString('yyyy-MM-dd'))" />
+    <Compile Include="*.cs" />
+    <Compile Include="Models/**/*.cs" />
+    <Compile Include="Services/**/*.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Photino.NET" Version="4.0.16" />
+    <PackageReference Include="HtmlAgilityPack" Version="1.12.4" />
+    <PackageReference Include="System.Text.Json" Version="8.0.5" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="9.0.23" />
+    <PackageReference Include="DuckDB.NET.Data.Full" Version="1.5.6.1" />
+    <PackageReference Include="CredentialManager" Version="2.1.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="wwwroot/**/*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="config/**/*" Exclude="config/repo.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <!-- Repo links are only shipped when the FOSS release flag is on. -->
+    <None Include="config/repo.json" Condition="'$(ShowRepoLink)' != 'False'">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="assets/**/*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="android/shared/branding.json" Link="assets/branding.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <!-- Embedded fallbacks let the single-file publish ship as one binary. -->
+    <EmbeddedResource Include="wwwroot/index.html" LogicalName="asaasinator.wwwroot.index.html" />
+    <EmbeddedResource Include="config/llm-catalog.json" LogicalName="asaasinator.config.llm-catalog.json" />
+    <EmbeddedResource Include="os/common/overlay/usr/share/backgrounds/aios-wallpaper.jpg" LogicalName="asaasinator.assets.aios-wallpaper.jpg" />
+  </ItemGroup>
+
+</Project>

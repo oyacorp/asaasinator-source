@@ -1,0 +1,39 @@
+{
+  "format": "asaasinator-app",
+  "version": 2,
+  "exportedAt": "2026-11-26T23:25:30.8185135Z",
+  "name": "stock-watch",
+  "tier": "free",
+  "description": "A self-contained aSaaSinator micro-app: Stock Watch.",
+  "previewCard": {
+    "title": "Stock Watch",
+    "subtitle": "appId: stock-watch \u00B7 theme: aurora",
+    "theme": "aurora"
+  },
+  "dataSources": [
+    {
+      "type": "JSON_API",
+      "host": "query1.finance.yahoo.com",
+      "selector": ""
+    }
+  ],
+  "permissions": [
+    "network: query1.finance.yahoo.com"
+  ],
+  "manifest": {
+    "appId": "stock-watch",
+    "appName": "Stock Watch",
+    "theme": "aurora",
+    "dataSource": {
+      "type": "JSON_API",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/AAPL?range=1d\u0026interval=5m",
+      "selectorOrRegex": "",
+      "refreshIntervalSec": 0
+    },
+    "ui": {
+      "html": "\u003Cdiv id=\u0027app-root\u0027\u003E\u003Ch2\u003EYahoo Finance \u00B7 AAPL\u003C/h2\u003E\u003Cdiv class=\u0027price\u0027\u003E\u2014\u003C/div\u003E\u003Cdiv class=\u0027meta\u0027\u003E\u003C/div\u003E\u003C/div\u003E",
+      "css": "#app-root{padding:26px}#app-root h2{margin:0 0 12px}#app-root .price{font-size:40px;font-weight:800;color:var(--accent)}#app-root .meta{color:var(--muted);margin-top:6px}",
+      "js": "function renderData(data, ctx) {\n  var r = data \u0026\u0026 data.chart \u0026\u0026 data.chart.result \u0026\u0026 data.chart.result[0];\n  var m = r \u0026\u0026 r.meta;\n  if (!m) { ctx.container.querySelector(\u0027.price\u0027).textContent=\u0027No quote data\u0027; return; }\n  var change = Number(m.regularMarketChangePercent || 0).toFixed(2);\n  ctx.container.querySelector(\u0027.price\u0027).textContent = m.currency \u002B \u0027 \u0027 \u002B Number(m.regularMarketPrice || 0).toFixed(2);\n  ctx.container.querySelector(\u0027.meta\u0027).textContent =\n    m.longName \u002B \u0027 \u00B7 \u0027 \u002B (change \u003E= 0 ? \u0027\u002B\u0027 : \u0027\u0027) \u002B change \u002B \u0027% \u00B7 day \u0027 \u002B\n    Number(m.regularMarketDayLow || 0).toFixed(2) \u002B \u0027\u2013\u0027 \u002B Number(m.regularMarketDayHigh || 0).toFixed(2);\n}"
+    }
+  }
+}

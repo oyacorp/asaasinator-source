@@ -1,0 +1,31 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 asaasinator contributors
+
+namespace asaasinator.Services;
+
+/// <summary>
+/// Turns the native WebKit/Photino load failure into an actionable message instead
+/// of an unhandled exception and core dump on a fresh Linux machine.
+/// </summary>
+public static class NativeDependencyHint
+{
+    public const string Message =
+        "aSaaSinator needs WebKit2GTK 4.1. Install with:\n" +
+        "  sudo apt install libwebkit2gtk-4.1-0   (Debian/Ubuntu)\n" +
+        "  sudo dnf install webkit2gtk4.1          (Fedora)\n" +
+        "  sudo pacman -S webkit2gtk-4.1           (Arch)\n" +
+        "See install.sh for the full dependency list.";
+
+    /// <summary>True when the exception chain points at a missing WebKit/Photino native library.</summary>
+    public static bool IsWebKitError(Exception? error)
+    {
+        for (Exception? current = error; current is not null; current = current.InnerException)
+        {
+            string text = (current.Message ?? string.Empty) + " " + current.GetType().FullName;
+            if (text.Contains("webkit", StringComparison.OrdinalIgnoreCase) ||
+                text.Contains("Photino.Native", StringComparison.OrdinalIgnoreCase))
+                return true;
+        }
+        return false;
+    }
+}

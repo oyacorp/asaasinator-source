@@ -1,0 +1,3 @@
+function mount(ctx){var r=ctx.container.querySelector&&ctx.container.querySelector('#app-root')||ctx.container,p=r.querySelector('#p'),m=r.querySelector('#msg');
+function send(op){ctx.post('sysCall',{op:op,path:p.value.trim()}).then(function(x){m.textContent=x&&x.success===false?x.error:op==='mediaPlay'?'Playing':'Stopped';});}
+r.querySelector('#play').addEventListener('click',function(){send('mediaPlay');});r.querySelector('#stop').addEventListener('click',function(){send('mediaStop');});}

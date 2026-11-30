@@ -1,0 +1,39 @@
+{
+  "format": "asaasinator-app",
+  "version": 2,
+  "exportedAt": "2026-11-26T23:25:30.8291853Z",
+  "name": "silver-pruta",
+  "tier": "free",
+  "description": "A self-contained aSaaSinator micro-app: \u05DB\u05E1\u05E3 \u00B7 \u05E9\u05D5\u05D5\u05D4 \u05E4\u05E8\u05D5\u05D8\u05D4.",
+  "previewCard": {
+    "title": "\u05DB\u05E1\u05E3 \u00B7 \u05E9\u05D5\u05D5\u05D4 \u05E4\u05E8\u05D5\u05D8\u05D4",
+    "subtitle": "appId: si-f \u00B7 theme: aurora",
+    "theme": "aurora"
+  },
+  "dataSources": [
+    {
+      "type": "JSON_API",
+      "host": "query1.finance.yahoo.com",
+      "selector": ""
+    }
+  ],
+  "permissions": [
+    "network: query1.finance.yahoo.com"
+  ],
+  "manifest": {
+    "appId": "si-f",
+    "appName": "\u05DB\u05E1\u05E3 \u00B7 \u05E9\u05D5\u05D5\u05D4 \u05E4\u05E8\u05D5\u05D8\u05D4",
+    "theme": "aurora",
+    "dataSource": {
+      "type": "JSON_API",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/SI=F?range=1d\u0026interval=5m",
+      "selectorOrRegex": "",
+      "refreshIntervalSec": 0
+    },
+    "ui": {
+      "html": "\u003Cdiv id=\u0027app-root\u0027\u003E\u003Ch2 id=\u0027title\u0027\u003E\u003C/h2\u003E\n\u003Cdiv class=\u0027inputs\u0027\u003E\u003Clabel\u003EUSD/ILS \u003Cinput id=\u0027fx\u0027 type=\u0027number\u0027 step=\u00270.0001\u0027 value=\u00273.3124\u0027\u003E\u003C/label\u003E\n\u003Clabel\u003E\u05DE\u05E2\u0022\u05DE % \u003Cinput id=\u0027vat\u0027 type=\u0027number\u0027 step=\u00270.5\u0027 value=\u002718\u0027\u003E\u003C/label\u003E\n\u003Clabel\u003E\u05E2\u05DE\u05DC\u05EA \u05E7\u05E0\u05D9\u05D9\u05D4 \u20AA/\u05D2\u05E8\u05DD \u003Cinput id=\u0027fee\u0027 type=\u0027number\u0027 step=\u00270.1\u0027 value=\u00272.5\u0027\u003E\u003C/label\u003E\u003C/div\u003E\n\u003Cdiv id=\u0027rows\u0027\u003E\u003C/div\u003E\u003Cp class=\u0027note\u0027\u003E\u05D4\u05E2\u05DE\u05DC\u05D4 \u05D5\u05D4\u05DE\u05E2\u0022\u05DE \u05D4\u05DD \u05D4\u05E0\u05D7\u05D5\u05EA \u05D4\u05E0\u05D9\u05EA\u05E0\u05D5\u05EA \u05DC\u05E2\u05E8\u05D9\u05DB\u05D4 \u2014 \u05DC\u05D0 \u05E0\u05EA\u05D5\u05E0\u05D9 \u05E9\u05D5\u05E7.\u003C/p\u003E\u003C/div\u003E",
+      "css": "#app-root{padding:22px}#app-root h2{color:var(--accent);margin:0 0 14px}\n#app-root .inputs{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}\n#app-root label{font-size:11px;color:var(--muted)}#app-root input{display:block;width:120px;padding:7px;margin-top:4px;border:1px solid var(--border);border-radius:8px}\n#app-root .row{display:flex;justify-content:space-between;padding:9px 10px;border-bottom:1px solid var(--border);font-size:13px}\n#app-root .row b{color:var(--accent)}#app-root .note{font-size:10px;color:var(--muted);margin-top:14px}",
+      "js": "var METAL=\u0022\\u05DB\\u05E1\\u05E3\u0022;\nvar PRICE=null;\nfunction draw(){\n  if(PRICE===null)return;\n  var fx=Number(document.getElementById(\u0027fx\u0027).value)||0;\n  var vat=Number(document.getElementById(\u0027vat\u0027).value)||0;\n  var fee=Number(document.getElementById(\u0027fee\u0027).value)||0;\n  var gramUsd=PRICE/31.1034768, gramIls=gramUsd*fx, pruta=gramIls/40;\n  var prutaVat=pruta*(1\u002Bvat/100), withFee=(pruta\u002Bfee/40)*(1\u002Bvat/100);\n  var rows=[\n    [\u0027\u05E9\u05D5\u05D5\u05D9 \u05D0\u05D5\u05E0\u05E7\u05D9\u05D4 (USD)\u0027,PRICE.toFixed(2)\u002B\u0027 $\u0027],\n    [\u0027\u05D2\u05E8\u05DD \u0027\u002BMETAL\u002B\u0027 (USD)\u0027,gramUsd.toFixed(4)\u002B\u0027 $\u0027],\n    [\u0027\u05D2\u05E8\u05DD \u0027\u002BMETAL\u002B\u0027 (\u20AA)\u0027,gramIls.toFixed(3)\u002B\u0027 \u20AA\u0027],\n    [\u0027\u05E9\u05D5\u05D5\u05D4 \u05E4\u05E8\u05D5\u05D8\u05D4 (1/40 \u05D2\u05E8\u05DD)\u0027,pruta.toFixed(4)\u002B\u0027 \u20AA\u0027],\n    [\u0027\u05E9\u05D5\u05D5\u05D4 \u05E4\u05E8\u05D5\u05D8\u05D4 \u05E2\u05DD \u05DE\u05E2\u0022\u05DE\u0027,prutaVat.toFixed(4)\u002B\u0027 \u20AA\u0027],\n    [\u0027\u05E9\u05D5\u05D5\u05D4 \u05E4\u05E8\u05D5\u05D8\u05D4 \u05E2\u05DD \u05DE\u05E2\u0022\u05DE \u002B \u05E2\u05DE\u05DC\u05EA \u05E7\u05E0\u05D9\u05D9\u05D4\u0027,withFee.toFixed(4)\u002B\u0027 \u20AA\u0027]\n  ];\n  document.getElementById(\u0027rows\u0027).innerHTML=rows.map(function(r){\n    return \u0027\u003Cdiv class=\u0022row\u0022\u003E\u003Cspan\u003E\u0027\u002BctxEscape(r[0])\u002B\u0027\u003C/span\u003E\u003Cb\u003E\u0027\u002BctxEscape(r[1])\u002B\u0027\u003C/b\u003E\u003C/div\u003E\u0027;\n  }).join(\u0027\u0027);\n}\nfunction ctxEscape(v){return String(v);}\nfunction renderData(data,ctx){\n  var r=data\u0026\u0026data.chart\u0026\u0026data.chart.result\u0026\u0026data.chart.result[0];\n  if(!r){document.getElementById(\u0027rows\u0027).textContent=\u0027No quote\u0027;return;}\n  PRICE=Number(r.meta.regularMarketPrice||0);\n  document.getElementById(\u0027title\u0027).textContent=METAL\u002B\u0027 \u00B7 \u05E9\u05D5\u05D5\u05D9 \u05E9\u05D5\u05E7 \u002B \u05E4\u05E8\u05D5\u05D8\u05D4\u0027;\n  [\u0027fx\u0027,\u0027vat\u0027,\u0027fee\u0027].forEach(function(id){document.getElementById(id).addEventListener(\u0027input\u0027,draw);});\n  draw();\n}"
+    }
+  }
+}
