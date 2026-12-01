@@ -1,0 +1,19 @@
+#!/bin/sh
+# aSaaSinator AI/OS identity setup
+set -eu
+
+# Set hostname
+echo aSaaSinator > /etc/hostname
+hostname aSaaSinator 2>/dev/null || true
+
+# /etc/hosts entries
+if ! grep -q 'aSaaSinator' /etc/hosts 2>/dev/null; then
+  echo '127.0.1.1 aSaaSinator aSaaSinator' >> /etc/hosts
+fi
+
+# GECOS for kiosk user
+if id sicarii >/dev/null 2>&1; then
+  usermod -c 'aSaaSinator AI/OS Kiosk' sicarii 2>/dev/null || true
+fi
+
+exit 0

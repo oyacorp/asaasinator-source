@@ -1,0 +1,12 @@
+#!/bin/sh
+# Start the AI/OS kiosk session at boot, independent of a tty1 login.
+set -eu
+if [ -f /etc/systemd/system/aios-kiosk.service ]; then
+  systemctl enable aios-kiosk.service >/dev/null 2>&1 || true
+fi
+if [ -f /etc/systemd/system/aios-identity.service ]; then
+  systemctl enable aios-identity.service >/dev/null 2>&1 || true
+fi
+if [ -f /etc/systemd/system/aios-bootsound.service ]; then
+  systemctl enable aios-bootsound.service >/dev/null 2>&1 || true
+fi

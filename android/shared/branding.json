@@ -1,0 +1,13 @@
+{
+  "appName": "asaasinator",
+  "productName": "aSaaSinator",
+  "osName": "AIOS",
+  "osLockup": { "line1": "aSaaSinator", "line2": "AI/OS" },
+  "tagline": "Your apps. Born on demand. One SaaS at a time.",
+  "accent": "#1a73e8",
+  "icons": {
+    "ico": "assets/asaasinator.ico",
+    "png192": "assets/asaasinator-192.png",
+    "png512": "assets/asaasinator-512.png"
+  }
+}

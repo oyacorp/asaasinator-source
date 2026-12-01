@@ -1,0 +1,18 @@
+[Unit]
+Description=AI/OS kiosk session (Hit List shell)
+After=multi-user.target
+# Xorg takes vt1, so the tty1 login prompt must not compete with it.
+Conflicts=getty@tty1.service
+After=getty@tty1.service
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/kiosk-fallback.sh
+StandardInput=tty
+TTYPath=/dev/tty1
+TTYReset=no
+TTYVHangup=no
+Restart=no
+
+[Install]
+WantedBy=multi-user.target
