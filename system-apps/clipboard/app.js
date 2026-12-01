@@ -1,0 +1,1 @@
+function mount(ctx){var r=ctx.container.querySelector&&ctx.container.querySelector('#app-root')||ctx.container,l=r.querySelector('#list');function load(){ctx.post('sysCall',{op:'clipboardList'}).then(function(x){l.innerHTML=(x&&x.data&&x.data.items||[]).map(function(t){return '<pre>'+t+'</pre>';}).join('');});}r.querySelector('#ref').addEventListener('click',load);load();}

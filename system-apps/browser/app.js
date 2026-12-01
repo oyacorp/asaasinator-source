@@ -1,0 +1,2 @@
+function mount(ctx){var r=ctx.container.querySelector&&ctx.container.querySelector('#app-root')||ctx.container,i=r.querySelector('#u'),m=r.querySelector('#msg');
+r.querySelector('#go').addEventListener('click',function(){var u=i.value.trim();if(!u)return;ctx.post('sysCall',{op:'browserOpen',url:u}).then(function(x){m.textContent=x&&x.success===false?x.error:'Opened in the shell browser tab';});});}

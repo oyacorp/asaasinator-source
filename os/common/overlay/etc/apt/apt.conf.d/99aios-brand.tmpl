@@ -1,0 +1,2 @@
+// aSaaSinator AI/OS: re-apply branding after every dpkg run.
+DPkg::Post-Invoke { "if [ -x /usr/local/bin/aios-brand ]; then /usr/local/bin/aios-brand debian; fi"; };

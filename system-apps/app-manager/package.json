@@ -1,0 +1,30 @@
+{
+  "format": "asaasinator-app",
+  "version": 1,
+  "exportedAt": "2026-11-30T00:00:00.0000000Z",
+  "name": "app-manager",
+  "tier": "free",
+  "privilege": 2,
+  "system": true,
+  "description": "App manager (built-in)",
+  "permissions": [
+    "sysCall:appList",
+    "sysCall:appInstall",
+    "sysCall:appRemove"
+  ],
+  "manifest": {
+    "appId": "app-manager",
+    "appName": "App manager",
+    "theme": "aurora",
+    "dataSource": {
+      "type": "NONE",
+      "url": "",
+      "selectorOrRegex": ""
+    },
+    "ui": {
+      "html": "<div id='app-root'><h2>App manager</h2><p class='warn'>System-level packages show their declared privilege before install. Built-in apps cannot be removed here.</p><div class='row'><button id='ref'>Refresh</button><button id='add'>Install .asaapp</button></div><div id='list'></div><pre id='msg'></pre></div>",
+      "css": "#app-root{box-sizing:border-box;min-height:100%;padding:20px;background:var(--panel,#fff);color:var(--text,#202124);font-family:var(--font,system-ui,sans-serif)}#app-root *{box-sizing:border-box}#app-root h2{margin:0 0 5px;font-size:21px}#app-root .sub,#app-root .warn{margin:0 0 14px;font-size:12px;color:var(--muted,#5f6368)}#app-root .warn{color:#b26a00}#app-root button,#app-root input,#app-root select{font:inherit;border:1px solid var(--border,#d9dee6);border-radius:8px;padding:8px 10px;background:var(--panel,#fff);color:var(--text,#202124)}#app-root button{cursor:pointer;background:var(--accent,#1a73e8);color:#fff;border:0;font-weight:600}#app-root button.g{background:transparent;color:var(--accent,#1a73e8);border:1px solid var(--border,#d9dee6)}#app-root .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}#app-root pre{background:var(--panel-2,#f8f9fb);border:1px solid var(--border,#d9dee6);border-radius:10px;padding:12px;overflow:auto;max-height:380px;white-space:pre-wrap;font-size:12px}#app-root .card{border:1px solid var(--border,#d9dee6);border-radius:12px;padding:14px;margin:10px 0}#app-root img{max-width:100%;border-radius:8px}",
+      "js": "function mount(ctx){var r=ctx.container.querySelector&&ctx.container.querySelector('#app-root')||ctx.container,list=r.querySelector('#list'),m=r.querySelector('#msg');\nfunction load(){ctx.post('sysCall',{op:'appList'}).then(function(x){if(!x||x.success===false){m.textContent=(x&&x.error)||'Failed';return;}list.innerHTML=(x.data.apps||[]).map(function(a){return '<div class=\"card\"><b>'+a.name+'</b> · '+a.displayName+' · privilege '+a.privilege+(a.system?' · built-in':'')+'</div>';}).join('');});}\nr.querySelector('#ref').addEventListener('click',load);r.querySelector('#add').addEventListener('click',function(){var j=window.prompt('Paste .asaapp JSON');if(j)ctx.post('sysCall',{op:'appInstall',json:j}).then(function(x){m.textContent=x&&x.success===false?x.error:'Installed';load();});});load();}"
+    }
+  }
+}
