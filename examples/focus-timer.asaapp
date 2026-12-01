@@ -1,0 +1,22 @@
+{
+  "format": "asaasinator-app",
+  "version": 1,
+  "exportedAt": "2026-11-28T16:00:00.0000000Z",
+  "name": "focus-timer",
+  "tier": "free",
+  "manifest": {
+    "appId": "focus-timer",
+    "appName": "Focus Timer",
+    "theme": "aurora",
+    "dataSource": {
+      "type": "NONE",
+      "url": "",
+      "selectorOrRegex": ""
+    },
+    "ui": {
+      "html": "<div id='app-root'><h2>Focus timer</h2><p class='sub'>25 minutes of focus, 5 minutes of rest. Works offline.</p><div class='card clock'><div class='modes'><button class='ghost m' data-min='25'>Focus 25</button><button class='ghost m' data-min='5'>Rest 5</button><button class='ghost m' data-min='15'>Long 15</button></div><div class='time'>25:00</div><div class='bar'><div class='fill'></div></div><div class='ctl'><button class='go'>Start</button><button class='ghost rs'>Reset</button></div><div class='done'>Sessions finished: <b>0</b></div></div></div>",
+      "css": "#app-root{box-sizing:border-box;min-height:100%;padding:20px;background:var(--panel,#ffffff);color:var(--text,#202124);font-family:var(--font,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif)}#app-root *{box-sizing:border-box}#app-root h2{margin:0 0 4px;font-size:20px}#app-root .sub{margin:0 0 16px;font-size:13px;color:var(--muted,#5f6368)}#app-root .card{background:var(--panel-2,#f8f9fb);border:1px solid var(--border,#d9dee6);border-radius:12px;padding:14px}#app-root button{border:0;border-radius:9px;padding:9px 14px;font-weight:600;font-size:13px;font-family:inherit;cursor:pointer;background:var(--accent,#1a73e8);color:#fff}#app-root button.ghost{background:transparent;color:var(--accent,#1a73e8);border:1px solid var(--border,#d9dee6)}#app-root a{color:var(--accent,#1a73e8)}#app-root .clock{max-width:420px;margin:0 auto;text-align:center}#app-root .modes{display:flex;gap:8px;justify-content:center;margin-bottom:14px;flex-wrap:wrap}#app-root .m.on{background:var(--accent,#1a73e8);color:#fff}#app-root .time{font-size:68px;font-weight:700;letter-spacing:.02em;font-variant-numeric:tabular-nums}#app-root .bar{height:8px;border-radius:99px;background:var(--border,#d9dee6);overflow:hidden;margin:10px 0 16px}#app-root .fill{height:100%;width:0;background:var(--accent,#1a73e8);transition:width .5s linear}#app-root .ctl{display:flex;gap:10px;justify-content:center}#app-root .done{margin-top:16px;font-size:13px;color:var(--muted,#5f6368)}",
+      "js": "function mount(ctx) {\n  var root = (ctx.container.querySelector && ctx.container.querySelector('#app-root')) || ctx.container;\n  var timeEl = root.querySelector('.time'), fill = root.querySelector('.fill');\n  var goBtn = root.querySelector('.go'), doneEl = root.querySelector('.done b');\n  var modes = root.querySelectorAll('.m');\n  var total = 25 * 60, left = total, timer = null, finished = 0;\n\n  function pad(n) { return (n < 10 ? '0' : '') + n; }\n  function draw() {\n    timeEl.textContent = pad(Math.floor(left / 60)) + ':' + pad(left % 60);\n    fill.style.width = ((total - left) / total * 100) + '%';\n  }\n  function stop() { if (timer) { clearInterval(timer); timer = null; } goBtn.textContent = 'Start'; }\n  function setMode(min) {\n    stop();\n    total = min * 60; left = total;\n    for (var i = 0; i < modes.length; i++) {\n      modes[i].classList.toggle('on', Number(modes[i].getAttribute('data-min')) === min);\n    }\n    draw();\n  }\n  goBtn.addEventListener('click', function () {\n    if (timer) { stop(); return; }\n    goBtn.textContent = 'Pause';\n    timer = setInterval(function () {\n      left -= 1;\n      if (left <= 0) { left = 0; stop(); finished += 1; doneEl.textContent = String(finished); }\n      draw();\n    }, 1000);\n  });\n  root.querySelector('.rs').addEventListener('click', function () { stop(); left = total; draw(); });\n  for (var i = 0; i < modes.length; i++) {\n    modes[i].addEventListener('click', function (e) { setMode(Number(e.currentTarget.getAttribute('data-min'))); });\n  }\n  setMode(25);\n}\n"
+    }
+  }
+}

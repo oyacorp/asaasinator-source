@@ -1,0 +1,29 @@
+#!/bin/sh
+# AI/OS boot wind sound (systemd version for Debian).
+# Plays the wind sound while the boot animation runs. Silent on any audio failure.
+set -eu
+
+WAV=/usr/share/bootsound/wind.wav
+
+command -v aplay >/dev/null 2>&1 || exit 0
+[ -r "$WAV" ] || exit 0
+
+# Restore the mixer; fall back silently on a fresh or headless machine.
+alsactl restore >/dev/null 2>&1 || alsactl init >/dev/null 2>&1 || true
+
+(
+  aplay -q "$WAV" >/dev/null 2>&1 &
+  player=$!
+  # The animation is started by the kiosk session, shortly after this service.
+  i=0
+  while [ "$i" -lt 100 ] && ! pgrep -f aios-boot-anim >/dev/null 2>&1; do
+    i=$((i + 1))
+    sleep 0.1
+  done
+  while pgrep -f aios-boot-anim >/dev/null 2>&1; do
+    sleep 0.2
+  done
+  kill "$player" >/dev/null 2>&1 || true
+) &
+
+exit 0

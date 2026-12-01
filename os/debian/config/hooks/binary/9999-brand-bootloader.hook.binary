@@ -1,0 +1,18 @@
+#!/bin/sh
+# aSaaSinator AI/OS: rebrand bootloader menu entries
+# This hook runs with cwd = binary/ in live-build
+set -eu
+
+if [ -f boot/grub/grub.cfg ]; then
+  sed -i 's/menuentry "Live system (amd64)"/menuentry "aSaaSinator AI\/OS (amd64)"/g' boot/grub/grub.cfg
+  sed -i 's/menuentry "Live system (amd64 fail-safe mode)"/menuentry "aSaaSinator AI\/OS (amd64 fail-safe mode)"/g' boot/grub/grub.cfg
+  sed -i 's/Verify integrity of the boot medium/aSaaSinator AI\/OS: Verify integrity/g' boot/grub/grub.cfg
+fi
+
+if [ -f isolinux/menu.cfg ]; then
+  sed -i 's/menu title Boot menu/menu title aSaaSinator AI\/OS Boot Menu/g' isolinux/menu.cfg
+  sed -i 's/menu label \^Live system (amd64)/menu label ^aSaaSinator AI\/OS (amd64)/g' isolinux/live.cfg
+  sed -i 's/menu label Live system (amd64 fail-safe mode)/menu label aSaaSinator AI\/OS (amd64 fail-safe mode)/g' isolinux/live.cfg
+fi
+
+exit 0

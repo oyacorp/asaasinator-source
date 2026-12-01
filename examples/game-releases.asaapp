@@ -1,0 +1,39 @@
+{
+  "format": "asaasinator-app",
+  "version": 2,
+  "exportedAt": "2026-11-26T23:25:30.8279454Z",
+  "name": "game-releases",
+  "tier": "free",
+  "description": "A self-contained aSaaSinator micro-app: PC Game Releases.",
+  "previewCard": {
+    "title": "PC Game Releases",
+    "subtitle": "appId: game-releases \u00B7 theme: nord",
+    "theme": "nord"
+  },
+  "dataSources": [
+    {
+      "type": "HTML_DOM",
+      "host": "store.steampowered.com",
+      "selector": ".search_result_row"
+    }
+  ],
+  "permissions": [
+    "network: store.steampowered.com"
+  ],
+  "manifest": {
+    "appId": "game-releases",
+    "appName": "PC Game Releases",
+    "theme": "nord",
+    "dataSource": {
+      "type": "HTML_DOM",
+      "url": "https://store.steampowered.com/search/?filter=popularcomingsoon",
+      "selectorOrRegex": ".search_result_row",
+      "refreshIntervalSec": 0
+    },
+    "ui": {
+      "html": "\u003Cdiv id=\u0027app-root\u0027\u003E\u003Ch2\u003EPopular upcoming on Steam\u003C/h2\u003E\u003Cdiv class=\u0027items\u0027\u003E\u003C/div\u003E\u003C/div\u003E",
+      "css": "#app-root{padding:22px}#app-root .item{padding:9px 0;border-bottom:1px solid var(--border)}",
+      "js": "function renderData(data, ctx) {\n  var rows = (data \u0026\u0026 data.items) || [];\n  ctx.container.querySelector(\u0027.items\u0027).innerHTML = rows.slice(0,25).map(function(x){\n    return \u0027\u003Cdiv class=\u0022item\u0022\u003E\u0027\u002Bctx.escape(String(x.text||\u0027\u0027).replace(/\\s\u002B/g,\u0027 \u0027).trim())\u002B\u0027\u003C/div\u003E\u0027;\n  }).join(\u0027\u0027) || \u0027\u003Cp\u003ENo upcoming games found.\u003C/p\u003E\u0027;\n}"
+    }
+  }
+}
