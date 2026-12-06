@@ -1,0 +1,22 @@
+{
+  "format": "asaasinator-app",
+  "version": 1,
+  "exportedAt": "2026-11-28T16:00:00.0000000Z",
+  "name": "random-wiki",
+  "tier": "free",
+  "manifest": {
+    "appId": "random-wiki",
+    "appName": "Rabbit Hole",
+    "theme": "nord",
+    "dataSource": {
+      "type": "JSON_API",
+      "url": "https://en.wikipedia.org/api/rest_v1/page/random/summary",
+      "selectorOrRegex": ""
+    },
+    "ui": {
+      "html": "<div id='app-root'><h2>Rabbit hole</h2><p class='sub'>A random Wikipedia article. Press Refresh data for the next one.</p><div class='article'><div class='empty'>Loading...</div></div></div>",
+      "css": "#app-root{box-sizing:border-box;min-height:100%;padding:20px;background:var(--panel,#ffffff);color:var(--text,#202124);font-family:var(--font,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif)}#app-root *{box-sizing:border-box}#app-root h2{margin:0 0 4px;font-size:20px}#app-root .sub{margin:0 0 16px;font-size:13px;color:var(--muted,#5f6368)}#app-root .card{background:var(--panel-2,#f8f9fb);border:1px solid var(--border,#d9dee6);border-radius:12px;padding:14px}#app-root button{border:0;border-radius:9px;padding:9px 14px;font-weight:600;font-size:13px;font-family:inherit;cursor:pointer;background:var(--accent,#1a73e8);color:#fff}#app-root button.ghost{background:transparent;color:var(--accent,#1a73e8);border:1px solid var(--border,#d9dee6)}#app-root a{color:var(--accent,#1a73e8)}#app-root .article h3{margin:0 0 4px;font-size:22px}#app-root .article .desc{margin:0 0 12px;font-size:13px;color:var(--muted,#5f6368);text-transform:capitalize}#app-root .article img{float:right;max-width:40%;max-height:220px;margin:0 0 10px 14px;border-radius:10px}#app-root .article p.text{line-height:1.6;margin:0 0 14px}#app-root .empty{padding:18px;color:var(--muted,#5f6368)}",
+      "js": "function rootOf(ctx) {\n  var c = ctx.container;\n  return (c.querySelector && c.querySelector('#app-root')) || c;\n}\n\nfunction renderData(data, ctx) {\n  var root = rootOf(ctx);\n  if (!data || !data.title) { onError(new Error('Unexpected response'), ctx); return; }\n  var thumb = data.thumbnail && /^https:\\/\\//.test(data.thumbnail.source || '') ? data.thumbnail.source : '';\n  var page = data.content_urls && data.content_urls.desktop && /^https:\\/\\//.test(data.content_urls.desktop.page || '')\n    ? data.content_urls.desktop.page : '';\n  root.querySelector('.article').innerHTML =\n    (thumb ? '<img src=\"' + ctx.escape(thumb) + '\" alt=\"\">' : '') +\n    '<h3>' + ctx.escape(data.title) + '</h3>' +\n    '<p class=\"desc\">' + ctx.escape(data.description || 'Article') + '</p>' +\n    '<p class=\"text\">' + ctx.escape(data.extract || '') + '</p>' +\n    (page ? '<a href=\"' + ctx.escape(page) + '\" target=\"_blank\" rel=\"noreferrer\">Read on Wikipedia</a>' : '');\n}\nfunction onError(err, ctx) {\n  rootOf(ctx).querySelector('.article').innerHTML =\n    '<div class=\"empty\">Could not load an article: ' + ctx.escape(err && err.message ? err.message : err) + '</div>';\n}\n"
+    }
+  }
+}
