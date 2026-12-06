@@ -1,0 +1,39 @@
+{
+  "format": "asaasinator-app",
+  "version": 2,
+  "exportedAt": "2026-11-26T23:25:30.8274391Z",
+  "name": "tech-news",
+  "tier": "free",
+  "description": "A self-contained aSaaSinator micro-app: Tech News.",
+  "previewCard": {
+    "title": "Tech News",
+    "subtitle": "appId: tech-news \u00B7 theme: browser",
+    "theme": "browser"
+  },
+  "dataSources": [
+    {
+      "type": "HTML_REGEX",
+      "host": "news.google.com",
+      "selector": "(?s)\u003Citem\u003E\u003Ctitle\u003E(?\u003Ctitle\u003E.*?)\u003C/title\u003E\u003Clink\u003E(?\u003Curl\u003E.*?)\u003C/link\u003E.*?\u003CpubDate\u003E(?\u003Cdate\u003E.*?)\u003C/pubDate\u003E.*?\u003C/item\u003E"
+    }
+  ],
+  "permissions": [
+    "network: news.google.com"
+  ],
+  "manifest": {
+    "appId": "tech-news",
+    "appName": "Tech News",
+    "theme": "browser",
+    "dataSource": {
+      "type": "HTML_REGEX",
+      "url": "https://news.google.com/rss/search?q=technology\u0026hl=en-US\u0026gl=US\u0026ceid=US:en",
+      "selectorOrRegex": "(?s)\u003Citem\u003E\u003Ctitle\u003E(?\u003Ctitle\u003E.*?)\u003C/title\u003E\u003Clink\u003E(?\u003Curl\u003E.*?)\u003C/link\u003E.*?\u003CpubDate\u003E(?\u003Cdate\u003E.*?)\u003C/pubDate\u003E.*?\u003C/item\u003E",
+      "refreshIntervalSec": 0
+    },
+    "ui": {
+      "html": "\u003Cdiv id=\u0027app-root\u0027\u003E\u003Ch2\u003ETechnology headlines\u003C/h2\u003E\u003Cdiv class=\u0027items\u0027\u003E\u003C/div\u003E\u003C/div\u003E",
+      "css": "#app-root{padding:22px}#app-root .item{padding:10px 0;border-bottom:1px solid var(--border)}#app-root a{color:var(--accent);font-weight:600}#app-root small{color:var(--muted)}",
+      "js": "function renderData(data, ctx) {\n  var rows = (data \u0026\u0026 data.matches) || [];\n  ctx.container.querySelector(\u0027.items\u0027).innerHTML = rows.slice(0,20).map(function(m){\n    var g = m.groups || {};\n    return \u0027\u003Cdiv class=\u0022item\u0022\u003E\u003Ca href=\u0022\u0027\u002Bctx.escape(g.url||\u0027#\u0027)\u002B\u0027\u0022 target=\u0022_blank\u0022 rel=\u0022noreferrer\u0022\u003E\u0027\u002Bctx.escape(g.title||\u0027\u0027)\u002B\u0027\u003C/a\u003E\u0027\u002B\n           \u0027\u003Cdiv\u003E\u003Csmall\u003E\u0027\u002Bctx.escape(g.date||\u0027\u0027)\u002B\u0027\u003C/small\u003E\u003C/div\u003E\u003C/div\u003E\u0027;\n  }).join(\u0027\u0027) || \u0027\u003Cp\u003ENo headlines right now.\u003C/p\u003E\u0027;\n}"
+    }
+  }
+}

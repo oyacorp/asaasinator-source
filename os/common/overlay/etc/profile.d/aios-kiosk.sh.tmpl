@@ -1,0 +1,4 @@
+# Start the kiosk session on the first virtual terminal only.
+if [ "$(tty 2>/dev/null)" = "/dev/tty1" ] && [ -x /usr/local/bin/kiosk-session.sh ]; then
+  exec /usr/local/bin/kiosk-session.sh
+fi

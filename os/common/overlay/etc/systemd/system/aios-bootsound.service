@@ -1,0 +1,14 @@
+[Unit]
+Description=AI/OS boot wind sound
+DefaultDependencies=no
+Before=sysinit.target kiosk.service
+After=systemd-remount-fs.service
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/aios-bootsound
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=sysinit.target
