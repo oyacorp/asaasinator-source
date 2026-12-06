@@ -1,0 +1,2 @@
+function mount(ctx){var r=ctx.container.querySelector&&ctx.container.querySelector('#app-root')||ctx.container,p=r.querySelector('#p'),m=r.querySelector('#msg');
+r.querySelector('#go').addEventListener('click',function(){ctx.post('sysCall',{op:'imageOpen',path:p.value.trim()}).then(function(x){if(!x||x.success===false){m.textContent=(x&&x.error)||'Failed';return;}var d=x.data||{};m.innerHTML='<img style="max-width:100%;border-radius:8px" alt="" src="'+String(d.dataUri||'').replace(/"/g,'&quot;')+'">';});});}

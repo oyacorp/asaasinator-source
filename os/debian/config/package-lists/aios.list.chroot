@@ -1,0 +1,17 @@
+libwebkit2gtk-4.1-0
+libgtk-3-0
+libnotify4
+xserver-xorg
+xserver-xorg-video-vesa
+xserver-xorg-video-fbdev
+libgl1-mesa-dri
+xauth
+openbox
+xterm
+wmctrl
+feh
+scrot
+xclip
+xdotool
+libsecret-tools
+alsa-utils
