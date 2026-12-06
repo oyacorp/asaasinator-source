@@ -1,0 +1,7 @@
+#!/bin/sh
+# aSaaSinator AI/OS kiosk account (default: sicarii).
+set -eu
+if ! id sicarii >/dev/null 2>&1; then
+  useradd -m -s /bin/bash sicarii
+  echo "sicarii:sicarii" | chpasswd
+fi

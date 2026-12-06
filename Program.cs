@@ -1,0 +1,1259 @@
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 asaasinator contributors
+//
+// This program is free software: you can redistribute it and/or modify
+// it under the terms of the GNU Affero General Public License as published
+// by the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+// GNU Affero General Public License for more details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+using System.Reflection;
+using System.Security.Principal;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using asaasinator.Models;
+using asaasinator.Services;
+using Photino.NET;
+
+namespace asaasinator;
+
+internal static class Program
+{
+    private static readonly JsonSerializerOptions JsonOptions = new()
+    {
+        PropertyNameCaseInsensitive = true,
+        PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
+        DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull
+    };
+
+    private static SqliteStorage _storage = null!;
+    private static AppKvStore _appKv = null!;
+    private static SettingsService _settings = null!;
+    private static ThemeService _themes = null!;
+    private static WorkspaceService _workspaces = null!;
+    private static SystemAppService _system = null!;
+    private static CredentialStore _credentials = null!;
+    private static SessionBridge _sessions = null!;
+    private static DataService _data = null!;
+    private static DuckDbAnalytics _analytics = null!;
+    private static bool _loginOnly = false;
+    private static LlmService _llm = null!;
+    private static BackendClient _backend = null!;
+    private static AppRegistry _registry = null!;
+    private static PaymentService _payments = null!;
+    private static UpdateService _updates = null!;
+    private static OllamaService _ollama = null!;
+    private static FeedService _feeds = null!;
+    private static PrivacyService _privacy = null!;
+    private static PluginLoader _plugins = null!;
+    private static DevFileSystemService _devFs = null!;
+    private static INativeWindowManager? _native;
+    private static SemanticSearchService _semantic = null!;
+    private static BrowserService _browser = null!;
+    private static PhotinoWindow _window = null!;
+    private static string _startupUri = string.Empty;
+    private static string _defaultLaunch = LaunchTarget.Shell;
+    private static string _appThemeDefault = "on";
+    private static string _shellVersion = "1.0.0";
+    private static string _buildDate = string.Empty;
+    private static readonly Branding.Info _brand = Branding.Load();
+    private static string _repoUrl = string.Empty;
+    private static string _issuesUrl = string.Empty;
+    private static int _hostReadySent;
+
+    [STAThread]
+    private static void Main(string[] args)
+    {
+        var assembly = Assembly.GetExecutingAssembly();
+        _shellVersion = assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion ?? "1.0.0";
+        _buildDate = assembly.GetCustomAttributes<AssemblyMetadataAttribute>()
+            .FirstOrDefault(a => a.Key == "BuildDate")?.Value ?? DateTime.UtcNow.ToString("yyyy-MM-dd");
+
+        AppPaths.EnsureDirectories();
+        LoadRepoLinks();
+        bool smoke = args.Contains("--smoke", StringComparer.OrdinalIgnoreCase);
+        _loginOnly = args.Contains("--login", StringComparer.OrdinalIgnoreCase);
+        _startupUri = args.FirstOrDefault(a => a.StartsWith("asaasinator://", StringComparison.OrdinalIgnoreCase)) ?? string.Empty;
+
+        _storage = new SqliteStorage();
+        _storage.Initialize();
+        _appKv = new AppKvStore();
+        _settings = new SettingsService(_storage);
+        _themes = new ThemeService(_storage);
+        _workspaces = new WorkspaceService(_storage);
+        _system = new SystemAppService(_storage);
+        _devFs = new DevFileSystemService(_storage);
+        _native = NativeWindowManager.Create();
+        _semantic = new SemanticSearchService(_storage, _appKv, new OllamaEmbeddingProvider());
+        string themeOverride = Environment.GetEnvironmentVariable("ASAASINATOR_APP_THEME") ?? string.Empty;
+        string shipTheme = LaunchTarget.ShipSetting(AppContext.BaseDirectory, "appControlsTheme") ?? string.Empty;
+        _appThemeDefault = !string.IsNullOrWhiteSpace(themeOverride) ? (themeOverride == "off" ? "off" : "on")
+            : !string.IsNullOrWhiteSpace(shipTheme) ? (shipTheme == "off" ? "off" : "on")
+            : (_storage.GetSetting("appControlsTheme", "on") ?? "on") == "off" ? "off" : "on";
+        BrowserService.AllowFile = _devFs.Enabled;
+        _defaultLaunch = LaunchTarget.Resolve(args,
+            Environment.GetEnvironmentVariable("ASAASINATOR_LAUNCH"),
+            LaunchTarget.ReadShipJson(AppContext.BaseDirectory),
+            _settings.DefaultLaunch, _settings.DefaultLaunchChosen);
+        _credentials = new CredentialStore();
+        _sessions = new SessionBridge(_credentials, _storage);
+        string[] rememberedDomains = JsonSerializer.Deserialize<string[]>(
+            _storage.GetSetting("sessionDomains", "[]") ?? "[]") ?? Array.Empty<string>();
+        _sessions.Load(rememberedDomains);
+        _data = new DataService(null, _sessions);
+
+        _analytics = new DuckDbAnalytics();
+        _analytics.Initialize();
+
+        var llmHttp = new HttpClient { Timeout = TimeSpan.FromSeconds(180) };
+        _llm = new LlmService(llmHttp, new LlmCatalog());
+
+        var backendHttp = new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
+        _backend = new BackendClient(backendHttp, _settings, _credentials);
+        _registry = new AppRegistry(_storage, _backend);
+        int seeded = _registry.SeedFromDirectory("/usr/share/aios/apps") +
+                     _registry.SeedFromDirectory("/usr/share/aios/system-apps");
+        if (seeded > 0) Console.WriteLine($"[apps] installed {seeded} first-party apps");
+        _payments = new PaymentService(backendHttp);
+        _updates = new UpdateService(backendHttp);
+        _ollama = new OllamaService(backendHttp);
+        _feeds = new FeedService();
+        _privacy = new PrivacyService(_llm.Catalog);
+        _plugins = new PluginLoader(_llm, llmHttp);
+        _plugins.LoadAll();
+
+        string indexPath = Path.Combine(ResolveWebRoot(), "index.html");
+        bool onDisk = File.Exists(indexPath);
+        string? embeddedShell = onDisk ? null : ReadEmbedded("asaasinator.wwwroot.index.html");
+        if (!onDisk && embeddedShell is null)
+        {
+            Console.Error.WriteLine($"ERROR: Could not find wwwroot/index.html (looked in {indexPath}) or embedded shell.");
+            return;
+        }
+
+        Console.WriteLine($"asaasinator starting — shell: {(onDisk ? indexPath : "embedded single-file resource")}");
+        Console.WriteLine($"Models: {_llm.ModelIds.Count()} · plugins: {_plugins.Loaded.Count}");
+
+        PhotinoWindow window;
+        try
+        {
+            // Track A: the Windows floating assistant is the normal desktop with a
+            // compact, always-on-top window - never a replacement for the OS shell.
+            bool assistant = string.Equals(_defaultLaunch, LaunchTarget.Assistant, StringComparison.OrdinalIgnoreCase)
+                || args.Contains("--assistant", StringComparer.OrdinalIgnoreCase);
+            window = new PhotinoWindow()
+                .SetTitle(assistant ? "aSaaSinator Assistant" : "aSaaSinator")
+                .SetUseOsDefaultSize(false)
+                .SetSize(assistant ? 460 : 1440, assistant ? 720 : 900)
+                .SetMinSize(assistant ? 320 : 940, assistant ? 400 : 620)
+                .Center()
+                .SetResizable(true)
+                .SetDevToolsEnabled(true)
+                .RegisterCustomSchemeHandler("asaasinator", _registry.HandleCustomScheme)
+                .RegisterWebMessageReceivedHandler(OnWebMessage);
+            if (assistant) window.Topmost = true;
+            TrySetWindowIcon(window);
+
+            // Load as a raw string in both cases: this lets Photino inject its JS bridge
+            // before the shell script runs (file:// loads were racing with injection).
+            string shellHtml = onDisk ? File.ReadAllText(indexPath) : embeddedShell!;
+            window.LoadRawString(ApplyWallpaper(shellHtml));
+            _window = window;
+
+            _browser = new BrowserService(_window);
+            if (smoke)
+            {
+                Console.WriteLine("SMOKE_OK");
+                Environment.Exit(0);
+                return;
+            }
+            if (_loginOnly)
+            {
+                // Load the login screen app instead of the main shell
+                // H1: the app lives at the OS path, not under the user data dir.
+                string loginAppPath = new[]
+                {
+                    "/usr/share/aios/system-apps/login-screen/login-screen.asaapp",
+                    Path.Combine(AppContext.BaseDirectory, "system-apps", "login-screen", "login-screen.asaapp"),
+                    Path.Combine(AppPaths.DataDir, "..", "share", "aios", "system-apps", "login-screen", "login-screen.asaapp")
+                }.FirstOrDefault(File.Exists) ?? string.Empty;
+                if (File.Exists(loginAppPath))
+                {
+                    string loginJson = File.ReadAllText(loginAppPath);
+                    try
+                    {
+                        using var doc = JsonDocument.Parse(loginJson);
+                        var manifest = doc.RootElement.GetProperty("manifest");
+                        var ui = manifest.GetProperty("ui");
+                        string loginHtml = ui.GetProperty("html").GetString()!;
+                        string loginCss = ui.GetProperty("css").GetString()!;
+                        string loginJs = ui.GetProperty("js").GetString()!;
+                        // H2: the login app expects mount(ctx); provide the bridge-backed
+                        // context instead of leaving the screen inert.
+                        string bridge = "<script>(function(){window.__loginSeq=0;window.__loginPending={};" +
+                            "function post(t,p){return new Promise(function(resolve){var id='login-'+(++window.__loginSeq);window.__loginPending[id]=resolve;" +
+                            "try{window.external.sendMessage(JSON.stringify(Object.assign({type:t,requestId:id},p||{})));}catch(e){delete window.__loginPending[id];resolve({success:false,error:String(e)});}});}" +
+                            "try{window.external.receiveMessage(function(raw){try{var m=JSON.parse(raw);if(m&&m.requestId&&window.__loginPending[m.requestId]){var r=window.__loginPending[m.requestId];delete window.__loginPending[m.requestId];r(m);}}catch(e){}});}catch(e){}" +
+                            "var ctx={container:document.querySelector('#app-root')||document.body,appId:'login-screen',appName:'Login Screen',theme:'midnight'," +
+                            "escape:function(v){return String(v==null?'':v).replace(/[&<>\"']/g,function(c){return ({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'})[c];});}," +
+                            "log:function(){},fetchData:function(){return Promise.resolve(null);},post:post," +
+                            "storage:{get:function(){return Promise.resolve(null);},set:function(){return Promise.resolve(true);},remove:function(){return Promise.resolve(true);}}};" +
+                            "if(typeof mount==='function')mount(ctx);})();</script>";
+                        string fullHtml = $"<html><head><style>{loginCss}</style></head><body>{loginHtml}<script>{loginJs}</script>{bridge}</body></html>";
+                        window.LoadRawString(ApplyWallpaper(fullHtml));
+                    }
+                    catch
+                    {
+                        window.LoadRawString(ApplyWallpaper(embeddedShell!));
+                    }
+                }
+                else
+                {
+                    window.LoadRawString(ApplyWallpaper(embeddedShell!));
+                }
+                _window = window;
+                _browser = new BrowserService(_window);
+                _window.WaitForClose();
+                return;
+            }
+            _window.WaitForClose();
+        }
+        catch (Exception ex) when (ex is DllNotFoundException or ApplicationException or TypeInitializationException)
+        {
+            if (!NativeDependencyHint.IsWebKitError(ex) && !NativeDependencyHint.IsWebView2Error(ex)) throw;
+            if (OperatingSystem.IsWindows())
+            {
+                NativeDependencyHint.ShowWindowsError();
+            }
+            else
+            {
+                Console.Error.WriteLine(NativeDependencyHint.Message);
+            }
+            Environment.Exit(1);
+            return;
+        }
+        catch (Exception ex) when (smoke)
+        {
+            Console.Error.WriteLine("SMOKE_FAIL: " + ex.Message);
+            Environment.Exit(1);
+            return;
+        }
+
+        _browser.Close();
+        _analytics.Dispose();
+        Console.WriteLine("asaasinator exited — browser logins kept in the private profile (Advanced → Clear).");
+    }
+
+    /// <summary>
+    /// The OS wallpaper is the shell's own background image, so the aSaaSinator
+    /// window is the desktop rather than a window over a stock desktop. The JPG
+    /// is embedded for the single-file build and inlined as a data URI because
+    /// LoadRawString has no file:// base URL.
+    /// </summary>
+    private static string ApplyWallpaper(string html)
+    {
+        const string token = "__AIOS_WALLPAPER__";
+        if (!html.Contains(token, StringComparison.Ordinal)) return html;
+        string fallback = "linear-gradient(transparent,transparent)";
+        try
+        {
+            byte[] bytes;
+            string onDisk = Path.Combine(AppContext.BaseDirectory, "assets", "aios-wallpaper.jpg");
+            if (File.Exists(onDisk))
+            {
+                bytes = File.ReadAllBytes(onDisk);
+            }
+            else
+            {
+                using var stream = typeof(Program).Assembly.GetManifestResourceStream("asaasinator.assets.aios-wallpaper.jpg");
+                if (stream is null) return html.Replace(token, fallback, StringComparison.Ordinal);
+                using var memory = new MemoryStream();
+                stream.CopyTo(memory);
+                bytes = memory.ToArray();
+            }
+            string uri = "url(\"data:image/jpeg;base64," + Convert.ToBase64String(bytes) + "\")";
+            return html.Replace(token, uri, StringComparison.Ordinal);
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"[wallpaper] {ex.Message}");
+            return html.Replace(token, fallback, StringComparison.Ordinal);
+        }
+    }
+
+    /// <summary>
+    /// Window icons are cosmetic. A missing or unsupported icon file must never
+    /// abort startup — especially in a kiosk image where assets are not shipped
+    /// next to the single-file binary.
+    /// </summary>
+    private static void TrySetWindowIcon(PhotinoWindow window)
+    {
+        try
+        {
+            string name = OperatingSystem.IsWindows() ? "asaasinator.ico" : "asaasinator-192.png";
+            string path = Path.Combine(AppContext.BaseDirectory, "assets", name);
+            if (!File.Exists(path))
+            {
+                Console.Error.WriteLine($"[icon] {path} not found; continuing without a window icon.");
+                return;
+            }
+            window.SetIconFile(path);
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"[icon] SetIconFile failed: {ex.Message}");
+        }
+    }
+
+    private static void OnWebMessage(object? sender, string message) => _ = Task.Run(() => DispatchAsync(message));
+
+    private static async Task DispatchAsync(string raw)
+    {
+        string requestId = string.Empty;
+        try
+        {
+            using var document = JsonDocument.Parse(raw);
+            var root = document.RootElement;
+            requestId = GetString(root, "requestId") ?? string.Empty;
+            string type = GetString(root, "type") ?? string.Empty;
+
+            switch (type)
+            {
+                case "ready": SendHostReady(); break;
+                case "ping": Send(new { type = "pong", requestId }); break;
+                case "jsError":
+                    Console.Error.WriteLine($"[js] {GetString(root, "message")} at line {GetInt(root, "line", 0)}");
+                    break;
+                case "setTheme":
+                    {
+                        string theme = GetString(root, "theme") ?? "browser";
+                        if (_themes.All().Any(t => t.Id == theme)) _settings.Theme = theme;
+                    }
+                    break;
+                case "themeList": Send(new { type = "themeList", requestId, themes = _themes.All(), current = _settings.Theme }); break;
+                case "themeSave": HandleThemeSave(root, requestId); break;
+                case "themeDelete": HandleThemeDelete(root, requestId); break;
+                case "themeDuplicate": HandleThemeDuplicate(root, requestId); break;
+                case "workspaceList": Send(new { type = "workspaceList", requestId, workspaces = _workspaces.List() }); break;
+                case "workspaceSave": HandleWorkspaceSave(root, requestId); break;
+                case "workspaceDelete": HandleWorkspaceDelete(root, requestId); break;
+                case "workspaceImport": HandleWorkspaceImport(root, requestId); break;
+                case "workspaceExport": HandleWorkspaceExport(root, requestId); break;
+                case "generate": await HandleGenerateAsync(root, requestId).ConfigureAwait(false); break;
+                case "fetch": await HandleFetchAsync(root, requestId).ConfigureAwait(false); break;
+                case "models": SendModels(requestId); break;
+                case "ollamaModels":
+                    {
+                        var models = await _ollama.ListModelsAsync().ConfigureAwait(false);
+                        Send(new
+                        {
+                            type = "ollamaModels", requestId, models,
+                            baseUrl = OllamaService.BaseUrl,
+                            available = models.Count > 0,
+                            message = models.Count > 0
+                                ? "Detected installed Ollama models. Selecting one does not download anything."
+                                : "No Ollama daemon/models found at " + OllamaService.BaseUrl + ". Install Ollama and pull a model yourself; this app will not download models."
+                        });
+                    }
+                    break;
+                case "storefront": await SendStorefrontAsync(requestId).ConfigureAwait(false); break;
+                case "backendLogin": await HandleBackendLoginAsync(root, requestId).ConfigureAwait(false); break;
+                case "appSave": HandleAppSave(root, requestId); break;
+                case "sysCall": HandleSysCall(root, requestId); break;
+                case "apiKeySet": HandleApiKeySet(root, requestId); break;
+                case "appList": SendApps(requestId); break;
+                case "appOpen": HandleAppOpen(root, requestId); break;
+                case "appDelete": HandleAppDelete(root, requestId); break;
+                case "appPublish": await HandlePublishAsync(root, requestId).ConfigureAwait(false); break;
+                case "appExport": HandleAppExport(root, requestId); break;
+                case "appImport": HandleAppImport(root, requestId); break;
+                case "appInspect":
+                    {
+                        try { Send(new { type = "packagePreview", requestId, preview = AppPackageService.Inspect(GetString(root, "json") ?? string.Empty) }); }
+                        catch (Exception ex) { Send(new { type = "packagePreview", requestId, success = false, error = ex.Message }); }
+                    }
+                    break;
+                case "feedFixture":
+                    {
+                        string which = GetString(root, "which") ?? string.Empty;
+                        var fixture = which == "digest" ? SeedCatalog.Digest() : SeedCatalog.StoryReader();
+                        Send(new { type = "feedFixtureResult", requestId, success = true, manifest = fixture });
+                    }
+                    break;
+                case "wizardCompose":
+                    {
+                        string what = GetString(root, "what") ?? string.Empty;
+                        string source = GetString(root, "source") ?? string.Empty;
+                        string display = GetString(root, "display") ?? string.Empty;
+                        bool consent = root.TryGetProperty("consent", out var consentNode) && consentNode.ValueKind == JsonValueKind.True;
+                        var validation = WizardService.Validate(what, source, display, consent);
+                        Send(new
+                        {
+                            type = "wizardComposeResult", requestId, success = validation.Ok,
+                            error = validation.Error,
+                            prompt = validation.Ok ? WizardService.ComposePrompt(what, source, display) : null,
+                            host = WizardService.HostOf(source),
+                            useFixture = source.StartsWith("local:", StringComparison.OrdinalIgnoreCase)
+                        });
+                    }
+                    break;
+                case "privacySnapshot":
+                    Send(new
+                    {
+                        type = "privacySnapshot", requestId,
+                        apps = _privacy.Snapshot(), providers = _privacy.Providers()
+                    });
+                    break;
+                case "appWipe":
+                    {
+                        string target = GetString(root, "name") ?? string.Empty;
+                        bool confirm = root.TryGetProperty("confirm", out var c) && c.ValueKind == JsonValueKind.True;
+                        var result = _privacy.Wipe(target, confirm);
+                        Send(new { type = "wipeResult", requestId, success = result.Ok, message = result.Message });
+                        SendApps(string.Empty);
+                        SendFeeds(string.Empty);
+                    }
+                    break;
+                case "feedList": SendFeeds(requestId); break;
+                case "feedPropose": HandleFeedPropose(root, requestId); break;
+                case "feedApprove": HandleFeedApprove(root, requestId); break;
+                case "feedRevoke": HandleFeedRevoke(root, requestId); break;
+                case "feedPublish": HandleFeedPublish(root, requestId); break;
+                case "feedRead": HandleFeedRead(root, requestId); break;
+                case "appVersions": HandleAppVersions(root, requestId); break;
+                case "appVersionDiff": HandleAppVersionDiff(root, requestId); break;
+                case "appRestore": HandleAppRestore(root, requestId); break;
+                case "payments": SendPayments(requestId); break;
+                case "checkout": await HandleCheckoutAsync(root, requestId).ConfigureAwait(false); break;
+                case "entitlements": await SendEntitlementsAsync(requestId).ConfigureAwait(false); break;
+                case "storageGet":
+                case "storageSet":
+                case "storageRemove": HandleStorage(type, root, requestId); break;
+                case "settingsGet": SendSettings(requestId); break;
+                case "settingsSet": HandleSettingsSet(root); break;
+                case "browserShow": HandleBrowserShow(root, requestId); break;
+                case "browserHide": _browser.Hide(); Send(new { type = "browserState", requestId, visible = false }); break;
+                case "browserNavigate": SendBrowserState(requestId, _browser.Navigate(GetString(root, "url"))); break;
+                case "devFsState": SendDevFsState(requestId); break;
+                case "devFsEnable": HandleDevFsEnable(requestId); break;
+                case "devFsDisable": HandleDevFsDisable(requestId); break;
+                case "devFsChooseRoot": HandleDevFsChooseRoot(requestId); break;
+                case "devFsRead": HandleDevFsRead(root, requestId); break;
+                case "devFsWrite": HandleDevFsWrite(root, requestId); break;
+                case "devFsList": HandleDevFsList(root, requestId); break;
+                case "browserBack": SendBrowserState(requestId, _browser.Back()); break;
+                case "browserForward": SendBrowserState(requestId, _browser.Forward()); break;
+                case "browserReload": _browser.Reload(); SendBrowserState(requestId, _browser.CurrentUrl); break;
+                case "browserClose": _browser.Close(); break;
+                case "browserReader": await HandleBrowserReaderAsync(root, requestId).ConfigureAwait(false); break;
+                case "browserSession": HandleBrowserSession(root, requestId); break;
+                case "browserSessionClear":
+                    _sessions.Clear(GetString(root, "domain"));
+                    PersistSessionDomains();
+                    SendOk("browserSessionCleared", requestId);
+                    break;
+                case "loginVerify":
+                    HandleLoginVerify(root, requestId);
+                    break;
+                case "browserClearSession":
+                    _sessions.Clear();
+                    PersistSessionDomains();
+                    _browser.ClearSession();
+                    SendOk("browserSessionCleared", requestId);
+                    break;
+                case "plugins": Send(new { type = "plugins", requestId, plugins = _plugins.Loaded }); break;
+                case "nativeList": SendNativeList(requestId); break;
+                case "semanticSearch": await HandleSemanticSearchAsync(root, requestId).ConfigureAwait(false); break;
+                case "nativeFocus": HandleNative(root, requestId, "focus"); break;
+                case "nativeMinimize": HandleNative(root, requestId, "minimize"); break;
+                case "nativeClose": HandleNative(root, requestId, "close"); break;
+                case "sourceHealth":
+                    {
+                        var health = await _data.CheckSourceAsync(GetString(root, "url") ?? string.Empty).ConfigureAwait(false);
+                        Send(new { type = "sourceHealthResult", requestId, ok = health.Ok, status = health.Status, elapsedMs = health.ElapsedMs, error = health.Error });
+                    }
+                    break;
+                case "analytics": SendAnalytics(requestId); break;
+                case "updateCheck":
+                    Send(new { type = "updateInfo", requestId, info = await _updates.CheckAsync().ConfigureAwait(false) });
+                    break;
+                default: Send(new { type = "error", requestId, error = $"Unknown message type '{type}'." }); break;
+            }
+        }
+        catch (JsonException ex)
+        {
+            Send(new { type = "error", requestId, error = "Malformed IPC JSON: " + ex.Message });
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"[ipc] {ex}");
+            Send(new { type = "error", requestId, error = Friendly(ex) });
+        }
+    }
+
+    private static async Task HandleGenerateAsync(JsonElement root, string requestId)
+    {
+        string prompt = GetString(root, "prompt") ?? string.Empty;
+        string apiKey = GetString(root, "apiKey") ?? string.Empty;
+        string modelId = GetString(root, "modelId") ?? string.Empty;
+        string? modelOverride = GetString(root, "model");
+        bool streaming = root.TryGetProperty("streaming", out var s) && s.ValueKind == JsonValueKind.True && _settings.Streaming;
+
+        if (string.IsNullOrWhiteSpace(modelId))
+        {
+            string provider = GetString(root, "provider") ?? _settings.Provider;
+            modelId = _llm.Catalog.DefaultFor(provider).Id;
+        }
+
+        Console.WriteLine($"[generate] model={modelId} stream={streaming} prompt=\"{Truncate(prompt, 80)}\"");
+        Action<string>? onDelta = streaming
+            ? delta => Send(new { type = "llmProgress", requestId, delta, length = delta.Length })
+            : null;
+
+        try
+        {
+            var manifest = await _llm.GenerateByModelAsync(modelId, prompt, apiKey, onDelta, default, modelOverride).ConfigureAwait(false);
+            Send(new { type = "generateResult", requestId, success = true, manifest });
+        }
+        catch (Exception ex)
+        {
+            // G6: always answer the pending generate request, even on failure.
+            Console.Error.WriteLine($"[generate] failed: {ex.Message}");
+            Send(new { type = "generateResult", requestId, success = false, error = Friendly(ex) });
+        }
+    }
+
+    private static async Task HandleFetchAsync(JsonElement root, string requestId)
+    {
+        DataSourceSpec? source = null;
+        if (root.TryGetProperty("dataSource", out var element) && element.ValueKind == JsonValueKind.Object)
+            source = JsonSerializer.Deserialize<DataSourceSpec>(element.GetRawText(), JsonOptions);
+
+        if (source is null)
+        {
+            Send(new { type = "fetchResult", requestId, success = false, error = "No dataSource in fetch request." });
+            return;
+        }
+
+        var result = await _data.FetchAsync(source, default, GetString(root, "appId") ?? string.Empty).ConfigureAwait(false);
+        var host = string.Empty;
+        try { host = new Uri(DataService.NormalizeUrl(source.Url)).Host; } catch { /* ignore */ }
+
+        var item = new FetchEvent
+        {
+            SourceType = source.Type,
+            Host = host,
+            ModelId = GetString(root, "modelId") ?? string.Empty,
+            AppId = GetString(root, "appId") ?? string.Empty,
+            Success = result.Success,
+            ElapsedMs = result.ElapsedMs,
+            Timestamp = DateTime.UtcNow.ToString("O")
+        };
+        _storage.RecordFetch(item);
+        _analytics.Record(item);
+
+        Send(new
+        {
+            type = "fetchResult", requestId, success = result.Success, kind = result.Kind,
+            data = result.Data, error = result.Error, statusCode = result.StatusCode, elapsedMs = result.ElapsedMs
+        });
+    }
+
+    private static void LoadRepoLinks()
+    {
+        try
+        {
+            string path = Path.Combine(AppContext.BaseDirectory, "config", "repo.json");
+            if (!File.Exists(path)) return; // flag off: no repo link is shipped
+            using var document = JsonDocument.Parse(File.ReadAllText(path));
+            _repoUrl = document.RootElement.GetProperty("repoUrl").GetString() ?? string.Empty;
+            _issuesUrl = document.RootElement.GetProperty("issuesUrl").GetString() ?? string.Empty;
+        }
+        catch (Exception ex) when (ex is IOException or JsonException or KeyNotFoundException)
+        {
+            _repoUrl = string.Empty;
+            _issuesUrl = string.Empty;
+        }
+    }
+
+    private static void SendHostReady()
+    {
+        if (Interlocked.Exchange(ref _hostReadySent, 1) == 1) return;
+        Send(new
+        {
+            type = "hostReady",
+            host = "desktop",
+            version = _shellVersion,
+            buildDate = _buildDate,
+            repoUrl = _repoUrl,
+            issuesUrl = _issuesUrl,
+            credentialStoreWarning = _credentials.Warning,
+            brand = new { productName = _brand.ProductName, osName = _brand.OsName, tagline = _brand.Tagline, accent = _brand.Accent },
+            providers = _llm.ProviderKeys.ToArray(),
+            plugins = _plugins.Loaded,
+            theme = _settings.Theme,
+            themes = _themes.All(),
+            defaultLaunch = _defaultLaunch,
+            appControlsThemeDefault = _appThemeDefault,
+            devFs = new { enabled = _devFs.Enabled, root = _devFs.Root },
+            mountMode = _settings.MountMode,
+            streaming = _settings.Streaming,
+            startupUri = _startupUri,
+            refreshPolicy = new
+            {
+                minSeconds = RefreshPolicy.MinSeconds,
+                maxSeconds = RefreshPolicy.MaxSeconds,
+                maxAttempts = RefreshPolicy.MaxAttempts,
+                backoffBaseMs = 1000
+            }
+        });
+        SendModels(string.Empty);
+        SendApps(string.Empty);
+        SendFeeds(string.Empty);
+        if (!string.IsNullOrEmpty(_startupUri))
+            Send(new { type = "openUri", requestId = string.Empty, uri = _startupUri });
+    }
+
+    private static void SendModels(string requestId) => Send(new
+    {
+        type = "models",
+        requestId,
+        free = _llm.Catalog.Free,
+        paid = _llm.Catalog.Paid,
+        all = _llm.Catalog.All,
+        pluginIds = _plugins.Loaded
+    });
+
+    private static async Task SendStorefrontAsync(string requestId)
+    {
+        var store = await _backend.GetStorefrontAsync().ConfigureAwait(false);
+        Send(new { type = "storefront", requestId, storefront = store });
+    }
+
+    private static async Task HandleBackendLoginAsync(JsonElement root, string requestId)
+    {
+        bool ok = await _backend.LoginAsync(GetString(root, "email") ?? "", GetString(root, "password") ?? "").ConfigureAwait(false);
+        Send(new { type = "backendLoginResult", requestId, success = ok, message = ok ? "Connected." : "Login failed." });
+    }
+
+    private static void HandleApiKeySet(JsonElement root, string requestId)
+    {
+        string provider = GetString(root, "provider") ?? "openai";
+        string key = GetString(root, "key") ?? string.Empty;
+        if (string.IsNullOrWhiteSpace(provider) || string.IsNullOrWhiteSpace(key))
+        {
+            Send(new { type = "apiKeyResult", requestId, success = false, error = "Provider and key are required." });
+            return;
+        }
+        try
+        {
+            _credentials.Store("llm:" + Publishing.Slug(provider), key);
+            Send(new { type = "apiKeyResult", requestId, success = true, provider });
+        }
+        catch (Exception ex)
+        {
+            Send(new { type = "apiKeyResult", requestId, success = false, error = ex.Message });
+        }
+    }
+
+    private static void HandleSysCall(JsonElement root, string requestId)
+    {
+        string appId = GetString(root, "appId") ?? string.Empty;
+        string op = GetString(root, "op") ?? string.Empty;
+        var data = _system.Execute(appId, op, root, out string error);
+        // H9: browserOpen is the one op that needs the shell's real browser window.
+        if (string.IsNullOrEmpty(error) && op.Equals("browserOpen", StringComparison.OrdinalIgnoreCase))
+        {
+            string url = GetString(root, "url") ?? string.Empty;
+            try { _browser.Show(80, 120, 1000, 680); _browser.Navigate(url); }
+            catch (Exception ex) { error = ex.Message; }
+        }
+        Send(new { type = "sysResult", requestId, success = string.IsNullOrEmpty(error), data, error });
+    }
+
+    private static void HandleAppSave(JsonElement root, string requestId)
+    {
+        AppManifest? manifest = null;
+        if (root.TryGetProperty("manifest", out var m) && m.ValueKind == JsonValueKind.Object)
+            manifest = JsonSerializer.Deserialize<AppManifest>(m.GetRawText(), JsonOptions);
+        if (manifest is null)
+        {
+            Send(new { type = "appSaved", requestId, success = false, error = "No manifest supplied." });
+            return;
+        }
+        // G2: never overwrite a saved app silently; the shell must confirm first.
+        string requested = GetString(root, "name") ?? string.Empty;
+        string targetName = Publishing.IsValidName(requested) ? Publishing.NormalizeName(requested) : Publishing.Slug(manifest.AppId);
+        bool overwrite = root.TryGetProperty("overwrite", out var ow) && ow.ValueKind == JsonValueKind.True;
+        if (!overwrite && _registry.FindByName(targetName) is not null)
+        {
+            Send(new
+            {
+                type = "appSaved", requestId, success = false, conflict = true,
+                error = $"An app named '{targetName}' already exists. Confirm to overwrite it."
+            });
+            return;
+        }
+        var result = _registry.SaveValidated(manifest, GetString(root, "name"), GetString(root, "tier") ?? "free");
+        if (!result.Ok)
+        {
+            Send(new
+            {
+                type = "appSaved", requestId, success = false,
+                error = result.Error, problems = result.Problems
+            });
+            return;
+        }
+        var app = result.App!;
+        Send(new { type = "appSaved", requestId, success = true, app, uri = Publishing.ToUri(app.Name) });
+    }
+
+    private static void HandleAppExport(JsonElement root, string requestId)
+    {
+        try
+        {
+            AppManifest? manifest = null;
+            if (root.TryGetProperty("manifest", out var m) && m.ValueKind == JsonValueKind.Object)
+                manifest = JsonSerializer.Deserialize<AppManifest>(m.GetRawText(), JsonOptions);
+
+            string? name = GetString(root, "name");
+            if (manifest is null && !string.IsNullOrEmpty(name))
+            {
+                var stored = _registry.FindByName(name);
+                if (stored is not null)
+                    manifest = JsonSerializer.Deserialize<AppManifest>(stored.ManifestJson, JsonOptions);
+            }
+
+            if (manifest is null)
+            {
+                Send(new { type = "appExportResult", requestId, success = false, error = "No app to export." });
+                return;
+            }
+
+            string tier = GetString(root, "tier") ?? "free";
+            string json = AppPackageService.Export(manifest, name ?? manifest.AppId, tier);
+            string fileName = AppPackageService.SuggestedFileName(
+                Publishing.IsValidName(name ?? string.Empty) ? name! : manifest.AppId);
+            Send(new { type = "appExportResult", requestId, success = true, json, fileName });
+        }
+        catch (Exception ex)
+        {
+            Send(new { type = "appExportResult", requestId, success = false, error = ex.Message });
+        }
+    }
+
+    private static void HandleAppImport(JsonElement root, string requestId)
+    {
+        try
+        {
+            var (manifest, name, tier) = AppPackageService.Import(GetString(root, "json") ?? string.Empty);
+            var app = _registry.Save(manifest, name, tier, "imported");
+            Send(new
+            {
+                type = "appImported", requestId, success = true, app,
+                uri = Publishing.ToUri(app.Name), manifest
+            });
+        }
+        catch (Exception ex)
+        {
+            Send(new { type = "appImported", requestId, success = false, error = ex.Message });
+        }
+    }
+
+    private static void SendFeeds(string requestId) =>
+        Send(new { type = "feedList", requestId, grants = _feeds.List() });
+
+    private static void HandleFeedPropose(JsonElement root, string requestId)
+    {
+        var fields = root.TryGetProperty("fields", out var f) && f.ValueKind == JsonValueKind.Array
+            ? f.EnumerateArray().Select(x => x.GetString() ?? string.Empty).Where(x => x.Length > 0).ToArray()
+            : Array.Empty<string>();
+        var grant = _feeds.Propose(
+            GetString(root, "name") ?? "feed",
+            GetString(root, "sourceApp") ?? string.Empty,
+            GetString(root, "destApp") ?? string.Empty,
+            fields);
+        SendFeeds(string.Empty);
+        Send(new { type = "feedResult", requestId, success = true, grant });
+    }
+
+    private static void HandleFeedApprove(JsonElement root, string requestId)
+    {
+        bool ok = _feeds.Approve(
+            GetString(root, "id") ?? string.Empty,
+            GetString(root, "side") ?? string.Empty,
+            GetString(root, "app") ?? string.Empty);
+        SendFeeds(string.Empty);
+        Send(new { type = "feedResult", requestId, success = ok, message = ok ? "Permission recorded." : "Grant or app mismatch." });
+    }
+
+    private static void HandleFeedRevoke(JsonElement root, string requestId)
+    {
+        bool ok = _feeds.Revoke(GetString(root, "id") ?? string.Empty);
+        SendFeeds(string.Empty);
+        Send(new { type = "feedResult", requestId, success = ok, message = ok ? "Feed revoked." : "Grant not found." });
+    }
+
+    private static void HandleFeedPublish(JsonElement root, string requestId)
+    {
+        if (!root.TryGetProperty("data", out var data))
+        {
+            Send(new { type = "feedResult", requestId, success = false, message = "No feed data supplied." });
+            return;
+        }
+        string id = GetString(root, "id") ?? string.Empty;
+        if (string.IsNullOrEmpty(id))
+            id = _feeds.FindActiveByName(GetString(root, "feed") ?? string.Empty)?.Id ?? string.Empty;
+        bool ok = _feeds.Publish(
+            id,
+            GetString(root, "sourceApp") ?? string.Empty,
+            data);
+        Send(new { type = "feedResult", requestId, success = ok, message = ok ? "Feed published." : "Feed not active for this source app." });
+    }
+
+    private static void HandleFeedRead(JsonElement root, string requestId)
+    {
+        string id = GetString(root, "id") ?? string.Empty;
+        if (string.IsNullOrEmpty(id))
+            id = _feeds.FindActiveByName(GetString(root, "feed") ?? string.Empty)?.Id ?? string.Empty;
+        var data = _feeds.Read(
+            id,
+            GetString(root, "destApp") ?? string.Empty);
+        Send(new
+        {
+            type = "feedResult", requestId, success = data is not null, data,
+            message = data is null ? "Feed not active for this destination app." : null
+        });
+    }
+
+    private static void HandleAppVersions(JsonElement root, string requestId)
+    {
+        string name = Publishing.NormalizeName(GetString(root, "name") ?? string.Empty);
+        var versions = _storage.ListVersions(name)
+            .Select(v => new { version = v.Version, createdAt = v.CreatedAt }).ToArray();
+        Send(new { type = "appVersions", requestId, name, versions });
+    }
+
+    private static void HandleAppVersionDiff(JsonElement root, string requestId)
+    {
+        string name = Publishing.NormalizeName(GetString(root, "name") ?? string.Empty);
+        int version = GetInt(root, "version", 0);
+        string? oldJson = _storage.GetVersion(name, version);
+        var current = _registry.FindByName(name);
+        Send(new
+        {
+            type = "appVersionDiff", requestId, name, version,
+            success = oldJson is not null && current is not null,
+            oldJson,
+            newJson = current?.ManifestJson,
+            error = oldJson is null ? "Version not found." : current is null ? "App not found." : null
+        });
+    }
+
+    private static void HandleAppRestore(JsonElement root, string requestId)
+    {
+        try
+        {
+            string name = Publishing.NormalizeName(GetString(root, "name") ?? string.Empty);
+            int version = GetInt(root, "version", 0);
+            string? json = _storage.GetVersion(name, version);
+            if (json is null)
+            {
+                Send(new { type = "appRestored", requestId, success = false, error = "Version not found." });
+                return;
+            }
+            var manifest = JsonSerializer.Deserialize<AppManifest>(json, JsonOptions)
+                ?? throw new LlmException("Stored version could not be parsed.");
+            string tier = _registry.FindByName(name)?.Tier ?? "free";
+            var app = _registry.Save(manifest, name, tier, "restored");
+            Send(new { type = "appRestored", requestId, success = true, manifest, uri = Publishing.ToUri(app.Name) });
+        }
+        catch (Exception ex)
+        {
+            Send(new { type = "appRestored", requestId, success = false, error = ex.Message });
+        }
+    }
+
+    private static void SendApps(string requestId) =>
+        Send(new { type = "appList", requestId, apps = _registry.List() });
+
+    private static void HandleAppOpen(JsonElement root, string requestId)
+    {
+        string uri = GetString(root, "uri") ?? string.Empty;
+        var manifest = _registry.ResolveUri(uri);
+        string host = string.Empty;
+        try { host = new Uri(uri).Host; } catch { /* not a URI: no stored identity */ }
+        var stored = string.IsNullOrEmpty(host) ? null : _registry.FindByName(host);
+        Send(new
+        {
+            type = "appResolved", requestId,
+            success = manifest is not null,
+            manifest,
+            name = stored?.Name ?? string.Empty,
+            system = stored?.System ?? false,
+            source = stored?.Source ?? string.Empty,
+            error = manifest is null ? $"No saved app for '{uri}'." : null
+        });
+    }
+
+    private static void HandleAppDelete(JsonElement root, string requestId)
+    {
+        bool ok = _registry.Delete(GetString(root, "name") ?? string.Empty);
+        Send(new { type = "appDeleted", requestId, success = ok });
+        SendApps(string.Empty);
+    }
+
+    private static async Task HandlePublishAsync(JsonElement root, string requestId)
+    {
+        var result = await _registry.PublishAsync(
+            GetString(root, "name") ?? string.Empty,
+            GetString(root, "publisherKey") ?? string.Empty).ConfigureAwait(false);
+        Send(new { type = "publishResult", requestId, success = result.Ok, message = result.Message });
+    }
+
+    private static void SendPayments(string requestId) => Send(new
+    {
+        type = "payments", requestId,
+        providers = _payments.Providers.Select(p => new { p.Id, p.Label })
+    });
+
+    private static async Task HandleCheckoutAsync(JsonElement root, string requestId)
+    {
+        string appId = GetString(root, "appId") ?? string.Empty;
+        string provider = GetString(root, "provider") ?? "stripe";
+        int price = root.TryGetProperty("priceCents", out var p) && p.TryGetInt32(out int v) ? v : 0;
+        var result = await _payments.CheckoutAsync(appId, provider, price, "USD").ConfigureAwait(false);
+        Send(new { type = "checkoutResult", requestId, result });
+    }
+
+    private static async Task SendEntitlementsAsync(string requestId) =>
+        Send(new { type = "entitlements", requestId, entitlements = await _backend.GetEntitlementsAsync().ConfigureAwait(false) });
+
+    private static void SendSettings(string requestId) => Send(new { type = "settings", requestId, values = _settings.All() });
+
+    // Per-app key/value storage for generated apps (Bridge API v1: storageGet/storageSet/storageRemove).
+    // The shell fills in appId from the running app; values are strings.
+    private static void HandleStorage(string type, JsonElement root, string requestId)
+    {
+        // The shell owns app identity: it overwrites appId in the iframe bridge and
+        // blocks storage* in ctx.post for shadow apps, so app code cannot forge it.
+        // Do not track a global "current app" here — focusing another instance does
+        // not remount apps, so a global id would silently cross wire their storage.
+        string appId = GetString(root, "appId") ?? string.Empty;
+        if (string.IsNullOrWhiteSpace(appId))
+        {
+            Send(new { type = "storageResult", requestId, success = false, error = "No app id supplied." });
+            return;
+        }
+        string key = GetString(root, "key") ?? string.Empty;
+        string? error = null;
+        string? value = null;
+        bool ok;
+        switch (type)
+        {
+            case "storageGet":
+                ok = _appKv.TryGet(appId, key, out value, out error);
+                break;
+            case "storageSet":
+                string? newValue = GetString(root, "value");
+                if (newValue is null) { ok = false; error = "value must be a string"; }
+                else ok = _appKv.TrySet(appId, key, newValue, out error);
+                break;
+            default:
+                ok = _appKv.TryRemove(appId, key, out error);
+                break;
+        }
+        Send(new { type = "storageResult", requestId, success = ok, value, error });
+    }
+
+    private static void HandleSettingsSet(JsonElement root)
+    {
+        string key = GetString(root, "key") ?? string.Empty;
+        string value = GetString(root, "value") ?? string.Empty;
+        if (key.Length == 0 || key is "customThemes" or "devFsAccess" or "devFsRoot" or "defaultLaunchChosen" or "workspaces")
+            return; // these have dedicated, validated handlers
+        _storage.SetSetting(key, value);
+        if (key == "defaultLaunch") _settings.DefaultLaunchChosen = true;
+    }
+
+    private static void HandleThemeSave(JsonElement root, string requestId)
+    {
+        ThemeDefinition? theme = null;
+        try
+        {
+            if (root.TryGetProperty("theme", out var node))
+                theme = JsonSerializer.Deserialize<ThemeDefinition>(node.GetRawText(), JsonOptions);
+        }
+        catch (JsonException) { }
+        var result = theme is null
+            ? new ThemeResult { Success = false, Error = "Invalid theme data." }
+            : _themes.Save(theme);
+        SendThemeResult("themeSaved", requestId, result);
+    }
+
+    private static void HandleThemeDelete(JsonElement root, string requestId) =>
+        SendThemeResult("themeDeleted", requestId, _themes.Delete(GetString(root, "id") ?? string.Empty));
+
+    private static void HandleThemeDuplicate(JsonElement root, string requestId)
+    {
+        string name = GetString(root, "name") ?? string.Empty;
+        var result = _themes.Duplicate(GetString(root, "id") ?? string.Empty,
+            string.IsNullOrWhiteSpace(name) ? null : name);
+        SendThemeResult("themeDuplicated", requestId, result);
+    }
+
+    private static void SendThemeResult(string type, string requestId, ThemeResult result)
+    {
+        Send(new { type, requestId, success = result.Success, theme = result.Theme, error = result.Error });
+        Send(new { type = "themeList", requestId = string.Empty, themes = _themes.All(), current = _settings.Theme });
+    }
+
+    private static void HandleWorkspaceSave(JsonElement root, string requestId)
+    {
+        WorkspaceSpec? workspace = null;
+        try
+        {
+            if (root.TryGetProperty("workspace", out var node))
+                workspace = JsonSerializer.Deserialize<WorkspaceSpec>(node.GetRawText(), JsonOptions);
+        }
+        catch (JsonException) { }
+        var result = workspace is null
+            ? new WorkspaceResult { Success = false, Error = "Invalid workspace data." }
+            : _workspaces.Save(workspace);
+        Send(new { type = "workspaceSaved", requestId, success = result.Success, workspace = result.Workspace, error = result.Error });
+    }
+
+    private static void HandleWorkspaceDelete(JsonElement root, string requestId)
+    {
+        var result = _workspaces.Delete(GetString(root, "name") ?? string.Empty);
+        Send(new { type = "workspaceDeleted", requestId, success = result.Success, error = result.Error });
+    }
+
+    private static void HandleWorkspaceImport(JsonElement root, string requestId)
+    {
+        var result = _workspaces.Import(GetString(root, "json") ?? string.Empty);
+        Send(new { type = "workspaceImported", requestId, success = result.Success, workspace = result.Workspace, error = result.Error });
+    }
+
+    private static void HandleWorkspaceExport(JsonElement root, string requestId)
+    {
+        string json = _workspaces.Export(GetString(root, "name") ?? string.Empty);
+        if (json.Length == 0)
+            Send(new { type = "workspaceExported", requestId, success = false, error = "Workspace not found." });
+        else
+            Send(new { type = "workspaceExported", requestId, success = true, json, fileName = Publishing.Slug(GetString(root, "name") ?? "workspace") + ".asaworkspace" });
+    }
+
+    private static async Task HandleSemanticSearchAsync(JsonElement root, string requestId)
+    {
+        string query = GetString(root, "query") ?? string.Empty;
+        var result = await _semantic.SearchAsync(query).ConfigureAwait(false);
+        Send(new { type = "semanticSearchResult", requestId, success = result.Ok, mode = result.Mode, names = result.Names, error = result.Error });
+    }
+
+    private static void SendNativeList(string requestId) => Send(new
+    {
+        type = "nativeList", requestId,
+        supported = _native is not null,
+        windows = _native?.List() ?? new List<NativeWindow>()
+    });
+
+    private static void HandleNative(JsonElement root, string requestId, string action)
+    {
+        bool ok = false;
+        if (_native is not null && root.TryGetProperty("id", out var idNode) && idNode.TryGetInt64(out long id))
+            ok = action switch
+            {
+                "focus" => _native.Focus(id),
+                "minimize" => _native.Minimize(id),
+                "close" => _native.Close(id),
+                _ => false
+            };
+        Send(new { type = "nativeResult", requestId, action, success = ok });
+        SendNativeList(string.Empty);
+    }
+
+    private static void SendDevFsState(string requestId) => Send(new
+    {
+        type = "devFsState", requestId, enabled = _devFs.Enabled, root = _devFs.Root
+    });
+
+    private static void HandleDevFsEnable(string requestId)
+    {
+        _devFs.Enable();
+        BrowserService.AllowFile = true;
+        Send(new { type = "devFsEnabled", requestId, success = true, enabled = true, root = _devFs.Root });
+    }
+
+    private static void HandleDevFsDisable(string requestId)
+    {
+        _devFs.Disable();
+        BrowserService.AllowFile = false;
+        Send(new { type = "devFsDisabled", requestId, success = true, enabled = false, root = string.Empty });
+    }
+
+    private static void HandleDevFsChooseRoot(string requestId)
+    {
+        if (!_devFs.Enabled)
+        {
+            Send(new { type = "devFsRootResult", requestId, success = false, error = "Experimental dev filesystem access is off." });
+            return;
+        }
+        string[]? picked = null;
+        try
+        {
+            _window.Invoke(() => picked = _window.ShowOpenFolder(
+                "Choose the folder dev mode may read and write", AppPaths.DataDir, false));
+        }
+        catch (Exception ex)
+        {
+            Send(new { type = "devFsRootResult", requestId, success = false, error = ex.Message });
+            return;
+        }
+        if (picked is null || picked.Length == 0 || string.IsNullOrWhiteSpace(picked[0]))
+        {
+            Send(new { type = "devFsRootResult", requestId, success = false, error = "No folder was chosen." });
+            return;
+        }
+        bool ok = _devFs.SetRoot(picked[0], out string error);
+        Send(new { type = "devFsRootResult", requestId, success = ok, error, root = _devFs.Root });
+    }
+
+    private static void HandleDevFsRead(JsonElement root, string requestId)
+    {
+        var result = _devFs.Read(GetString(root, "path"));
+        Send(new { type = "devFsReadResult", requestId, success = result.Success, error = result.Error, content = result.Content });
+    }
+
+    private static void HandleDevFsWrite(JsonElement root, string requestId)
+    {
+        var result = _devFs.Write(GetString(root, "path"), GetString(root, "content"));
+        Send(new { type = "devFsWriteResult", requestId, success = result.Success, error = result.Error });
+    }
+
+    private static void HandleDevFsList(JsonElement root, string requestId)
+    {
+        var result = _devFs.List(GetString(root, "path"));
+        Send(new { type = "devFsListResult", requestId, success = result.Success, error = result.Error, entries = result.Entries });
+    }
+
+    private static void HandleBrowserShow(JsonElement root, string requestId)
+    {
+        int x = GetInt(root, "x", 80), y = GetInt(root, "y", 120);
+        int w = GetInt(root, "width", 1000), h = GetInt(root, "height", 680);
+        _browser.Show(x, y, w, h);
+        Send(new { type = "browserState", requestId, visible = true, url = _browser.CurrentUrl });
+    }
+
+    private static void SendBrowserState(string requestId, string url) => Send(new
+    {
+        type = "browserState", requestId, visible = true, url,
+        canBack = _browser.CanGoBack, canForward = _browser.CanGoForward
+    });
+
+    private static void HandleLoginVerify(JsonElement root, string requestId)
+    {
+        // S7: one password check for both entry points (real OS account, throttled).
+        var result = _system.VerifyKioskPassword(GetString(root, "password"));
+        Send(new { type = "loginResult", requestId, success = result.Ok, error = result.Ok ? null : result.Error });
+        if (result.Ok && _loginOnly)
+        {
+            Console.WriteLine("LOGIN_SUCCESS");
+            Environment.Exit(0);
+        }
+    }
+
+    private static void HandleBrowserSession(JsonElement root, string requestId)
+    {
+        string domain = GetString(root, "domain") ?? string.Empty;
+        string header = GetString(root, "headerName") ?? "Cookie";
+        string value = GetString(root, "headerValue") ?? string.Empty;
+        _sessions.Set(domain, header, value);
+        PersistSessionDomains();
+        Send(new { type = "browserSession", requestId, success = true, domain = SessionDomain(domain), headerName = header });
+    }
+
+    private static async Task HandleBrowserReaderAsync(JsonElement root, string requestId)
+    {
+        string url = GetString(root, "url") ?? string.Empty;
+        var result = await _data.FetchBrowserPageAsync(url).ConfigureAwait(false);
+        Send(new
+        {
+            type = "browserReaderResult", requestId, success = result.Success,
+            html = result.Success ? result.Data as string : null,
+            url, error = result.Error, statusCode = result.StatusCode
+        });
+    }
+
+    private static void SendAnalytics(string requestId) => Send(new
+    {
+        type = "analytics", requestId,
+        sources = _analytics.TopSources(),
+        hosts = _analytics.TopHosts(),
+        models = _analytics.ModelUsage()
+    });
+
+    private static void PersistSessionDomains() => _storage.SetSetting(
+        "sessionDomains",
+        JsonSerializer.Serialize(_sessions.All.Select(g => g.Domain).Distinct().ToArray()));
+
+    private static void SendOk(string type, string requestId) => Send(new { type, requestId, success = true });
+
+    private static void Send(object payload)
+    {
+        try { _window.SendWebMessage(JsonSerializer.Serialize(payload, JsonOptions)); }
+        catch (Exception ex) { Console.Error.WriteLine($"[ipc] Could not send web message: {ex.Message}"); }
+    }
+
+    private static string? GetString(JsonElement element, string name) =>
+        element.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.String ? value.GetString() : null;
+
+    private static int GetInt(JsonElement element, string name, int fallback) =>
+        element.TryGetProperty(name, out var value) && value.TryGetInt32(out int number) ? number : fallback;
+
+    private static string SessionDomain(string value) => value.Trim().ToLowerInvariant()
+        .Replace("https://", "").Replace("http://", "").Split('/')[0].Split(':')[0];
+
+    private static string Friendly(Exception ex) => ex switch
+    {
+        LlmException or ArgumentException or HttpRequestException => ex.Message,
+        _ => $"{ex.GetType().Name}: {ex.Message}"
+    };
+
+    private static string Truncate(string value, int max) =>
+        string.IsNullOrEmpty(value) ? string.Empty : value.Length <= max ? value : value[..max] + "…";
+
+    internal static string? ReadEmbedded(string name)
+    {
+        using var stream = typeof(Program).Assembly.GetManifestResourceStream(name);
+        if (stream is null) return null;
+        using var reader = new StreamReader(stream);
+        return reader.ReadToEnd();
+    }
+
+    private static string ResolveWebRoot()
+    {
+        string[] candidates =
+        {
+            Path.Combine(AppContext.BaseDirectory, "wwwroot"),
+            Path.Combine(Directory.GetCurrentDirectory(), "wwwroot"),
+            Path.Combine(Directory.GetCurrentDirectory(), "..", "wwwroot")
+        };
+        foreach (string candidate in candidates)
+        {
+            string full = Path.GetFullPath(candidate);
+            if (File.Exists(Path.Combine(full, "index.html"))) return full;
+        }
+        return Path.Combine(AppContext.BaseDirectory, "wwwroot");
+    }
+}
+
+
+

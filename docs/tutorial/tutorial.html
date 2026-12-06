@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>aSaaSinator — narrated tutorial</title>
+<style>
+:root{--bg:#f1f3f6;--panel:#fff;--line:#d9dee6;--text:#202124;--muted:#5f6368;--blue:#1a73e8;--green:#188038;--soft:#e8f0fe}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,sans-serif;padding:28px}
+.wrap{max-width:1080px;margin:auto}header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
+h1{font-size:24px;margin:0}header p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.controls{display:flex;gap:8px;flex-wrap:wrap}
+button{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:9px;padding:9px 14px;cursor:pointer;font-weight:600;font-size:13px}
+button.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+button:disabled{opacity:.5;cursor:not-allowed}
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 8px 30px rgba(60,64,67,.12)}
+.screen{height:430px;position:relative;overflow:hidden;background:#fff}
+.slide{display:none;height:100%;animation:fade .5s ease}.slide.active{display:block}
+@keyframes fade{from{opacity:0;transform:scale(.99)}to{opacity:1;transform:scale(1)}}
+.mock-navbar{height:42px;background:#dee1e6;display:flex;align-items:center;gap:10px;padding:0 14px;border-bottom:1px solid #c6cad1}
+.mock-logo{width:24px;height:24px;border-radius:7px;background:linear-gradient(135deg,#1a73e8,#34a853);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center}
+.mock-omni{flex:1;height:26px;background:#fff;border:1px solid #c9d2dc;border-radius:999px;display:flex;align-items:center;padding:0 12px;font-size:11px;color:var(--muted)}
+.mock-tabs{height:34px;background:#dee1e6;display:flex;align-items:flex-end;gap:4px;padding:0 14px}
+.mock-tab{background:transparent;padding:8px 14px;border-radius:9px 9px 0 0;font-size:11px;font-weight:700;color:var(--muted)}
+.mock-tab.on{background:#fff;color:var(--blue);box-shadow:0 -1px 3px rgba(0,0,0,.06)}
+.mock-tab.browser{background:#e8f0fe;color:#174ea6;border-top:3px solid #1a73e8}
+.mock-body{display:flex;height:calc(100% - 76px)}
+.mock-side{width:270px;border-right:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:10px;background:#f8f9fb}
+.mock-main{flex:1;padding:24px;overflow:hidden}
+.field{height:34px;border:1px solid var(--line);border-radius:8px;background:#fff;display:flex;align-items:center;padding:0 10px;font-size:11px;color:var(--muted)}
+.field.tall{height:74px;align-items:flex-start;padding-top:9px}
+.btn{border-radius:8px;padding:9px 11px;font-size:11px;font-weight:700;text-align:center;color:#fff;background:linear-gradient(135deg,#1a73e8,#34a853)}
+.btn.small{background:#e8f0fe;color:#174ea6;border:1px solid #c3d7f7}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px;background:#f8f9fb}
+.card b{display:block;color:var(--blue);font-size:20px;margin-bottom:4px}
+.card span{font-size:11px;color:var(--muted)}
+.uri{display:inline-block;background:#e8f0fe;color:#174ea6;border:1px solid #c3d7f7;border-radius:999px;padding:7px 12px;font:12px Consolas,monospace;margin-top:14px}
+.badge{display:inline-block;background:#e6f4ea;color:#188038;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:700;margin-left:8px}
+.login{width:320px;margin:50px auto;border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 8px 20px rgba(60,64,67,.1)}
+.login h3{margin:0 0 16px;font-size:18px}
+.end{height:100%;display:grid;place-items:center;text-align:center;background:linear-gradient(135deg,#f8fbff,#eef4ff)}
+.end h2{font-size:34px;margin:0 0 8px}.end p{color:var(--muted)}
+.captionbar{padding:12px 18px;background:#202124;color:#fff;font:600 12px "Segoe UI",system-ui,sans-serif;min-height:44px;display:flex;align-items:center}
+.narration{padding:18px;background:var(--panel);border-top:1px solid var(--line);font-size:14px;line-height:1.65;color:var(--muted)}
+.transcript{margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.transcript details{font-size:13px;color:var(--muted);line-height:1.7}
+.summary{display:flex;gap:8px;align-items:center;margin-top:14px;font-size:12px;color:var(--muted)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--line)}.dot.on{background:var(--blue)}
+</style></head><body><div class="wrap">
+<header><div><h1>aSaaSinator — your first app</h1><p>Narrated tutorial · plays with your browser's speech engine</p></div>
+<div class="controls"><button id="play" class="primary">▶ Play narration</button><button id="next">Next →</button><button id="transcriptBtn">Transcript</button></div></header>
+
+<div class="stage">
+  <div class="screen">
+    <div class="slide active" id="s0">
+      <div class="mock-navbar"><div class="mock-logo">aS</div><div class="mock-omni">🔒 &nbsp;http(s) address → web tab &nbsp;·&nbsp; app name → saved app</div><div class="btn small" style="padding:5px 12px">Open</div></div>
+      <div class="mock-tabs"><div class="mock-tab on">WORKBENCH</div><div class="mock-tab">APP STORE / CATALOG</div><div class="mock-tab browser">🌐 Browser · session</div></div>
+      <div class="mock-body"><div class="mock-side"><div class="field">Describe the micro-app you want…</div></div><div class="mock-main"><h2 style="margin:0">Welcome to aSaaSinator</h2><p style="color:var(--muted)">A small app factory on your desktop.</p></div></div>
+    </div>
+    <div class="slide" id="s1">
+      <div class="mock-navbar"><div class="mock-logo">aS</div><div class="mock-omni">🔒 &nbsp;http(s) address → web tab &nbsp;·&nbsp; app name → saved app</div></div>
+      <div class="mock-tabs"><div class="mock-tab on">WORKBENCH</div><div class="mock-tab">APP STORE / CATALOG</div><div class="mock-tab browser">🌐 Browser · session</div></div>
+      <div class="mock-body">
+        <div class="mock-side"><div class="field tall">My first test app</div><div class="field">🧪 Test / random builder</div><div class="field">no API key needed</div><div class="btn">⚡ Generate micro-app</div><div class="btn small">🧪 Try a test app (no key)</div></div>
+        <div class="mock-main"><h2 style="margin:0 0 4px">My First Test App</h2><div class="badge">Data ready</div><div class="cards"><div class="card"><b>$1.00</b><span>Asset one</span></div><div class="card"><b>$2.00</b><span>Asset two</span></div><div class="card"><b>$3.00</b><span>Asset three</span></div></div></div>
+      </div>
+    </div>
+    <div class="slide" id="s2">
+      <div class="mock-navbar"><div class="mock-logo">aS</div><div class="mock-omni">🔒 &nbsp;my-first-app</div></div>
+      <div class="mock-tabs"><div class="mock-tab on">WORKBENCH</div><div class="mock-tab">APP STORE / CATALOG</div><div class="mock-tab browser">🌐 Browser · session</div></div>
+      <div class="mock-body"><div class="mock-side"><div class="field">my-first-app</div><div class="btn small">Save</div><div class="btn small">Export .asaapp</div><div class="btn small">Import .asaapp</div></div>
+      <div class="mock-main"><h2 style="margin:0">Saved &amp; portable</h2><div class="uri">asaasinator://my-first-app.faketld</div><p style="color:var(--muted)">A small .asaapp file can be shipped as an example.</p></div></div>
+    </div>
+    <div class="slide" id="s3">
+      <div class="mock-navbar"><div class="mock-logo">aS</div><div class="mock-omni">🔒 &nbsp;https://example.com</div></div>
+      <div class="mock-tabs"><div class="mock-tab">WORKBENCH</div><div class="mock-tab">APP STORE / CATALOG</div><div class="mock-tab browser">🌐 Browser · session</div></div>
+      <div class="login"><h3>Sign in</h3><div class="field">email</div><div style="height:10px"></div><div class="field">••••••••</div><div style="height:12px"></div><div class="btn">Sign in</div><div class="badge">Logins remembered</div></div>
+    </div>
+    <div class="slide" id="s4"><div class="end"><div><h2>Build · save · ship</h2><p>Docs: HOW_TO_RUN.md &nbsp;·&nbsp; Support: SUPPORT.md</p><img src="qa-first-app.jpeg" alt="aSaaSinator first app" style="width:420px;border:1px solid #d9dee6;border-radius:10px;margin-top:14px"></div></div></div>
+  </div>
+  <div class="captionbar" id="caption">http(s) → web tab · anything else → saved app</div>
+  <div class="narration" id="narration"></div>
+</div>
+
+<div class="summary" id="dots"></div>
+<div class="transcript"><details id="transcript"><summary>Full transcript</summary><div id="transcriptText"></div></details></div>
+</div>
+
+<script>
+const slides=[
+ {caption:"http(s) → web tab · anything else → saved app",text:"Welcome to aSaaSinator. Think of it as a small app factory on your desktop. Along the top is one address box: type a web address and you get a browser tab; type an app name and you open a saved app. The three tabs are Workbench, App Store, and Browser."},
+ {caption:"No API key needed for the test builder",text:"You do not need an API key to try this. Click Try a test app, no key. aSaaSinator picks a safe offline model, writes a prompt, and builds a complete micro-app — HTML, styles, JavaScript and a data strategy. Watch the workspace: the app appears without the shell ever reloading. If it declares a data source, the fetch happens in C sharp, so browser CORS never gets in the way."},
+ {caption:"Saved as asaasinator://my-first-app.faketld",text:"Give it a name and press Save. It becomes asaasinator slash slash my-first-app dot faketld — a private, reusable address you can type into the top bar any time. Export downloads the whole app as a small dot a s a app file, so you can ship it as an example or import it on another machine."},
+ {caption:"Logins remembered · clear from Advanced",text:"Now the browser tab. It looks like a normal browser, and it is — JavaScript and logins work. Sign in to a site you own or are allowed to use. aSaaSinator keeps that private profile between launches, so you do not sign in every time. If you need to scrape an authenticated page from an app, open Advanced and optionally add a session header. Clear saved logins there when you are done."},
+ {caption:"Build · save · ship",text:"That is the whole loop: pick a model, describe an app, mount it, save it, and reuse a logged-in site when you need one. The how-to guide and support links are in the docs folder. Happy building."}
+];
+let i=0,playing=false,utterance=null;
+const $=id=>document.getElementById(id);
+function render(){
+  document.querySelectorAll('.slide').forEach((el,n)=>el.classList.toggle('active',n===i));
+  $('caption').textContent=slides[i].caption;
+  $('narration').textContent=slides[i].text;
+  $('dots').innerHTML=slides.map((_,n)=>'<span class="dot'+(n===i?' on':'')+'"></span>').join('');
+}
+function stop(){playing=false;if(window.speechSynthesis)speechSynthesis.cancel();$('play').textContent='▶ Play narration';}
+function speak(){
+  if(!window.speechSynthesis){$('caption').textContent='Speech synthesis unavailable — read the narration below.';return;}
+  speechSynthesis.cancel();
+  utterance=new SpeechSynthesisUtterance(slides[i].text);
+  utterance.rate=1.0;utterance.pitch=1.0;
+  utterance.onend=()=>{if(playing&&i<slides.length-1){i++;render();speak();}else{stop();}};
+  speechSynthesis.speak(utterance);
+}
+$('play').addEventListener('click',()=>{
+  if(playing){stop();return;}
+  playing=true;$('play').textContent='⏸ Pause';speak();
+});
+$('next').addEventListener('click',()=>{stop();i=(i+1)%slides.length;render();});
+$('transcriptBtn').addEventListener('click',()=>{$('transcript').open=!$('transcript').open;});
+$('transcriptText').innerHTML=slides.map((s,n)=>'<p><strong>'+(n+1)+'.</strong> '+s.text+'</p>').join('');
+render();
+</script>
+</body></html>
