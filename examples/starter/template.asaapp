@@ -1,0 +1,22 @@
+{
+  "format": "asaasinator-app",
+  "version": 1,
+  "exportedAt": "2026-11-28T16:00:00.0000000Z",
+  "name": "my-app",
+  "tier": "free",
+  "manifest": {
+    "appId": "my-app",
+    "appName": "My App",
+    "theme": "browser",
+    "dataSource": {
+      "type": "JSON_API",
+      "url": "https://jsonplaceholder.typicode.com/posts?_limit=10",
+      "selectorOrRegex": ""
+    },
+    "ui": {
+      "html": "<div id='app-root'><h2>My App</h2><p class='sub'>Replace this text with a one-line description.</p><input class='filter' type='text' placeholder='Filter...'><div class='list'><div class='empty'>Loading...</div></div></div>",
+      "css": "#app-root{box-sizing:border-box;min-height:100%;padding:20px;background:var(--panel,#ffffff);color:var(--text,#202124);font-family:var(--font,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif)}#app-root *{box-sizing:border-box}#app-root h2{margin:0 0 4px;font-size:20px}#app-root .sub{margin:0 0 16px;font-size:13px;color:var(--muted,#5f6368)}#app-root .card{background:var(--panel-2,#f8f9fb);border:1px solid var(--border,#d9dee6);border-radius:12px;padding:14px}#app-root button{border:0;border-radius:9px;padding:9px 14px;font-weight:600;font-size:13px;font-family:inherit;cursor:pointer;background:var(--accent,#1a73e8);color:#fff}#app-root button.ghost{background:transparent;color:var(--accent,#1a73e8);border:1px solid var(--border,#d9dee6)}#app-root a{color:var(--accent,#1a73e8)}#app-root .filter{width:100%;margin-bottom:12px;padding:9px 11px;border:1px solid var(--border,#d9dee6);border-radius:9px;background:var(--bg,#ffffff);color:var(--text,#202124);font:inherit}#app-root .item{padding:11px 12px;margin-bottom:8px;border:1px solid var(--border,#d9dee6);border-radius:10px;background:var(--panel-2,#f8f9fb)}#app-root .item b{display:block;margin-bottom:3px}#app-root .item span{font-size:13px;color:var(--muted,#5f6368)}#app-root .empty{padding:18px;color:var(--muted,#5f6368)}",
+      "js": "function rootOf(ctx) {\n  var c = ctx.container;\n  return (c.querySelector && c.querySelector('#app-root')) || c;\n}\n\n// 1. The shell fetches dataSource natively (no CORS) and calls renderData with the result.\n//    JSON_API  -> the parsed JSON itself.\n//    HTML_REGEX -> { count, matches: [{ index, value, groups: { name: text } }] }\n//    HTML_DOM (desktop only) -> { items: [{ tag, id, classes, text, html, attributes }] }\n//    NONE      -> no fetch; use mount() instead.\nfunction renderData(data, ctx) {\n  var root = rootOf(ctx);\n  var rows = Array.isArray(data) ? data : [];     // 2. Pick the list out of the response.\n  var box = root.querySelector('.list');\n  var filter = root.querySelector('.filter');\n\n  function draw() {\n    var term = (filter.value || '').toLowerCase();\n    var shown = rows.filter(function (r) {\n      return JSON.stringify(r).toLowerCase().indexOf(term) >= 0;\n    });\n    // 3. Always pass text from data through ctx.escape() before putting it in HTML.\n    box.innerHTML = shown.map(function (r) {\n      return '<div class=\"item\"><b>' + ctx.escape(r.title) + '</b><span>' + ctx.escape(r.body) + '</span></div>';\n    }).join('') || '<div class=\"empty\">Nothing matches.</div>';\n  }\n  filter.addEventListener('input', draw);\n  draw();\n}\n\n// 4. Optional. Called when the fetch fails.\nfunction onError(err, ctx) {\n  rootOf(ctx).querySelector('.list').innerHTML =\n    '<div class=\"empty\">Could not load data: ' + ctx.escape(err && err.message ? err.message : err) + '</div>';\n}\n"
+    }
+  }
+}

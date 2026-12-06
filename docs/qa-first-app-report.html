@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>aSaaSinator — first-app QA (new user)</title>
+<style>
+:root{--bg:#f1f3f6;--card:#fff;--line:#d9dee6;--text:#202124;--muted:#5f6368;--blue:#1a73e8;--ok:#188038;--warn:#e37400}
+*{box-sizing:border-box}body{margin:0;padding:36px;background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,sans-serif}
+.wrap{max-width:1040px;margin:auto}header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:24px}
+h1{margin:0;font-size:26px}sub{color:var(--muted);font-size:13px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:18px;box-shadow:0 1px 3px rgba(60,64,67,.1)}
+h2{font-size:15px;margin:0 0 12px}table{width:100%;border-collapse:collapse}td{padding:10px 8px;border-top:1px solid var(--line);font-size:13px;vertical-align:top}
+td:first-child{width:42px;font-weight:700;color:var(--blue)}.pill{display:inline-block;padding:3px 9px;border-radius:999px;font:700 10px Consolas,monospace;background:rgba(24,128,56,.12);color:var(--ok)}
+.warn{background:rgba(227,116,0,.15);color:var(--warn)}img{width:100%;border:1px solid var(--line);border-radius:10px}
+.note{font-size:12px;color:var(--muted);line-height:1.6}.good{color:var(--ok);font-weight:700}
+footer{margin-top:20px;color:var(--muted);font-size:11px}
+</style></head><body><div class="wrap">
+<header><div><h1>First app, fresh eyes</h1><sub>Persona: user who has never seen the code · QA run 2026-11-23</sub></div><span class="pill">PASS</span></header>
+
+<div class="box">
+<h2>Journey</h2>
+<table>
+<tr><td>1</td><td><strong>Opened the app.</strong> The top bar looks like a browser: brand, long address box, tabs. The red <strong>EPHEMERAL BROWSER</strong> tab and the "NEVER SAVED · DIES ON EXIT" warning are immediately obvious. Default theme is the calm browser-like light UI. <span class="pill">clear</span></td></tr>
+<tr><td>2</td><td><strong>Found a way to start without an account.</strong> The first thing in the sidebar used to be an API-key box, which made me think I needed to sign up. I clicked <strong>🧪 Try a test app (no key)</strong>: it chose the test model, filled a prompt, cleared the key, generated and mounted <em>My First Test App</em>. No console errors. <span class="pill">works</span></td></tr>
+<tr><td>3</td><td><strong>Saved it.</strong> I typed <code>my-first-test-app</code> and clicked <strong>Save</strong>. The app is stored under <code>asaasinator://my-first-test-app.faketld</code>. <span class="pill">works</span></td></tr>
+<tr><td>4</td><td><strong>Reopened it by name.</strong> I typed <code>my-first-test-app</code> into the top navbar and pressed <strong>Open</strong>. The saved app mounted again in the Workbench. <span class="pill">works</span></td></tr>
+<tr><td>5</td><td><strong>Knew where to look next.</strong> The <strong>APP STORE / CATALOG</strong> tab advertises data sources, templates and prebuilt apps; the browser tab is clearly separate from the app workspace. <span class="pill">discoverable</span></td></tr>
+</table>
+</div>
+
+<div class="box">
+<h2>What was confusing / what changed</h2>
+<ul class="note">
+<li><strong>Friction:</strong> API key first. <span class="good">Fixed:</span> added the one-click <em>Try a test app (no key)</em> button so a new user can succeed before signing up for any provider.</li>
+<li><strong>Friction:</strong> the navbar hint text is small. It is present ("http(s) → WEB TAB · ANYTHING ELSE → SAVED APP") and the placeholder repeats the rule, but it could be larger in a future pass.</li>
+<li><strong>Preview artifact:</strong> this QA opened <code>wwwroot/index.html</code> directly in a browser with a mocked host, so the model dropdown is empty and the footer says "IPC: connecting…". In the real Photino app the host fills 19 models immediately (verified in the GUI smoke check).</li>
+<li><strong>Not a bug:</strong> the reopened test app shows its NONE data source as JSON text because the mocked app-open payload had no render JS. Real saved manifests keep their render function.</li>
+</ul>
+</div>
+
+<div class="box">
+<h2>Final state (after rebuild by name)</h2>
+<img src="qa-first-app.jpeg" alt="aSaaSinator after a new user generated, saved and reopened their first app">
+<p class="note">Screenshot captured from the first-run flow with a simulated native host.</p>
+</div>
+
+<footer>Companion to docs/qa-report.html (automated QA). This report covers usability from a user who does not know the codebase.</footer>
+</div></body></html>

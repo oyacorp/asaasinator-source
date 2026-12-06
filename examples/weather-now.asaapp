@@ -1,0 +1,22 @@
+{
+  "format": "asaasinator-app",
+  "version": 1,
+  "exportedAt": "2026-11-23T17:08:51.1035398Z",
+  "name": "weather-now",
+  "tier": "free",
+  "manifest": {
+    "appId": "weather",
+    "appName": "Weather Now",
+    "theme": "light",
+    "dataSource": {
+      "type": "JSON_API",
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=32.08\u0026longitude=34.78\u0026current=temperature_2m,wind_speed_10m",
+      "selectorOrRegex": ""
+    },
+    "ui": {
+      "html": "\u003Cdiv id=\u0027app-root\u0027\u003E\u003Cdiv class=\u0027weather\u0027\u003ELoading\u2026\u003C/div\u003E\u003C/div\u003E",
+      "css": "#app-root{padding:26px}#app-root .weather{font-size:34px;font-weight:800;color:var(--accent)}",
+      "js": "function renderData(data, ctx) {\n  var c = data \u0026\u0026 data.current ? data.current : {};\n  ctx.container.querySelector(\u0027.weather\u0027).textContent =\n    (c.temperature_2m != null ? c.temperature_2m : \u0027?\u0027) \u002B \u0027\u00B0C  \u00B7  wind \u0027 \u002B (c.wind_speed_10m != null ? c.wind_speed_10m : \u0027?\u0027) \u002B \u0027 km/h\u0027;\n}"
+    }
+  }
+}
