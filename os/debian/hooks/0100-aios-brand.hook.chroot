@@ -1,0 +1,6 @@
+#!/bin/sh
+# Re-apply AI/OS branding after live-build finishes installing packages.
+set -eu
+if [ -x /usr/local/bin/aios-brand ]; then
+  /usr/local/bin/aios-brand debian
+fi

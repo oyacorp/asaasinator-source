@@ -1,0 +1,39 @@
+{
+  "format": "asaasinator-app",
+  "version": 2,
+  "exportedAt": "2026-11-26T23:25:30.8308125Z",
+  "name": "btc-in-silver",
+  "tier": "free",
+  "description": "A self-contained aSaaSinator micro-app: BTC in Silver Grams.",
+  "previewCard": {
+    "title": "BTC in Silver Grams",
+    "subtitle": "appId: btc-in-silver \u00B7 theme: cyberpunk",
+    "theme": "cyberpunk"
+  },
+  "dataSources": [
+    {
+      "type": "JSON_API",
+      "host": "query1.finance.yahoo.com",
+      "selector": ""
+    }
+  ],
+  "permissions": [
+    "network: query1.finance.yahoo.com"
+  ],
+  "manifest": {
+    "appId": "btc-in-silver",
+    "appName": "BTC in Silver Grams",
+    "theme": "cyberpunk",
+    "dataSource": {
+      "type": "JSON_API",
+      "url": "https://query1.finance.yahoo.com/v7/finance/spark?symbols=BTC-USD,SI=F\u0026range=1d\u0026interval=5m",
+      "selectorOrRegex": "",
+      "refreshIntervalSec": 0
+    },
+    "ui": {
+      "html": "\u003Cdiv id=\u0027app-root\u0027\u003E\u003Ch2\u003E1 BTC = ? grams of silver\u003C/h2\u003E\u003Cdiv id=\u0027rows\u0027\u003E\u003C/div\u003E\u003C/div\u003E",
+      "css": "#app-root{padding:22px}#app-root .row{display:flex;justify-content:space-between;padding:10px;border-bottom:1px solid var(--border)}#app-root b{color:var(--accent)}",
+      "js": "function renderData(data,ctx){\n  var out={};(data.spark.result||[]).forEach(function(r){\n    var m=r.response\u0026\u0026r.response[0]\u0026\u0026r.response[0].meta;if(m)out[r.symbol]=m.regularMarketPrice;});\n  var btc=out[\u0027BTC-USD\u0027]||0,silver=out[\u0027SI=F\u0027]||0,gram=silver/31.1034768;\n  var rows=[[\u0027BTC (USD)\u0027,btc.toFixed(2)],[\u0027Silver (USD/ozt)\u0027,silver.toFixed(3)],\n    [\u0027Silver per gram\u0027,gram.toFixed(4)\u002B\u0027 $\u0027],\n    [\u00271 BTC in silver grams\u0027,(gram?btc/gram:0).toFixed(2)\u002B\u0027 g\u0027],\n    [\u00271 BTC in silver ounces\u0027,(silver?btc/silver:0).toFixed(2)\u002B\u0027 ozt\u0027]];\n  ctx.container.querySelector(\u0027#rows\u0027).innerHTML=rows.map(function(r){\n    return \u0027\u003Cdiv class=\u0022row\u0022\u003E\u003Cspan\u003E\u0027\u002Bctx.escape(r[0])\u002B\u0027\u003C/span\u003E\u003Cb\u003E\u0027\u002Bctx.escape(r[1])\u002B\u0027\u003C/b\u003E\u003C/div\u003E\u0027;}).join(\u0027\u0027);\n}"
+    }
+  }
+}
