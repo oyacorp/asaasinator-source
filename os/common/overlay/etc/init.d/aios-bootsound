@@ -1,0 +1,33 @@
+#!/sbin/openrc-run
+# AI/OS boot wind sound. Silent on any audio failure.
+name="AI/OS boot sound"
+description="Play the wind sound while the boot animation runs"
+
+WAV=/usr/share/bootsound/wind.wav
+
+start() {
+  command -v aplay >/dev/null 2>&1 || return 0
+  [ -r "$WAV" ] || return 0
+  # Restore the mixer; fall back silently on a fresh or headless machine.
+  alsactl restore >/dev/null 2>&1 || alsactl init >/dev/null 2>&1 || true
+  ebegin "Starting AI/OS boot sound"
+  (
+    aplay -q "$WAV" >/dev/null 2>&1 &
+    player=$!
+    # The animation is started by the kiosk session, shortly after this service.
+    i=0
+    while [ "$i" -lt 100 ] && ! pgrep -f aios-boot-anim >/dev/null 2>&1; do
+      i=$((i + 1))
+      sleep 0.1
+    done
+    while pgrep -f aios-boot-anim >/dev/null 2>&1; do
+      sleep 0.2
+    done
+    kill "$player" >/dev/null 2>&1 || true
+  ) &
+  eend 0
+}
+
+stop() {
+  pkill -f "aplay -q $WAV" >/dev/null 2>&1 || true
+}

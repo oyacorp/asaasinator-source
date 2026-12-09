@@ -1,0 +1,39 @@
+{
+  "format": "asaasinator-app",
+  "version": 2,
+  "exportedAt": "2026-11-26T23:25:30.8286727Z",
+  "name": "veritasium-feed",
+  "tier": "free",
+  "description": "A self-contained aSaaSinator micro-app: Veritasium Videos.",
+  "previewCard": {
+    "title": "Veritasium Videos",
+    "subtitle": "appId: veritasium \u00B7 theme: cyberpunk",
+    "theme": "cyberpunk"
+  },
+  "dataSources": [
+    {
+      "type": "HTML_REGEX",
+      "host": "www.youtube.com",
+      "selector": "(?s)\u003Centry\u003E.*?\u003Cyt:videoId\u003E(?\u003Cid\u003E.*?)\u003C/yt:videoId\u003E.*?\u003Ctitle\u003E(?\u003Ctitle\u003E.*?)\u003C/title\u003E.*?\u003Clink rel=\u0022alternate\u0022 href=\u0022(?\u003Curl\u003E[^\u0022]\u002B)\u0022.*?\u003C/entry\u003E"
+    }
+  ],
+  "permissions": [
+    "network: www.youtube.com"
+  ],
+  "manifest": {
+    "appId": "veritasium",
+    "appName": "Veritasium Videos",
+    "theme": "cyberpunk",
+    "dataSource": {
+      "type": "HTML_REGEX",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC1UmujXTizWokDHojdEOdow",
+      "selectorOrRegex": "(?s)\u003Centry\u003E.*?\u003Cyt:videoId\u003E(?\u003Cid\u003E.*?)\u003C/yt:videoId\u003E.*?\u003Ctitle\u003E(?\u003Ctitle\u003E.*?)\u003C/title\u003E.*?\u003Clink rel=\u0022alternate\u0022 href=\u0022(?\u003Curl\u003E[^\u0022]\u002B)\u0022.*?\u003C/entry\u003E",
+      "refreshIntervalSec": 0
+    },
+    "ui": {
+      "html": "\u003Cdiv id=\u0027app-root\u0027\u003E\u003Ch2\u003ELatest videos\u003C/h2\u003E\u003Cdiv class=\u0027items\u0027\u003E\u003C/div\u003E\u003C/div\u003E",
+      "css": "#app-root{padding:22px}#app-root .item{padding:10px 0;border-bottom:1px solid var(--border)}#app-root a{color:var(--accent);font-weight:600}",
+      "js": "function renderData(data, ctx) {\n  var rows = (data \u0026\u0026 data.matches) || [];\n  ctx.container.querySelector(\u0027.items\u0027).innerHTML = rows.slice(0,12).map(function(m){\n    var g = m.groups || {};\n    return \u0027\u003Cdiv class=\u0022item\u0022\u003E\u003Ca href=\u0022\u0027\u002Bctx.escape(g.url||\u0027#\u0027)\u002B\u0027\u0022 target=\u0022_blank\u0022 rel=\u0022noreferrer\u0022\u003E\u0027\u002Bctx.escape(g.title||\u0027\u0027)\u002B\u0027\u003C/a\u003E\u003C/div\u003E\u0027;\n  }).join(\u0027\u0027) || \u0027\u003Cp\u003ENo videos found.\u003C/p\u003E\u0027;\n}"
+    }
+  }
+}

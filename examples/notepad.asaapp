@@ -1,0 +1,22 @@
+{
+  "format": "asaasinator-app",
+  "version": 1,
+  "exportedAt": "2026-11-30T00:00:00.0000000Z",
+  "name": "notepad",
+  "tier": "free",
+  "manifest": {
+    "appId": "notepad",
+    "appName": "Notepad",
+    "theme": "light",
+    "dataSource": {
+      "type": "NONE",
+      "url": "",
+      "selectorOrRegex": ""
+    },
+    "ui": {
+      "html": "<div id='app-root'><h2>Notepad</h2><p class='sub'>Private notes saved with this app's storage. Nothing leaves the device.</p><div class='card'><textarea id='t' placeholder='Start typing...'></textarea><div class='row'><button id='save'>Save</button><span id='s'></span></div></div></div>",
+      "css": "#app-root{box-sizing:border-box;min-height:100%;padding:22px;background:var(--panel,#fff);color:var(--text,#202124);font-family:var(--font,system-ui,sans-serif)}#app-root *{box-sizing:border-box}#app-root h2{margin:0 0 6px;font-size:22px}#app-root .sub{margin:0 0 18px;font-size:13px;color:var(--muted,#5f6368)}#app-root .card{max-width:520px;margin:0 auto;background:var(--panel-2,#f8f9fb);border:1px solid var(--border,#d9dee6);border-radius:14px;padding:18px}#app-root input,#app-root select,#app-root textarea,#app-root button{font:inherit;border:1px solid var(--border,#d9dee6);border-radius:9px;padding:9px 11px;background:var(--panel,#fff);color:var(--text,#202124)}#app-root button{cursor:pointer;background:var(--accent,#1a73e8);color:#fff;border:0;font-weight:600}#app-root button.g{background:transparent;color:var(--accent,#1a73e8);border:1px solid var(--border,#d9dee6)}#app-root .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}#app-root .out{margin-top:16px;font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;word-break:break-word}#app-root textarea{width:100%;min-height:280px;resize:vertical;line-height:1.5}",
+      "js": "function mount(ctx){var r=(ctx.container.querySelector&&ctx.container.querySelector('#app-root'))||ctx.container,t=r.querySelector('#t'),s=r.querySelector('#s');\nctx.storage.get('text').then(function(v){if(v)t.value=v;});\nr.querySelector('#save').addEventListener('click',function(){ctx.storage.set('text',t.value).then(function(ok){s.textContent=ok?'Saved':'Storage unavailable';setTimeout(function(){s.textContent='';},1800);});});}"
+    }
+  }
+}
