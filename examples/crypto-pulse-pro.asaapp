@@ -1,0 +1,22 @@
+{
+  "format": "asaasinator-app",
+  "version": 1,
+  "exportedAt": "2026-11-23T17:08:51.1055074Z",
+  "name": "crypto-pulse-pro",
+  "tier": "paid",
+  "manifest": {
+    "appId": "cards",
+    "appName": "Metric Cards",
+    "theme": "aurora",
+    "dataSource": {
+      "type": "JSON_API",
+      "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd\u0026order=market_cap_desc\u0026per_page=50\u0026page=1",
+      "selectorOrRegex": ""
+    },
+    "ui": {
+      "html": "\u003Cdiv id=\u0027app-root\u0027\u003E\u003Ch2\u003ELive metrics\u003C/h2\u003E\u003Cdiv class=\u0027cards\u0027\u003E\u003C/div\u003E\u003C/div\u003E",
+      "css": "#app-root{padding:18px}#app-root h2{margin:0 0 16px;font-size:18px}#app-root .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}#app-root .card{padding:16px;border:1px solid var(--border);border-radius:12px;background:var(--panel-2);box-shadow:var(--shadow)}#app-root .v{font-size:20px;font-weight:800;color:var(--accent)}",
+      "js": "function renderData(data, ctx) {\n  var list = Array.isArray(data) ? data : (data.items || []);\n  ctx.container.querySelector(\u0027.cards\u0027).innerHTML = list.slice(0,12).map(function(x){\n    var v = x.current_price != null ? x.current_price : (x.value != null ? x.value : \u0027\u0027);\n    return \u0027\u003Cdiv class=\u0022card\u0022\u003E\u003Cdiv\u003E\u0027\u002Bctx.escape(String(x.name||x.id||\u0027item\u0027))\u002B\u0027\u003C/div\u003E\u0027\u002B\n           \u0027\u003Cdiv class=\u0022v\u0022\u003E\u0027\u002Bctx.escape(String(v))\u002B\u0027\u003C/div\u003E\u003C/div\u003E\u0027;\n  }).join(\u0027\u0027);\n}"
+    }
+  }
+}

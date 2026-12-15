@@ -1,0 +1,1738 @@
+[
+  {
+    "name": "adwaita-icon-theme",
+    "version": "43-1",
+    "file": "pool/main/a/adwaita-icon-theme/adwaita-icon-theme_43-1_all.deb",
+    "url": "https://deb.debian.org/debian/pool/main/a/adwaita-icon-theme/adwaita-icon-theme_43-1_all.deb",
+    "sha256": "4b67610565d16b604d3efd9908e8e4b5d71873c5d0f9347433df509020f22af7",
+    "size": 5124100
+  },
+  {
+    "name": "fonts-dejavu-core",
+    "version": "2.37-6",
+    "file": "pool/main/f/fonts-dejavu/fonts-dejavu-core_2.37-6_all.deb",
+    "url": "https://deb.debian.org/debian/pool/main/f/fonts-dejavu/fonts-dejavu-core_2.37-6_all.deb",
+    "sha256": "8892669e51aab4dc56682c8e39d8ddb7d70fad83c369344e1e240bf3ca22bb76",
+    "size": 1067728
+  },
+  {
+    "name": "glib-networking",
+    "version": "2.74.0-4",
+    "file": "pool/main/g/glib-networking/glib-networking_2.74.0-4_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/g/glib-networking/glib-networking_2.74.0-4_amd64.deb",
+    "sha256": "4c48b62bc51174e42ea652dc7d84b8d1ec4c1b4199e407afa574606f5c72d23b",
+    "size": 68396
+  },
+  {
+    "name": "gsettings-desktop-schemas",
+    "version": "43.0-1",
+    "file": "pool/main/g/gsettings-desktop-schemas/gsettings-desktop-schemas_43.0-1_all.deb",
+    "url": "https://deb.debian.org/debian/pool/main/g/gsettings-desktop-schemas/gsettings-desktop-schemas_43.0-1_all.deb",
+    "sha256": "15cc7142c3ddea0551b834c53c4d3b5cd8f5485e695100966877f2be50def7af",
+    "size": 642864
+  },
+  {
+    "name": "hicolor-icon-theme",
+    "version": "0.17-2",
+    "file": "pool/main/h/hicolor-icon-theme/hicolor-icon-theme_0.17-2_all.deb",
+    "url": "https://deb.debian.org/debian/pool/main/h/hicolor-icon-theme/hicolor-icon-theme_0.17-2_all.deb",
+    "sha256": "20304d34b85a734ec1e4830badf3a3a70a5dc5f9c1afc0b2230ecd760c81b5e0",
+    "size": 11396
+  },
+  {
+    "name": "libaa1",
+    "version": "1.4p5-50",
+    "file": "pool/main/a/aalib/libaa1_1.4p5-50_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/a/aalib/libaa1_1.4p5-50_amd64.deb",
+    "sha256": "632714d078961dc910cd6c6e682cf4eb0f0541beaca8661503c48c108f49cde3",
+    "size": 55676
+  },
+  {
+    "name": "libabsl20220623",
+    "version": "20220623.1-1+deb12u2",
+    "file": "pool/main/a/abseil/libabsl20220623_20220623.1-1+deb12u2_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/a/abseil/libabsl20220623_20220623.1-1+deb12u2_amd64.deb",
+    "sha256": "3fb1a98ff3a1b7b27cd3b2544e033af3bc3419d82f33bbe3f3d5faa07b400eb5",
+    "size": 390704
+  },
+  {
+    "name": "libaom3",
+    "version": "3.6.0-1+deb12u2",
+    "file": "pool/main/a/aom/libaom3_3.6.0-1+deb12u2_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/a/aom/libaom3_3.6.0-1+deb12u2_amd64.deb",
+    "sha256": "33fd9b3af7c1bf65fd7e603d60f5034ac3bc0b4eefdabd8c33de8daff0e87205",
+    "size": 1850372
+  },
+  {
+    "name": "libasound2",
+    "version": "1.2.8-1+b1",
+    "file": "pool/main/a/alsa-lib/libasound2_1.2.8-1+b1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/a/alsa-lib/libasound2_1.2.8-1+b1_amd64.deb",
+    "sha256": "44c77b076a7b11ae99712439022d822245b1994c435da564ebd320bb676faf4c",
+    "size": 361788
+  },
+  {
+    "name": "libasound2-data",
+    "version": "1.2.8-1",
+    "file": "pool/main/a/alsa-lib/libasound2-data_1.2.8-1_all.deb",
+    "url": "https://deb.debian.org/debian/pool/main/a/alsa-lib/libasound2-data_1.2.8-1_all.deb",
+    "sha256": "fe0780d2d3674b2977e0acb0d48b448ad72ba1642564b7dc537f55e839984c2d",
+    "size": 20488
+  },
+  {
+    "name": "libaspell15",
+    "version": "0.60.8-4+b1",
+    "file": "pool/main/a/aspell/libaspell15_0.60.8-4+b1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/a/aspell/libaspell15_0.60.8-4+b1_amd64.deb",
+    "sha256": "a7538e5e4c93a1dc18cbe103c3581dfda9dd783a566bd6e0053ea1068ff6e155",
+    "size": 344040
+  },
+  {
+    "name": "libasyncns0",
+    "version": "0.8-6+b3",
+    "file": "pool/main/liba/libasyncns/libasyncns0_0.8-6+b3_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/liba/libasyncns/libasyncns0_0.8-6+b3_amd64.deb",
+    "sha256": "cadaff99f4178b1f580331045621b363abaaefc994e78eecba1857774a3cead2",
+    "size": 12920
+  },
+  {
+    "name": "libatk-bridge2.0-0",
+    "version": "2.46.0-5",
+    "file": "pool/main/a/at-spi2-core/libatk-bridge2.0-0_2.46.0-5_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/a/at-spi2-core/libatk-bridge2.0-0_2.46.0-5_amd64.deb",
+    "sha256": "fbb07714fdd3fdee7b63fd8595053f4fa8021d8e350a5de6281c6ce7cd4f158f",
+    "size": 64592
+  },
+  {
+    "name": "libatk1.0-0",
+    "version": "2.46.0-5",
+    "file": "pool/main/a/at-spi2-core/libatk1.0-0_2.46.0-5_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/a/at-spi2-core/libatk1.0-0_2.46.0-5_amd64.deb",
+    "sha256": "909dd661e03760a9ba1529bfc772f259cec8431999ee38b7c5521186237cdd98",
+    "size": 49628
+  },
+  {
+    "name": "libatomic1",
+    "version": "12.2.0-14+deb12u1",
+    "file": "pool/main/g/gcc-12/libatomic1_12.2.0-14+deb12u1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/g/gcc-12/libatomic1_12.2.0-14+deb12u1_amd64.deb",
+    "sha256": "fbd4e154a6b444229ea002cc209df099209c0adc09102e5fd21239a3d2b55e2d",
+    "size": 9376
+  },
+  {
+    "name": "libatspi2.0-0",
+    "version": "2.46.0-5",
+    "file": "pool/main/a/at-spi2-core/libatspi2.0-0_2.46.0-5_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/a/at-spi2-core/libatspi2.0-0_2.46.0-5_amd64.deb",
+    "sha256": "1c0332f3b712a8e5ee56800bbcab83a8f92098874094f2b0bdfd6b7fd45e8b83",
+    "size": 75404
+  },
+  {
+    "name": "libavahi-client3",
+    "version": "0.8-10+deb12u1",
+    "file": "pool/main/a/avahi/libavahi-client3_0.8-10+deb12u1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/a/avahi/libavahi-client3_0.8-10+deb12u1_amd64.deb",
+    "sha256": "a99d635f07a49cfbd24de151155c4f815a5adf867855e7ba13ecc3b25ffa52b9",
+    "size": 45756
+  },
+  {
+    "name": "libavahi-common-data",
+    "version": "0.8-10+deb12u1",
+    "file": "pool/main/a/avahi/libavahi-common-data_0.8-10+deb12u1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/a/avahi/libavahi-common-data_0.8-10+deb12u1_amd64.deb",
+    "sha256": "b21e33c3797c834e9a9ce0f1085e6d3f721db496d550505ab2f364d52097fe6f",
+    "size": 107164
+  },
+  {
+    "name": "libavahi-common3",
+    "version": "0.8-10+deb12u1",
+    "file": "pool/main/a/avahi/libavahi-common3_0.8-10+deb12u1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/a/avahi/libavahi-common3_0.8-10+deb12u1_amd64.deb",
+    "sha256": "0c12791afe1be09d8362161244d7a51e82a67a55f3909f4c29ee3dd424c3a5f1",
+    "size": 42112
+  },
+  {
+    "name": "libavc1394-0",
+    "version": "0.5.4-5",
+    "file": "pool/main/liba/libavc1394/libavc1394-0_0.5.4-5_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/liba/libavc1394/libavc1394-0_0.5.4-5_amd64.deb",
+    "sha256": "f96e824b1a7e8d9ae1254c51dfaea40cdde45072be68e2025eb109faba10f3dc",
+    "size": 19928
+  },
+  {
+    "name": "libavif15",
+    "version": "0.11.1-1+deb12u1",
+    "file": "pool/main/liba/libavif/libavif15_0.11.1-1+deb12u1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/liba/libavif/libavif15_0.11.1-1+deb12u1_amd64.deb",
+    "sha256": "c79d57f0f62d67d2353765592fb4f519119392befa53d27a34c9d0348cd580a3",
+    "size": 94396
+  },
+  {
+    "name": "libblkid1",
+    "version": "2.38.1-5+deb12u3",
+    "file": "pool/main/u/util-linux/libblkid1_2.38.1-5+deb12u3_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/u/util-linux/libblkid1_2.38.1-5+deb12u3_amd64.deb",
+    "sha256": "5a083377f29191cafcdf0f91ec124349b4a7895b531556633a136e43c6d53943",
+    "size": 147380
+  },
+  {
+    "name": "libbrotli1",
+    "version": "1.0.9-2+b6",
+    "file": "pool/main/b/brotli/libbrotli1_1.0.9-2+b6_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/b/brotli/libbrotli1_1.0.9-2+b6_amd64.deb",
+    "sha256": "563b4caec1aa5e876bd3355b36e7a38e1484baf5a293b48d1e8bd22db786e4d7",
+    "size": 275248
+  },
+  {
+    "name": "libbsd0",
+    "version": "0.11.7-2",
+    "file": "pool/main/libb/libbsd/libbsd0_0.11.7-2_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libb/libbsd/libbsd0_0.11.7-2_amd64.deb",
+    "sha256": "bb31cc8b40f962a85b2cec970f7f79cc704a1ae4bad24257a822055404b2c60b",
+    "size": 117416
+  },
+  {
+    "name": "libbz2-1.0",
+    "version": "1.0.8-5+b1",
+    "file": "pool/main/b/bzip2/libbz2-1.0_1.0.8-5+b1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/b/bzip2/libbz2-1.0_1.0.8-5+b1_amd64.deb",
+    "sha256": "54149da3f44b22d523b26b692033b84503d822cc5122fed606ea69cc83ca5aeb",
+    "size": 47348
+  },
+  {
+    "name": "libcaca0",
+    "version": "0.99.beta20-3+deb12u1",
+    "file": "pool/main/libc/libcaca/libcaca0_0.99.beta20-3+deb12u1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libc/libcaca/libcaca0_0.99.beta20-3+deb12u1_amd64.deb",
+    "sha256": "27ea6ccb669d30aef5da73e6f8e1e722752d8c9e20fbf603978ff48992b5e02a",
+    "size": 200964
+  },
+  {
+    "name": "libcairo-gobject2",
+    "version": "1.16.0-7",
+    "file": "pool/main/c/cairo/libcairo-gobject2_1.16.0-7_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/c/cairo/libcairo-gobject2_1.16.0-7_amd64.deb",
+    "sha256": "5898b4c1093ff40bade7acb92affc4a5b5b76a1737cd41cfa2a09cdc2d864d4c",
+    "size": 111752
+  },
+  {
+    "name": "libcairo2",
+    "version": "1.16.0-7",
+    "file": "pool/main/c/cairo/libcairo2_1.16.0-7_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/c/cairo/libcairo2_1.16.0-7_amd64.deb",
+    "sha256": "927fa059f8b5791d0cd744d4e3a8c57fa872ef849ce14434dc2222ac8a076a69",
+    "size": 574676
+  },
+  {
+    "name": "libcap2",
+    "version": "1:2.66-4+deb12u3+b1",
+    "file": "pool/main/libc/libcap2/libcap2_2.66-4+deb12u3+b1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libc/libcap2/libcap2_2.66-4+deb12u3+b1_amd64.deb",
+    "sha256": "8d684c673e7483802a5c447834b0df6fce006eb3a7109e1be412f5ad425bb24f",
+    "size": 27708
+  },
+  {
+    "name": "libcap2-bin",
+    "version": "1:2.66-4+deb12u3+b1",
+    "file": "pool/main/libc/libcap2/libcap2-bin_2.66-4+deb12u3+b1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libc/libcap2/libcap2-bin_2.66-4+deb12u3+b1_amd64.deb",
+    "sha256": "e7e14ebae53ef34c881a557e0a6d125b5e6721b692999045cf6af962daebe8d6",
+    "size": 35220
+  },
+  {
+    "name": "libcdparanoia0",
+    "version": "3.10.2+debian-14",
+    "file": "pool/main/c/cdparanoia/libcdparanoia0_3.10.2+debian-14_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/c/cdparanoia/libcdparanoia0_3.10.2+debian-14_amd64.deb",
+    "sha256": "37dd49f93a45e189b5b005fe1125b10cc6056173b69580aecf05b562e04d9286",
+    "size": 48776
+  },
+  {
+    "name": "libcolord2",
+    "version": "1.4.6-2.2",
+    "file": "pool/main/c/colord/libcolord2_1.4.6-2.2_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/c/colord/libcolord2_1.4.6-2.2_amd64.deb",
+    "sha256": "6e5a48b72ae316301103d642c8881cc06205cb4b5f54c25c467b2847048d268f",
+    "size": 136572
+  },
+  {
+    "name": "libcom-err2",
+    "version": "1.47.0-2+b2",
+    "file": "pool/main/e/e2fsprogs/libcom-err2_1.47.0-2+b2_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/e/e2fsprogs/libcom-err2_1.47.0-2+b2_amd64.deb",
+    "sha256": "a2bac7015e78fbc0c504df3e441f3a22292f1d2d77f9ccda760057f3690e22f2",
+    "size": 20044
+  },
+  {
+    "name": "libcups2",
+    "version": "2.4.2-3+deb12u9",
+    "file": "pool/main/c/cups/libcups2_2.4.2-3+deb12u9_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/c/cups/libcups2_2.4.2-3+deb12u9_amd64.deb",
+    "sha256": "8dbfd3b7cd81166a2d79bb7e3898b0203fec05c7e927f60e207122a1e36b95c8",
+    "size": 245180
+  },
+  {
+    "name": "libdatrie1",
+    "version": "0.2.13-2+b1",
+    "file": "pool/main/libd/libdatrie/libdatrie1_0.2.13-2+b1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libd/libdatrie/libdatrie1_0.2.13-2+b1_amd64.deb",
+    "sha256": "f021f193384929989b2dfd19f606a8cebe54b5f209fe387fc40683e810e01ebe",
+    "size": 43320
+  },
+  {
+    "name": "libdav1d6",
+    "version": "1.0.0-2+deb12u1",
+    "file": "pool/main/d/dav1d/libdav1d6_1.0.0-2+deb12u1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/d/dav1d/libdav1d6_1.0.0-2+deb12u1_amd64.deb",
+    "sha256": "197f08108242177aeae4c04aac11825c39b7d18598191ab769f910687ccb387f",
+    "size": 513432
+  },
+  {
+    "name": "libdb5.3",
+    "version": "5.3.28+dfsg2-1",
+    "file": "pool/main/d/db5.3/libdb5.3_5.3.28+dfsg2-1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/d/db5.3/libdb5.3_5.3.28+dfsg2-1_amd64.deb",
+    "sha256": "7dc5127b8dd0da80e992ba594954c005ae4359d839a24eb65d0d8129b5235c84",
+    "size": 697412
+  },
+  {
+    "name": "libdbus-1-3",
+    "version": "1.14.10-1~deb12u1",
+    "file": "pool/main/d/dbus/libdbus-1-3_1.14.10-1~deb12u1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/d/dbus/libdbus-1-3_1.14.10-1~deb12u1_amd64.deb",
+    "sha256": "18ee0ce5fab9f7b671e87da1e9fa18660e36e04a3402f24bdb8635e0ba1d35f6",
+    "size": 201240
+  },
+  {
+    "name": "libdconf1",
+    "version": "0.40.0-4",
+    "file": "pool/main/d/dconf/libdconf1_0.40.0-4_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/d/dconf/libdconf1_0.40.0-4_amd64.deb",
+    "sha256": "d438bb2e3b5afaee2a90bb3fb541dcd2e47eefbc43994b5d0461c18648741e36",
+    "size": 40908
+  },
+  {
+    "name": "libdeflate0",
+    "version": "1.14-1",
+    "file": "pool/main/libd/libdeflate/libdeflate0_1.14-1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libd/libdeflate/libdeflate0_1.14-1_amd64.deb",
+    "sha256": "3d4b39f94317b64a860db8a7a8b581b555124cd461fe07ec0d347edbdb9f6683",
+    "size": 61416
+  },
+  {
+    "name": "libdrm-amdgpu1",
+    "version": "2.4.114-1+b1",
+    "file": "pool/main/libd/libdrm/libdrm-amdgpu1_2.4.114-1+b1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libd/libdrm/libdrm-amdgpu1_2.4.114-1+b1_amd64.deb",
+    "sha256": "b75a71e96f1faac0f131ac657e09efcbe8968eef62cc34b8abfcff2ff9f0cccd",
+    "size": 20864
+  },
+  {
+    "name": "libdrm-common",
+    "version": "2.4.114-1",
+    "file": "pool/main/libd/libdrm/libdrm-common_2.4.114-1_all.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libd/libdrm/libdrm-common_2.4.114-1_all.deb",
+    "sha256": "32f9664138b38b224383c6986457d5ad2ec8efd559b1a0ce7749405f7a451aad",
+    "size": 7112
+  },
+  {
+    "name": "libdrm-intel1",
+    "version": "2.4.114-1+b1",
+    "file": "pool/main/libd/libdrm/libdrm-intel1_2.4.114-1+b1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libd/libdrm/libdrm-intel1_2.4.114-1+b1_amd64.deb",
+    "sha256": "b0e39318d14c07f4d85668b6da7f66a1341addf87a47d785c34d5a8b393f544c",
+    "size": 64032
+  },
+  {
+    "name": "libdrm-nouveau2",
+    "version": "2.4.114-1+b1",
+    "file": "pool/main/libd/libdrm/libdrm-nouveau2_2.4.114-1+b1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libd/libdrm/libdrm-nouveau2_2.4.114-1+b1_amd64.deb",
+    "sha256": "ba59bb9ec6e1baf59fc4d4eb095a524e40d045af2413dad9d28df517005388b6",
+    "size": 19064
+  },
+  {
+    "name": "libdrm-radeon1",
+    "version": "2.4.114-1+b1",
+    "file": "pool/main/libd/libdrm/libdrm-radeon1_2.4.114-1+b1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libd/libdrm/libdrm-radeon1_2.4.114-1+b1_amd64.deb",
+    "sha256": "2da3a9233187f995ad5a3e6db3d37252ea7209f0ca9605484d03478ebcc15feb",
+    "size": 21848
+  },
+  {
+    "name": "libdrm2",
+    "version": "2.4.114-1+b1",
+    "file": "pool/main/libd/libdrm/libdrm2_2.4.114-1+b1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libd/libdrm/libdrm2_2.4.114-1+b1_amd64.deb",
+    "sha256": "be18fb670797ba32da9628cf3e8acd83160d8db8c8dd842501dd8e401c3b5371",
+    "size": 37472
+  },
+  {
+    "name": "libdv4",
+    "version": "1.0.0-15",
+    "file": "pool/main/libd/libdv/libdv4_1.0.0-15_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libd/libdv/libdv4_1.0.0-15_amd64.deb",
+    "sha256": "0cee80343ebe91c8f3f6a964563ba6760897653bc7297849c4455eaafb4f917a",
+    "size": 74424
+  },
+  {
+    "name": "libdw1",
+    "version": "0.188-2.1",
+    "file": "pool/main/e/elfutils/libdw1_0.188-2.1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/e/elfutils/libdw1_0.188-2.1_amd64.deb",
+    "sha256": "ffd7b1bad982ad1afd9c2b75ab2edd18e229508df731a8f4d8443f093a91442f",
+    "size": 234760
+  },
+  {
+    "name": "libedit2",
+    "version": "3.1-20221030-2",
+    "file": "pool/main/libe/libedit/libedit2_3.1-20221030-2_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libe/libedit/libedit2_3.1-20221030-2_amd64.deb",
+    "sha256": "1cf14abf2716d3279db12d0657a5737cf70074a1e71d3bdf73206625e3c89ce6",
+    "size": 92992
+  },
+  {
+    "name": "libegl-mesa0",
+    "version": "22.3.6-1+deb12u2",
+    "file": "pool/main/m/mesa/libegl-mesa0_22.3.6-1+deb12u2_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/m/mesa/libegl-mesa0_22.3.6-1+deb12u2_amd64.deb",
+    "sha256": "731a406af777d0606dc932da21c2214f189069caa437b8bb4063c328bab840ca",
+    "size": 114116
+  },
+  {
+    "name": "libegl1",
+    "version": "1.6.0-1",
+    "file": "pool/main/libg/libglvnd/libegl1_1.6.0-1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libg/libglvnd/libegl1_1.6.0-1_amd64.deb",
+    "sha256": "fe4d8b39f6e6fe1a32ab1efd85893553eaa9cf3866aa668ccf355f585b37d523",
+    "size": 33652
+  },
+  {
+    "name": "libelf1",
+    "version": "0.188-2.1",
+    "file": "pool/main/e/elfutils/libelf1_0.188-2.1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/e/elfutils/libelf1_0.188-2.1_amd64.deb",
+    "sha256": "619add379c606b3ac6c1a175853b918e6939598a83d8ebadf3bdfd50d10b3c8c",
+    "size": 173796
+  },
+  {
+    "name": "libenchant-2-2",
+    "version": "2.3.3-2",
+    "file": "pool/main/e/enchant-2/libenchant-2-2_2.3.3-2_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/e/enchant-2/libenchant-2-2_2.3.3-2_amd64.deb",
+    "sha256": "714f0f8fecae1faace4f23b7eb60524360b46e7a9842d2b365fa355dc2199c05",
+    "size": 46996
+  },
+  {
+    "name": "libepoxy0",
+    "version": "1.5.10-1",
+    "file": "pool/main/libe/libepoxy/libepoxy0_1.5.10-1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libe/libepoxy/libepoxy0_1.5.10-1_amd64.deb",
+    "sha256": "050cbedc9c2a5cce976151c720a3817f2103a01e6ac255bdd6f2c6a7509b04c3",
+    "size": 189092
+  },
+  {
+    "name": "libevdev2",
+    "version": "1.13.0+dfsg-1",
+    "file": "pool/main/libe/libevdev/libevdev2_1.13.0+dfsg-1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libe/libevdev/libevdev2_1.13.0+dfsg-1_amd64.deb",
+    "sha256": "418b3a0eccd3efbab2be4f3e8e97e3a2523af420241ac5ce0ba8519c8c2424c2",
+    "size": 33968
+  },
+  {
+    "name": "libexpat1",
+    "version": "2.5.0-1+deb12u2",
+    "file": "pool/main/e/expat/libexpat1_2.5.0-1+deb12u2_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/e/expat/libexpat1_2.5.0-1+deb12u2_amd64.deb",
+    "sha256": "2255e62fc22a86d2c544b8a3f516da9aee19383ad5742722ab4ce7f66a30dbc8",
+    "size": 99888
+  },
+  {
+    "name": "libffi8",
+    "version": "3.4.4-1",
+    "file": "pool/main/libf/libffi/libffi8_3.4.4-1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libf/libffi/libffi8_3.4.4-1_amd64.deb",
+    "sha256": "6d9f6c25c30efccce6d4bceaa48ea86c329a3432abb360a141f76ac223a4c34a",
+    "size": 22856
+  },
+  {
+    "name": "libfile-find-rule-perl",
+    "version": "0.34-4~deb12u1",
+    "file": "pool/main/libf/libfile-find-rule-perl/libfile-find-rule-perl_0.34-4~deb12u1_all.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libf/libfile-find-rule-perl/libfile-find-rule-perl_0.34-4~deb12u1_all.deb",
+    "sha256": "d941143c65e47eff192195ed1b8367d3d74e5a0de668fc5ae9d787383ec48c23",
+    "size": 26736
+  },
+  {
+    "name": "libflac12",
+    "version": "1.4.2+ds-2",
+    "file": "pool/main/f/flac/libflac12_1.4.2+ds-2_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/f/flac/libflac12_1.4.2+ds-2_amd64.deb",
+    "sha256": "4d8431c274eef13ec9ee2c0bf988c34b4342367dec053b7f69a432525be5b1fe",
+    "size": 198124
+  },
+  {
+    "name": "libflite1",
+    "version": "2.2-5",
+    "file": "pool/main/f/flite/libflite1_2.2-5_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/f/flite/libflite1_2.2-5_amd64.deb",
+    "sha256": "bfa8c591f1b47730b30b372ec38e02918a1c9795eada67684e1746390ad2f061",
+    "size": 12823776
+  },
+  {
+    "name": "libfontconfig1",
+    "version": "2.14.1-4",
+    "file": "pool/main/f/fontconfig/libfontconfig1_2.14.1-4_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/f/fontconfig/libfontconfig1_2.14.1-4_amd64.deb",
+    "sha256": "16ee38d374e064f534116dc442b086ef26f9831f1c0af7e5fb4fe4512e700649",
+    "size": 385664
+  },
+  {
+    "name": "libfreetype6",
+    "version": "2.12.1+dfsg-5+deb12u4",
+    "file": "pool/main/f/freetype/libfreetype6_2.12.1+dfsg-5+deb12u4_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/f/freetype/libfreetype6_2.12.1+dfsg-5+deb12u4_amd64.deb",
+    "sha256": "8043e479f73f29992d652e3f9dfe8b17f9780c7ea6330afe379ec5f9f188ac44",
+    "size": 397736
+  },
+  {
+    "name": "libfribidi0",
+    "version": "1.0.8-2.1",
+    "file": "pool/main/f/fribidi/libfribidi0_1.0.8-2.1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/f/fribidi/libfribidi0_1.0.8-2.1_amd64.deb",
+    "sha256": "87fce56627aab7b2968501d370aa3ed6d1c792119efa765e71a690bdfe570e62",
+    "size": 64952
+  },
+  {
+    "name": "libgav1-1",
+    "version": "0.18.0-1+b1",
+    "file": "pool/main/libg/libgav1/libgav1-1_0.18.0-1+b1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libg/libgav1/libgav1-1_0.18.0-1+b1_amd64.deb",
+    "sha256": "4cf64c4e1168f3c7e858bb4a71f2c5bea9a36dd448cdcc2154a551ac146e293b",
+    "size": 331664
+  },
+  {
+    "name": "libgbm1",
+    "version": "22.3.6-1+deb12u2",
+    "file": "pool/main/m/mesa/libgbm1_22.3.6-1+deb12u2_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/m/mesa/libgbm1_22.3.6-1+deb12u2_amd64.deb",
+    "sha256": "4323840f2b7b3e108990848529125d99c0956ae5a854c1e0568ed08c8faeaa2e",
+    "size": 38132
+  },
+  {
+    "name": "libgcrypt20",
+    "version": "1.10.1-3+deb12u1",
+    "file": "pool/main/libg/libgcrypt20/libgcrypt20_1.10.1-3+deb12u1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libg/libgcrypt20/libgcrypt20_1.10.1-3+deb12u1_amd64.deb",
+    "sha256": "e7a56552139c693904a6f9712234c05fe918353273a7cbdb5e62f423ad71bb97",
+    "size": 696204
+  },
+  {
+    "name": "libgdk-pixbuf-2.0-0",
+    "version": "2.42.10+dfsg-1+deb12u4",
+    "file": "pool/main/g/gdk-pixbuf/libgdk-pixbuf-2.0-0_2.42.10+dfsg-1+deb12u4_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/g/gdk-pixbuf/libgdk-pixbuf-2.0-0_2.42.10+dfsg-1+deb12u4_amd64.deb",
+    "sha256": "19673127f2530deb7cf637c688a4e16384e6887627296e16b8169038928cadc3",
+    "size": 138972
+  },
+  {
+    "name": "libgdk-pixbuf2.0-common",
+    "version": "2.42.10+dfsg-1+deb12u4",
+    "file": "pool/main/g/gdk-pixbuf/libgdk-pixbuf2.0-common_2.42.10+dfsg-1+deb12u4_all.deb",
+    "url": "https://deb.debian.org/debian/pool/main/g/gdk-pixbuf/libgdk-pixbuf2.0-common_2.42.10+dfsg-1+deb12u4_all.deb",
+    "sha256": "0f3df073ca7eed5564ea3faceff819d94932d924c56474f1e42799a8017a2d30",
+    "size": 306756
+  },
+  {
+    "name": "libgl1",
+    "version": "1.6.0-1",
+    "file": "pool/main/libg/libglvnd/libgl1_1.6.0-1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libg/libglvnd/libgl1_1.6.0-1_amd64.deb",
+    "sha256": "6f89b1702c48e9a2437bb3c1ffac8e1ab2d828fc28b3d14b2eecd4cc19b2c790",
+    "size": 88448
+  },
+  {
+    "name": "libgl1-mesa-dri",
+    "version": "22.3.6-1+deb12u2",
+    "file": "pool/main/m/mesa/libgl1-mesa-dri_22.3.6-1+deb12u2_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/m/mesa/libgl1-mesa-dri_22.3.6-1+deb12u2_amd64.deb",
+    "sha256": "350e4263aaacd521f6f757951262b57c003930edaf0419508f2c5675317577fe",
+    "size": 7239704
+  },
+  {
+    "name": "libglapi-mesa",
+    "version": "22.3.6-1+deb12u2",
+    "file": "pool/main/m/mesa/libglapi-mesa_22.3.6-1+deb12u2_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/m/mesa/libglapi-mesa_22.3.6-1+deb12u2_amd64.deb",
+    "sha256": "2db5b13a6b7f4042f9a417ad7fa4338b6c47528dc64d7f89cfd5e53d07d76bc4",
+    "size": 35900
+  },
+  {
+    "name": "libgles2",
+    "version": "1.6.0-1",
+    "file": "pool/main/libg/libglvnd/libgles2_1.6.0-1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libg/libglvnd/libgles2_1.6.0-1_amd64.deb",
+    "sha256": "07b2f51b8aa3c8d6d928133cd46087bd8793d0d67c203f09fc289d45a2cf5f47",
+    "size": 16828
+  },
+  {
+    "name": "libglib2.0-0",
+    "version": "2.74.6-2+deb12u9",
+    "file": "pool/main/g/glib2.0/libglib2.0-0_2.74.6-2+deb12u9_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/g/glib2.0/libglib2.0-0_2.74.6-2+deb12u9_amd64.deb",
+    "sha256": "7ff85197685d89e150e342b29a59aab1beee400050ba7da73de81cd999ffee5a",
+    "size": 1403216
+  },
+  {
+    "name": "libglvnd0",
+    "version": "1.6.0-1",
+    "file": "pool/main/libg/libglvnd/libglvnd0_1.6.0-1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libg/libglvnd/libglvnd0_1.6.0-1_amd64.deb",
+    "sha256": "b6da5b153dd62d8b5e5fbe25242db1fc05c068707c365db49abda8c2427c75f8",
+    "size": 51820
+  },
+  {
+    "name": "libglx-mesa0",
+    "version": "22.3.6-1+deb12u2",
+    "file": "pool/main/m/mesa/libglx-mesa0_22.3.6-1+deb12u2_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/m/mesa/libglx-mesa0_22.3.6-1+deb12u2_amd64.deb",
+    "sha256": "88e7ffa61f1a0a86c30736ad7657ab4774c9b711bbaff76cef0bd32ffb85ec90",
+    "size": 147676
+  },
+  {
+    "name": "libglx0",
+    "version": "1.6.0-1",
+    "file": "pool/main/libg/libglvnd/libglx0_1.6.0-1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libg/libglvnd/libglx0_1.6.0-1_amd64.deb",
+    "sha256": "95f568df73dedf43ae66834a75502112e0d4f3ad7124f3dbfa790b739383b896",
+    "size": 34384
+  },
+  {
+    "name": "libgmp10",
+    "version": "2:6.2.1+dfsg1-1.1",
+    "file": "pool/main/g/gmp/libgmp10_6.2.1+dfsg1-1.1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/g/gmp/libgmp10_6.2.1+dfsg1-1.1_amd64.deb",
+    "sha256": "187aedef2ed763f425c1e523753b9719677633c7eede660401739e9c893482bd",
+    "size": 562588
+  },
+  {
+    "name": "libgnutls30",
+    "version": "3.7.9-2+deb12u7",
+    "file": "pool/main/g/gnutls28/libgnutls30_3.7.9-2+deb12u7_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/g/gnutls28/libgnutls30_3.7.9-2+deb12u7_amd64.deb",
+    "sha256": "30abec8c824feb1d2d7e9000a34083cccd19d139625e1b21547e3ac53b922f8e",
+    "size": 1409084
+  },
+  {
+    "name": "libgpg-error0",
+    "version": "1.46-1",
+    "file": "pool/main/libg/libgpg-error/libgpg-error0_1.46-1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libg/libgpg-error/libgpg-error0_1.46-1_amd64.deb",
+    "sha256": "89944ee11d7370ce6ef46fc52f094c4a6512eff8943ec4c6ebefeae6360ceada",
+    "size": 76888
+  },
+  {
+    "name": "libgpm2",
+    "version": "1.20.7-10+b1",
+    "file": "pool/main/g/gpm/libgpm2_1.20.7-10+b1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/g/gpm/libgpm2_1.20.7-10+b1_amd64.deb",
+    "sha256": "2ac1236547360284e9e154ad11a14564db65175bd4da393ec652ac1b2dc43571",
+    "size": 14216
+  },
+  {
+    "name": "libgraphite2-3",
+    "version": "1.3.14-1+deb12u1",
+    "file": "pool/main/g/graphite2/libgraphite2-3_1.3.14-1+deb12u1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/g/graphite2/libgraphite2-3_1.3.14-1+deb12u1_amd64.deb",
+    "sha256": "c19a7f6ba9298db7eef041ae27b08985f2c02009e418063f8bccdb5bc5e858dc",
+    "size": 74564
+  },
+  {
+    "name": "libgssapi-krb5-2",
+    "version": "1.20.1-2+deb12u5",
+    "file": "pool/main/k/krb5/libgssapi-krb5-2_1.20.1-2+deb12u5_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/k/krb5/libgssapi-krb5-2_1.20.1-2+deb12u5_amd64.deb",
+    "sha256": "d8b87aea91b956b416c01a28c44ff6228315ae3b73de40acddac3dc5043607d2",
+    "size": 135168
+  },
+  {
+    "name": "libgstreamer-gl1.0-0",
+    "version": "1.22.0-3+deb12u6",
+    "file": "pool/main/g/gst-plugins-base1.0/libgstreamer-gl1.0-0_1.22.0-3+deb12u6_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/g/gst-plugins-base1.0/libgstreamer-gl1.0-0_1.22.0-3+deb12u6_amd64.deb",
+    "sha256": "1b9ff75a485a285c047f9b50a20e5258cbc209fa24680814463e6848ac2df3cd",
+    "size": 246092
+  },
+  {
+    "name": "libgstreamer-plugins-base1.0-0",
+    "version": "1.22.0-3+deb12u6",
+    "file": "pool/main/g/gst-plugins-base1.0/libgstreamer-plugins-base1.0-0_1.22.0-3+deb12u6_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/g/gst-plugins-base1.0/libgstreamer-plugins-base1.0-0_1.22.0-3+deb12u6_amd64.deb",
+    "sha256": "28a543ac3b395b38dac16e98597a3a2d1b09b0183ac6ec70675c5d468dfb4874",
+    "size": 933796
+  },
+  {
+    "name": "libgstreamer1.0-0",
+    "version": "1.22.0-2+deb12u1",
+    "file": "pool/main/g/gstreamer1.0/libgstreamer1.0-0_1.22.0-2+deb12u1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/g/gstreamer1.0/libgstreamer1.0-0_1.22.0-2+deb12u1_amd64.deb",
+    "sha256": "97fa34146e892871db0b60b70494b238519c5ae906ddbdd31c39a5a77b5e5499",
+    "size": 1169664
+  },
+  {
+    "name": "libgtk-3-0",
+    "version": "3.24.38-2~deb12u3",
+    "file": "pool/main/g/gtk+3.0/libgtk-3-0_3.24.38-2~deb12u3_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/g/gtk+3.0/libgtk-3-0_3.24.38-2~deb12u3_amd64.deb",
+    "sha256": "0ff7375c98b5a8d6aafc6096b21d9f7bae4ecb581d31fce5d37be18f55b489a2",
+    "size": 2846524
+  },
+  {
+    "name": "libgtk-3-common",
+    "version": "3.24.38-2~deb12u3",
+    "file": "pool/main/g/gtk+3.0/libgtk-3-common_3.24.38-2~deb12u3_all.deb",
+    "url": "https://deb.debian.org/debian/pool/main/g/gtk+3.0/libgtk-3-common_3.24.38-2~deb12u3_all.deb",
+    "sha256": "f2642d127d85440acbfc2ed404d3932d8b2fbe8a576ead7f93f35ac1fa999c92",
+    "size": 3895056
+  },
+  {
+    "name": "libgudev-1.0-0",
+    "version": "237-2",
+    "file": "pool/main/libg/libgudev/libgudev-1.0-0_237-2_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libg/libgudev/libgudev-1.0-0_237-2_amd64.deb",
+    "sha256": "9fc37e3420d2704119bd1989d2f93d84321f1f678a3634e86bc857becd55983a",
+    "size": 15064
+  },
+  {
+    "name": "libharfbuzz-icu0",
+    "version": "6.0.0+dfsg-3",
+    "file": "pool/main/h/harfbuzz/libharfbuzz-icu0_6.0.0+dfsg-3_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/h/harfbuzz/libharfbuzz-icu0_6.0.0+dfsg-3_amd64.deb",
+    "sha256": "1cd081384bdb0f83a7069d321ccd4d809be6efd16fbf8d980cf72e999e292ac7",
+    "size": 1556556
+  },
+  {
+    "name": "libharfbuzz0b",
+    "version": "6.0.0+dfsg-3",
+    "file": "pool/main/h/harfbuzz/libharfbuzz0b_6.0.0+dfsg-3_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/h/harfbuzz/libharfbuzz0b_6.0.0+dfsg-3_amd64.deb",
+    "sha256": "bfce132b7ee67b9c2d2166075b1936a25c8cc6866b6a049f99b8e94baa916e71",
+    "size": 1945396
+  },
+  {
+    "name": "libhogweed6",
+    "version": "3.8.1-2",
+    "file": "pool/main/n/nettle/libhogweed6_3.8.1-2_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/n/nettle/libhogweed6_3.8.1-2_amd64.deb",
+    "sha256": "ed8185c28b2cb519744a5a462dcd720d3b332c9b88a1d0002eac06dc8550cb94",
+    "size": 327524
+  },
+  {
+    "name": "libhunspell-1.7-0",
+    "version": "1.7.1-1",
+    "file": "pool/main/h/hunspell/libhunspell-1.7-0_1.7.1-1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/h/hunspell/libhunspell-1.7-0_1.7.1-1_amd64.deb",
+    "sha256": "3c858f6fb27a1c73920115dfb05e06d88093c3ee889d33800fd93d111228094b",
+    "size": 192908
+  },
+  {
+    "name": "libhyphen0",
+    "version": "2.8.8-7",
+    "file": "pool/main/h/hyphen/libhyphen0_2.8.8-7_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/h/hyphen/libhyphen0_2.8.8-7_amd64.deb",
+    "sha256": "d6a25b5879acc5b72d6e131e21127f67bb877ada5ca036598f6c9d7c6534dc66",
+    "size": 32476
+  },
+  {
+    "name": "libicu72",
+    "version": "72.1-3+deb12u1",
+    "file": "pool/main/i/icu/libicu72_72.1-3+deb12u1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/i/icu/libicu72_72.1-3+deb12u1_amd64.deb",
+    "sha256": "f7f6f99c6d7b025914df2447fc93e11d22c44c0c8bdd8b6f36691c9e7ddcef88",
+    "size": 0
+  },
+  {
+    "name": "libidn2-0",
+    "version": "2.3.3-1+b1",
+    "file": "pool/main/libi/libidn2/libidn2-0_2.3.3-1+b1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libi/libidn2/libidn2-0_2.3.3-1+b1_amd64.deb",
+    "sha256": "d50716d5824083d667427817d506b45d3f59dc77e1ca52de000f3f62d4918afa",
+    "size": 123636
+  },
+  {
+    "name": "libiec61883-0",
+    "version": "1.2.0-6+b1",
+    "file": "pool/main/libi/libiec61883/libiec61883-0_1.2.0-6+b1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libi/libiec61883/libiec61883-0_1.2.0-6+b1_amd64.deb",
+    "sha256": "98d5901dc67a2df54ddfe8d417b0e2a9e47278b7614339f7522ef0b2bd709444",
+    "size": 30480
+  },
+  {
+    "name": "libjack-jackd2-0",
+    "version": "1.9.21~dfsg-3",
+    "file": "pool/main/j/jackd2/libjack-jackd2-0_1.9.21~dfsg-3_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/j/jackd2/libjack-jackd2-0_1.9.21~dfsg-3_amd64.deb",
+    "sha256": "1502e202d207aeb52a36ca8bc098d4bae3b8724c78db7de52d3d905f5959b997",
+    "size": 281492
+  },
+  {
+    "name": "libjavascriptcoregtk-4.1-0",
+    "version": "2.50.6-1~deb12u2",
+    "file": "pool/main/w/webkit2gtk/libjavascriptcoregtk-4.1-0_2.50.6-1~deb12u2_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/w/webkit2gtk/libjavascriptcoregtk-4.1-0_2.50.6-1~deb12u2_amd64.deb",
+    "sha256": "00b666f645367aebefe195c35b29d3dee0df1d569404030681afbd24bbb6ac89",
+    "size": 7255536
+  },
+  {
+    "name": "libjbig0",
+    "version": "2.1-6.1",
+    "file": "pool/main/j/jbigkit/libjbig0_2.1-6.1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/j/jbigkit/libjbig0_2.1-6.1_amd64.deb",
+    "sha256": "6b07c77b700a615642888a82ba92a7e7c429d04b9c8669c62b2263f15c4c4059",
+    "size": 31704
+  },
+  {
+    "name": "libjpeg62-turbo",
+    "version": "1:2.1.5-2",
+    "file": "pool/main/libj/libjpeg-turbo/libjpeg62-turbo_2.1.5-2_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libj/libjpeg-turbo/libjpeg62-turbo_2.1.5-2_amd64.deb",
+    "sha256": "95ec30140789a342add8f8371ed018924de51b539056522b66f207b25cba9cad",
+    "size": 166332
+  },
+  {
+    "name": "libk5crypto3",
+    "version": "1.20.1-2+deb12u5",
+    "file": "pool/main/k/krb5/libk5crypto3_1.20.1-2+deb12u5_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/k/krb5/libk5crypto3_1.20.1-2+deb12u5_amd64.deb",
+    "sha256": "7b6e47d15c5c9cdcd456137533d8308aeba608a54cec73b28bd59bfc4b54cf06",
+    "size": 79712
+  },
+  {
+    "name": "libkeyutils1",
+    "version": "1.6.3-2",
+    "file": "pool/main/k/keyutils/libkeyutils1_1.6.3-2_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/k/keyutils/libkeyutils1_1.6.3-2_amd64.deb",
+    "sha256": "cfac89e6a7a54ff3c6a4f843310e25efeddaa771baeae470bd98bd588c373563",
+    "size": 8808
+  },
+  {
+    "name": "libkrb5-3",
+    "version": "1.20.1-2+deb12u5",
+    "file": "pool/main/k/krb5/libkrb5-3_1.20.1-2+deb12u5_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/k/krb5/libkrb5-3_1.20.1-2+deb12u5_amd64.deb",
+    "sha256": "c90801be09701af221b54dd502a59cb378b7284ff31e480738baca317d2f7653",
+    "size": 332280
+  },
+  {
+    "name": "libkrb5support0",
+    "version": "1.20.1-2+deb12u5",
+    "file": "pool/main/k/krb5/libkrb5support0_1.20.1-2+deb12u5_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/k/krb5/libkrb5support0_1.20.1-2+deb12u5_amd64.deb",
+    "sha256": "8b9c05f2d8d461a10d657b118f572af5bf8fd6c8f93dcef81e852c5ab0f428ab",
+    "size": 33212
+  },
+  {
+    "name": "liblcms2-2",
+    "version": "2.14-2+deb12u1",
+    "file": "pool/main/l/lcms2/liblcms2-2_2.14-2+deb12u1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/l/lcms2/liblcms2-2_2.14-2+deb12u1_amd64.deb",
+    "sha256": "333efe13d165b8a98194d95e72fd10b502ebbee4dc2eb43fc2ab83e2b53e5f17",
+    "size": 153540
+  },
+  {
+    "name": "liblerc4",
+    "version": "4.0.0+ds-2",
+    "file": "pool/main/l/lerc/liblerc4_4.0.0+ds-2_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/l/lerc/liblerc4_4.0.0+ds-2_amd64.deb",
+    "sha256": "771f5c47ca69f24ca61e4be0c98c5912b182ce442f921697d17a472f3ded5c9c",
+    "size": 170368
+  },
+  {
+    "name": "libllvm15",
+    "version": "1:15.0.6-4+b1",
+    "file": "pool/main/l/llvm-toolchain-15/libllvm15_15.0.6-4+b1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/l/llvm-toolchain-15/libllvm15_15.0.6-4+b1_amd64.deb",
+    "sha256": "9f0751109ba89e65b1313a4f3e34a29977a0db6fa30ed475e2c6bd555fa9e866",
+    "size": 23115156
+  },
+  {
+    "name": "liblz4-1",
+    "version": "1.9.4-1",
+    "file": "pool/main/l/lz4/liblz4-1_1.9.4-1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/l/lz4/liblz4-1_1.9.4-1_amd64.deb",
+    "sha256": "64cde86cef1deaf828bd60297839b59710b5cd8dc50efd4f12643caaee9389d3",
+    "size": 62884
+  },
+  {
+    "name": "liblzma5",
+    "version": "5.4.1-1+deb12u1",
+    "file": "pool/main/x/xz-utils/liblzma5_5.4.1-1+deb12u1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/x/xz-utils/liblzma5_5.4.1-1+deb12u1_amd64.deb",
+    "sha256": "f96d8876b53ec89d76a992bc199679b818cf518225a768954d9451fb556a4eb7",
+    "size": 205732
+  },
+  {
+    "name": "libmanette-0.2-0",
+    "version": "0.2.6-3+b1",
+    "file": "pool/main/libm/libmanette/libmanette-0.2-0_0.2.6-3+b1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libm/libmanette/libmanette-0.2-0_0.2.6-3+b1_amd64.deb",
+    "sha256": "71e375c509f82d71e099eb5e740512f0bb7c8b57f929c4c063bd982d79a62a1f",
+    "size": 28364
+  },
+  {
+    "name": "libmd0",
+    "version": "1.0.4-2",
+    "file": "pool/main/libm/libmd/libmd0_1.0.4-2_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libm/libmd/libmd0_1.0.4-2_amd64.deb",
+    "sha256": "03539fd30c509e27101d13a56e52eda9062bdf1aefe337c07ab56def25a13eab",
+    "size": 29456
+  },
+  {
+    "name": "libmount1",
+    "version": "2.38.1-5+deb12u3",
+    "file": "pool/main/u/util-linux/libmount1_2.38.1-5+deb12u3_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/u/util-linux/libmount1_2.38.1-5+deb12u3_amd64.deb",
+    "sha256": "f46e2d6b006951825adde9757790b6609d7c66c7700f9b68f3db913eaac323c3",
+    "size": 165732
+  },
+  {
+    "name": "libmp3lame0",
+    "version": "3.100-6",
+    "file": "pool/main/l/lame/libmp3lame0_3.100-6_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/l/lame/libmp3lame0_3.100-6_amd64.deb",
+    "sha256": "b1292c749172e7623547ecf684da57d3ec6ca22109f08b11bbb9e6be6e6beb95",
+    "size": 364932
+  },
+  {
+    "name": "libmpg123-0",
+    "version": "1.31.2-1+deb12u1",
+    "file": "pool/main/m/mpg123/libmpg123-0_1.31.2-1+deb12u1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/m/mpg123/libmpg123-0_1.31.2-1+deb12u1_amd64.deb",
+    "sha256": "a10ad0d59995b859797a5f20d2833672051d0b2c7dab4c71f2e79258b2e3f631",
+    "size": 146980
+  },
+  {
+    "name": "libncurses6",
+    "version": "6.4-4",
+    "file": "pool/main/n/ncurses/libncurses6_6.4-4_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/n/ncurses/libncurses6_6.4-4_amd64.deb",
+    "sha256": "72300f09f02669c06c99b641ea795d52300ec7eb65eaccddf7bc3b72934f0ef5",
+    "size": 103136
+  },
+  {
+    "name": "libncursesw6",
+    "version": "6.4-4",
+    "file": "pool/main/n/ncurses/libncursesw6_6.4-4_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/n/ncurses/libncursesw6_6.4-4_amd64.deb",
+    "sha256": "98fa7a53dc565a38b65fb70422ad08001bf5361d8fbc74255280c329996a6bec",
+    "size": 133824
+  },
+  {
+    "name": "libnettle8",
+    "version": "3.8.1-2",
+    "file": "pool/main/n/nettle/libnettle8_3.8.1-2_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/n/nettle/libnettle8_3.8.1-2_amd64.deb",
+    "sha256": "45922e6e289ffd92f0f92d2bb9159e84236ff202d552a461bf10e5335b3f0261",
+    "size": 287764
+  },
+  {
+    "name": "libnghttp2-14",
+    "version": "1.52.0-1+deb12u3",
+    "file": "pool/main/n/nghttp2/libnghttp2-14_1.52.0-1+deb12u3_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/n/nghttp2/libnghttp2-14_1.52.0-1+deb12u3_amd64.deb",
+    "sha256": "5a5736cee57e51c1baed869979e6ecdbc6495e939e33203d6cfe3b6e5a149e3f",
+    "size": 72404
+  },
+  {
+    "name": "libnotify4",
+    "version": "0.8.1-1",
+    "file": "pool/main/libn/libnotify/libnotify4_0.8.1-1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libn/libnotify/libnotify4_0.8.1-1_amd64.deb",
+    "sha256": "00faff691fcfc7df906fea00733493ef85197a0a478412dd355af269bc6e4b5e",
+    "size": 0
+  },
+  {
+    "name": "libogg0",
+    "version": "1.3.5-3",
+    "file": "pool/main/libo/libogg/libogg0_1.3.5-3_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libo/libogg/libogg0_1.3.5-3_amd64.deb",
+    "sha256": "f67acb0477aed0354f411172e37af338f3ac6bd4f3766134a2cf5539884b5a28",
+    "size": 0
+  },
+  {
+    "name": "libopus0",
+    "version": "1.3.1-3",
+    "file": "pool/main/o/opus/libopus0_1.3.1-3_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/o/opus/libopus0_1.3.1-3_amd64.deb",
+    "sha256": "c172e212f9039e741916aa8e12f3670d1e049dc0c16685325641288c2d83faa7",
+    "size": 195192
+  },
+  {
+    "name": "liborc-0.4-0",
+    "version": "1:0.4.33-2",
+    "file": "pool/main/o/orc/liborc-0.4-0_0.4.33-2_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/o/orc/liborc-0.4-0_0.4.33-2_amd64.deb",
+    "sha256": "f2b775c4281fc4d02432833cef274cfaa927a446bdf619f02292bd83b201fe3a",
+    "size": 164044
+  },
+  {
+    "name": "libp11-kit0",
+    "version": "0.24.1-2",
+    "file": "pool/main/p/p11-kit/libp11-kit0_0.24.1-2_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/p/p11-kit/libp11-kit0_0.24.1-2_amd64.deb",
+    "sha256": "251330faddbf013f060fcdb41f4b0c037c8a6e89ba7c09b04bfcc4e3f0807b22",
+    "size": 345080
+  },
+  {
+    "name": "libpango-1.0-0",
+    "version": "1.50.12+ds-1",
+    "file": "pool/main/p/pango1.0/libpango-1.0-0_1.50.12+ds-1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/p/pango1.0/libpango-1.0-0_1.50.12+ds-1_amd64.deb",
+    "sha256": "851720de07441ae6bb6a7f51fc0f2edb4db7aa6f25b5bf1bf7b72dcab8947b7f",
+    "size": 211788
+  },
+  {
+    "name": "libpangocairo-1.0-0",
+    "version": "1.50.12+ds-1",
+    "file": "pool/main/p/pango1.0/libpangocairo-1.0-0_1.50.12+ds-1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/p/pango1.0/libpangocairo-1.0-0_1.50.12+ds-1_amd64.deb",
+    "sha256": "96695f9cdd3bf346e3555cf0aa158e23a36114d6dec203b00ab4e93f1b77aab9",
+    "size": 34184
+  },
+  {
+    "name": "libpangoft2-1.0-0",
+    "version": "1.50.12+ds-1",
+    "file": "pool/main/p/pango1.0/libpangoft2-1.0-0_1.50.12+ds-1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/p/pango1.0/libpangoft2-1.0-0_1.50.12+ds-1_amd64.deb",
+    "sha256": "78da3f494109f6e7a39c4626aaae7571c600c5854cecda0bc0c902224986a63b",
+    "size": 47384
+  },
+  {
+    "name": "libpciaccess0",
+    "version": "0.17-2",
+    "file": "pool/main/libp/libpciaccess/libpciaccess0_0.17-2_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libp/libpciaccess/libpciaccess0_0.17-2_amd64.deb",
+    "sha256": "4025f3608cf431c163efb94fdc553e7b93e16b8f0d741ea87762e19025ffc80e",
+    "size": 51384
+  },
+  {
+    "name": "libpcre2-8-0",
+    "version": "10.42-1",
+    "file": "pool/main/p/pcre2/libpcre2-8-0_10.42-1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/p/pcre2/libpcre2-8-0_10.42-1_amd64.deb",
+    "sha256": "030db54f4d76cdfe2bf0e8eb5f9efea0233ab3c7aa942d672c7b63b52dbaf935",
+    "size": 260776
+  },
+  {
+    "name": "libpixman-1-0",
+    "version": "0.42.2-1",
+    "file": "pool/main/p/pixman/libpixman-1-0_0.42.2-1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/p/pixman/libpixman-1-0_0.42.2-1_amd64.deb",
+    "sha256": "9ed75ef81b6b1eba9e1357f8b0ce01d31112b0e07b2b685bee2cf627a8932892",
+    "size": 545588
+  },
+  {
+    "name": "libpng16-16",
+    "version": "1.6.39-2+deb12u5",
+    "file": "pool/main/libp/libpng1.6/libpng16-16_1.6.39-2+deb12u5_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libp/libpng1.6/libpng16-16_1.6.39-2+deb12u5_amd64.deb",
+    "sha256": "a56d64bfaa9da12aafb83347909e62e6fd5fd251e6b34c194065911a30359978",
+    "size": 276660
+  },
+  {
+    "name": "libproc2-0",
+    "version": "2:4.0.2-3",
+    "file": "pool/main/p/procps/libproc2-0_4.0.2-3_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/p/procps/libproc2-0_4.0.2-3_amd64.deb",
+    "sha256": "e82ba5d01929eafb8b9954606a3c38b0332a987c2b3432388b4ee7365e54deae",
+    "size": 62804
+  },
+  {
+    "name": "libproxy1v5",
+    "version": "0.4.18-1.2",
+    "file": "pool/main/libp/libproxy/libproxy1v5_0.4.18-1.2_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libp/libproxy/libproxy1v5_0.4.18-1.2_amd64.deb",
+    "sha256": "51885c4d67d06db094612e07b6ef729051f73b5c64793c4832372f9a4f0f6213",
+    "size": 56224
+  },
+  {
+    "name": "libpsl5",
+    "version": "0.21.2-1",
+    "file": "pool/main/libp/libpsl/libpsl5_0.21.2-1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libp/libpsl/libpsl5_0.21.2-1_amd64.deb",
+    "sha256": "4f0d35610204e4e754b057748719744114621f2f6f4202d846c314860a981afb",
+    "size": 58684
+  },
+  {
+    "name": "libpulse0",
+    "version": "16.1+dfsg1-2+b1",
+    "file": "pool/main/p/pulseaudio/libpulse0_16.1+dfsg1-2+b1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/p/pulseaudio/libpulse0_16.1+dfsg1-2+b1_amd64.deb",
+    "sha256": "7b2c5403cb726312219aad678becc6d6adcee1d8694fdffce0b6ec15ae010831",
+    "size": 273952
+  },
+  {
+    "name": "librav1e0",
+    "version": "0.5.1-6",
+    "file": "pool/main/r/rust-rav1e/librav1e0_0.5.1-6_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/r/rust-rav1e/librav1e0_0.5.1-6_amd64.deb",
+    "sha256": "c266adb3545b0b8ff6450dbd09f85f19361bf5bc9290ddf2e869f040cb9725b7",
+    "size": 763348
+  },
+  {
+    "name": "libraw1394-11",
+    "version": "2.1.2-2",
+    "file": "pool/main/libr/libraw1394/libraw1394-11_2.1.2-2_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libr/libraw1394/libraw1394-11_2.1.2-2_amd64.deb",
+    "sha256": "d8cb92f085d3b32ca23e31b2bf45f66d678f585fef8f8b85510bd41b8ff966ee",
+    "size": 41064
+  },
+  {
+    "name": "libsamplerate0",
+    "version": "0.2.2-3",
+    "file": "pool/main/libs/libsamplerate/libsamplerate0_0.2.2-3_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libs/libsamplerate/libsamplerate0_0.2.2-3_amd64.deb",
+    "sha256": "72fe6d068ea3107115576d678a8b4f064ff736f1659777666ff056609c310fa2",
+    "size": 952104
+  },
+  {
+    "name": "libseccomp2",
+    "version": "2.5.4-1+deb12u1",
+    "file": "pool/main/libs/libseccomp/libseccomp2_2.5.4-1+deb12u1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libs/libseccomp/libseccomp2_2.5.4-1+deb12u1_amd64.deb",
+    "sha256": "108fe67957ca7cf9ba51d801118a1b37d404bea7b6e365025cd00779e9eca38d",
+    "size": 46808
+  },
+  {
+    "name": "libsecret-1-0",
+    "version": "0.20.5-3",
+    "file": "pool/main/libs/libsecret/libsecret-1-0_0.20.5-3_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libs/libsecret/libsecret-1-0_0.20.5-3_amd64.deb",
+    "sha256": "492ec837a8eb5ed2a0205041bc02ba3fb0dc253bfd89aad09a2794c8ce26f778",
+    "size": 115364
+  },
+  {
+    "name": "libsecret-common",
+    "version": "0.20.5-3",
+    "file": "pool/main/libs/libsecret/libsecret-common_0.20.5-3_all.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libs/libsecret/libsecret-common_0.20.5-3_all.deb",
+    "sha256": "dd3660e33219884aa53295b04bf9e48ba4883614c9d705244e45f8c15b491438",
+    "size": 0
+  },
+  {
+    "name": "libsensors-config",
+    "version": "1:3.6.0-7.1",
+    "file": "pool/main/l/lm-sensors/libsensors-config_3.6.0-7.1_all.deb",
+    "url": "https://deb.debian.org/debian/pool/main/l/lm-sensors/libsensors-config_3.6.0-7.1_all.deb",
+    "sha256": "7f3c9fbd822858a9e30335e4a7f66c9468962eb26cd375b93bc8b789660bf02f",
+    "size": 14252
+  },
+  {
+    "name": "libsensors5",
+    "version": "1:3.6.0-7.1",
+    "file": "pool/main/l/lm-sensors/libsensors5_3.6.0-7.1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/l/lm-sensors/libsensors5_3.6.0-7.1_amd64.deb",
+    "sha256": "b7eb91dce728fbb9203aec8b22637303b29821c3384e5f78a8ff348b4e44efe3",
+    "size": 34160
+  },
+  {
+    "name": "libshout3",
+    "version": "2.4.6-1+b1",
+    "file": "pool/main/libs/libshout/libshout3_2.4.6-1+b1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libs/libshout/libshout3_2.4.6-1+b1_amd64.deb",
+    "sha256": "2a98c42959ab7af635500cb29f06b75e5f1c2a6e6662e571d0d79a70b19b9681",
+    "size": 56428
+  },
+  {
+    "name": "libslang2",
+    "version": "2.3.3-3",
+    "file": "pool/main/s/slang2/libslang2_2.3.3-3_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/s/slang2/libslang2_2.3.3-3_amd64.deb",
+    "sha256": "5b3cecc829ef229125b340ccd2ca45ced75d24e9aa191912105016b1af94413f",
+    "size": 554316
+  },
+  {
+    "name": "libsndfile1",
+    "version": "1.2.0-1+deb12u1",
+    "file": "pool/main/libs/libsndfile/libsndfile1_1.2.0-1+deb12u1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libs/libsndfile/libsndfile1_1.2.0-1+deb12u1_amd64.deb",
+    "sha256": "02dc3f08fe8476e82e005f412e3b7289ff641180f33a9be8073f4bde61c85e8e",
+    "size": 196540
+  },
+  {
+    "name": "libsoup-3.0-0",
+    "version": "3.2.3-0+deb12u2",
+    "file": "pool/main/libs/libsoup3/libsoup-3.0-0_3.2.3-0+deb12u2_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libs/libsoup3/libsoup-3.0-0_3.2.3-0+deb12u2_amd64.deb",
+    "sha256": "d1ab54b3243bcf1254bc5b5e7f5d6cdac839702fbca0d993a0c8fff554fb8b47",
+    "size": 271800
+  },
+  {
+    "name": "libsoup-3.0-common",
+    "version": "3.2.3-0+deb12u2",
+    "file": "pool/main/libs/libsoup3/libsoup-3.0-common_3.2.3-0+deb12u2_all.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libs/libsoup3/libsoup-3.0-common_3.2.3-0+deb12u2_all.deb",
+    "sha256": "65a5737655f3d751287db4d8ad204efda8c1aba529a60b6c8bad9fccf8e7540f",
+    "size": 62452
+  },
+  {
+    "name": "libsoup2.4-1",
+    "version": "2.74.3-1+deb12u1",
+    "file": "pool/main/libs/libsoup2.4/libsoup2.4-1_2.74.3-1+deb12u1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libs/libsoup2.4/libsoup2.4-1_2.74.3-1+deb12u1_amd64.deb",
+    "sha256": "d3eac276ef1db0230cba32b68f510eb694d25fd35b7c970c965d8fcc3398d319",
+    "size": 269304
+  },
+  {
+    "name": "libsoup2.4-common",
+    "version": "2.74.3-1+deb12u1",
+    "file": "pool/main/libs/libsoup2.4/libsoup2.4-common_2.74.3-1+deb12u1_all.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libs/libsoup2.4/libsoup2.4-common_2.74.3-1+deb12u1_all.deb",
+    "sha256": "5bcfb97f0ad0dcc2ec64c22cafd71acec5c557fb8b7d1e00fdcc2db6d8742585",
+    "size": 0
+  },
+  {
+    "name": "libspeex1",
+    "version": "1.2.1-2",
+    "file": "pool/main/s/speex/libspeex1_1.2.1-2_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/s/speex/libspeex1_1.2.1-2_amd64.deb",
+    "sha256": "0b6f64c60624c87dcd12e58fae56882355908822d077a718022aad888ade0e1e",
+    "size": 54564
+  },
+  {
+    "name": "libsqlite3-0",
+    "version": "3.40.1-2+deb12u2",
+    "file": "pool/main/s/sqlite3/libsqlite3-0_3.40.1-2+deb12u2_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/s/sqlite3/libsqlite3-0_3.40.1-2+deb12u2_amd64.deb",
+    "sha256": "a8d78b40e9b4e422224aeebfe0e4dfc243f6acf3532490b0c05480d4283d41e2",
+    "size": 838808
+  },
+  {
+    "name": "libssl3",
+    "version": "3.0.20-1~deb12u2",
+    "file": "pool/main/o/openssl/libssl3_3.0.20-1~deb12u2_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/o/openssl/libssl3_3.0.20-1~deb12u2_amd64.deb",
+    "sha256": "89be24b41bff568ee6e7caf5680a3d808e80315ed92e407056ce0fa7a5bda025",
+    "size": 2036016
+  },
+  {
+    "name": "libsvtav1enc1",
+    "version": "1.4.1+dfsg-1",
+    "file": "pool/main/s/svt-av1/libsvtav1enc1_1.4.1+dfsg-1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/s/svt-av1/libsvtav1enc1_1.4.1+dfsg-1_amd64.deb",
+    "sha256": "e0f6e357f327e80f26438dcda9c9304c43e2f3343359c6a5075d0b10ddfdb05d",
+    "size": 2121284
+  },
+  {
+    "name": "libsystemd0",
+    "version": "252.39-1~deb12u2",
+    "file": "pool/main/s/systemd/libsystemd0_252.39-1~deb12u2_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/s/systemd/libsystemd0_252.39-1~deb12u2_amd64.deb",
+    "sha256": "013c07514a9e4933b2d5c098018695a6aa42d085dbc483ce2c094a954c8a1b0a",
+    "size": 332372
+  },
+  {
+    "name": "libtag1v5",
+    "version": "1.13-2+deb12u1",
+    "file": "pool/main/t/taglib/libtag1v5_1.13-2+deb12u1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/t/taglib/libtag1v5_1.13-2+deb12u1_amd64.deb",
+    "sha256": "98e8c70440444772f654e5176a8395cf9d5f2a04fe321cc8cd26ab9b17b88ae1",
+    "size": 18800
+  },
+  {
+    "name": "libtag1v5-vanilla",
+    "version": "1.13-2+deb12u1",
+    "file": "pool/main/t/taglib/libtag1v5-vanilla_1.13-2+deb12u1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/t/taglib/libtag1v5-vanilla_1.13-2+deb12u1_amd64.deb",
+    "sha256": "d3904427b1875c7c4310a360797cfe59ee7ddfdf991fd300026a1c94c62c5069",
+    "size": 298364
+  },
+  {
+    "name": "libtasn1-6",
+    "version": "4.19.0-2+deb12u1",
+    "file": "pool/main/libt/libtasn1-6/libtasn1-6_4.19.0-2+deb12u1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libt/libtasn1-6/libtasn1-6_4.19.0-2+deb12u1_amd64.deb",
+    "sha256": "2c27c613b69be248d09432839ea3d3382f6ee27fabaa65987aa2d884cd00afda",
+    "size": 48596
+  },
+  {
+    "name": "libtext-iconv-perl",
+    "version": "1.7-8",
+    "file": "pool/main/libt/libtext-iconv-perl/libtext-iconv-perl_1.7-8_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libt/libtext-iconv-perl/libtext-iconv-perl_1.7-8_amd64.deb",
+    "sha256": "5d5c9bf766aa437c1836bc8bcc66a71dff3855888817da301c0e604c03489b28",
+    "size": 14464
+  },
+  {
+    "name": "libthai-data",
+    "version": "0.1.29-1",
+    "file": "pool/main/libt/libthai/libthai-data_0.1.29-1_all.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libt/libthai/libthai-data_0.1.29-1_all.deb",
+    "sha256": "eed65a75269411e47d7b393d82bc30471da5c499e9f311abbfd8c54ca1a42d9e",
+    "size": 176200
+  },
+  {
+    "name": "libthai0",
+    "version": "0.1.29-1",
+    "file": "pool/main/libt/libthai/libthai0_0.1.29-1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libt/libthai/libthai0_0.1.29-1_amd64.deb",
+    "sha256": "37cd66bef851ea0e4af807797ba3ad14d43226f7c4954c1d0a19478e11815bae",
+    "size": 57468
+  },
+  {
+    "name": "libtheora0",
+    "version": "1.1.1+dfsg.1-16.1+deb12u1",
+    "file": "pool/main/libt/libtheora/libtheora0_1.1.1+dfsg.1-16.1+deb12u1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libt/libtheora/libtheora0_1.1.1+dfsg.1-16.1+deb12u1_amd64.deb",
+    "sha256": "72739e29f804cbe10a207f546dfec44a340d31bb03f6a503ab6df0cdaf8a148e",
+    "size": 153548
+  },
+  {
+    "name": "libtiff6",
+    "version": "4.5.0-6+deb12u4",
+    "file": "pool/main/t/tiff/libtiff6_4.5.0-6+deb12u4_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/t/tiff/libtiff6_4.5.0-6+deb12u4_amd64.deb",
+    "sha256": "255cd1d9f204355c366638ee21756234a8d43c03a3de18a5af6cdd94765b5053",
+    "size": 316172
+  },
+  {
+    "name": "libtwolame0",
+    "version": "0.4.0-2",
+    "file": "pool/main/t/twolame/libtwolame0_0.4.0-2_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/t/twolame/libtwolame0_0.4.0-2_amd64.deb",
+    "sha256": "279802de79d682a671cdb11295abb5cd2d21da5bee6ceefa44324c70a29365b1",
+    "size": 51080
+  },
+  {
+    "name": "libudev1",
+    "version": "252.39-1~deb12u2",
+    "file": "pool/main/s/systemd/libudev1_252.39-1~deb12u2_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/s/systemd/libudev1_252.39-1~deb12u2_amd64.deb",
+    "sha256": "6f7e08f11c4809d2e5998c775f7b423ab5ec2ce0309494b4a2615037052245e2",
+    "size": 108880
+  },
+  {
+    "name": "libunistring2",
+    "version": "1.0-2",
+    "file": "pool/main/libu/libunistring/libunistring2_1.0-2_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libu/libunistring/libunistring2_1.0-2_amd64.deb",
+    "sha256": "d466bbfe011d764d793c1d9d777cad9c7cf65b938e11598f27408171ad95a951",
+    "size": 436708
+  },
+  {
+    "name": "libunwind8",
+    "version": "1.6.2-3",
+    "file": "pool/main/libu/libunwind/libunwind8_1.6.2-3_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libu/libunwind/libunwind8_1.6.2-3_amd64.deb",
+    "sha256": "7b297868682836e4c87be349f17e4a56bc287586e3576503e84a5cb5485ce925",
+    "size": 51172
+  },
+  {
+    "name": "libv4l-0",
+    "version": "1.22.1-5+b2",
+    "file": "pool/main/v/v4l-utils/libv4l-0_1.22.1-5+b2_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/v/v4l-utils/libv4l-0_1.22.1-5+b2_amd64.deb",
+    "sha256": "f840bf38f6fb344a46488381f0f6a28d46420038f622d1f4e37cb431efbd7430",
+    "size": 108624
+  },
+  {
+    "name": "libv4lconvert0",
+    "version": "1.22.1-5+b2",
+    "file": "pool/main/v/v4l-utils/libv4lconvert0_1.22.1-5+b2_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/v/v4l-utils/libv4lconvert0_1.22.1-5+b2_amd64.deb",
+    "sha256": "5a40b657b9e3eb779122dac4a8040ea7a15ba0dfd6fa91afc3507e770b916616",
+    "size": 0
+  },
+  {
+    "name": "libvisual-0.4-0",
+    "version": "0.4.0-19",
+    "file": "pool/main/libv/libvisual/libvisual-0.4-0_0.4.0-19_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libv/libvisual/libvisual-0.4-0_0.4.0-19_amd64.deb",
+    "sha256": "ace89bab45837a5ec8d6de5c513cf6dae250d725f03a6c73be171d79f6b8d7af",
+    "size": 131504
+  },
+  {
+    "name": "libvorbis0a",
+    "version": "1.3.7-1",
+    "file": "pool/main/libv/libvorbis/libvorbis0a_1.3.7-1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libv/libvorbis/libvorbis0a_1.3.7-1_amd64.deb",
+    "sha256": "01c14f9d1109650077a4c5c337c285476a6932d4d448f5a190c2b845724dbf21",
+    "size": 93028
+  },
+  {
+    "name": "libvorbisenc2",
+    "version": "1.3.7-1",
+    "file": "pool/main/libv/libvorbis/libvorbisenc2_1.3.7-1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libv/libvorbis/libvorbisenc2_1.3.7-1_amd64.deb",
+    "sha256": "75dd4d6f904c7db82f5112e60d8efea9e81dfedf94e970c5da7af2b3d81643c0",
+    "size": 80568
+  },
+  {
+    "name": "libvpx7",
+    "version": "1.12.0-1+deb12u5",
+    "file": "pool/main/libv/libvpx/libvpx7_1.12.0-1+deb12u5_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libv/libvpx/libvpx7_1.12.0-1+deb12u5_amd64.deb",
+    "sha256": "7d8fada67fc9e11a08304499fe5beb7f809194d284202b9c9f1a0b8e54b90db4",
+    "size": 1003444
+  },
+  {
+    "name": "libwavpack1",
+    "version": "5.6.0-1",
+    "file": "pool/main/w/wavpack/libwavpack1_5.6.0-1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/w/wavpack/libwavpack1_5.6.0-1_amd64.deb",
+    "sha256": "be9730c554786476b6a1a0f0c888c25f15d6cf8dd88954885494111b0e44482c",
+    "size": 85720
+  },
+  {
+    "name": "libwayland-client0",
+    "version": "1.21.0-1",
+    "file": "pool/main/w/wayland/libwayland-client0_1.21.0-1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/w/wayland/libwayland-client0_1.21.0-1_amd64.deb",
+    "sha256": "1f002d028b8b79eec9847c636d8886d10dfe8c884cc2bebe18086b1391c5a28d",
+    "size": 28320
+  },
+  {
+    "name": "libwayland-cursor0",
+    "version": "1.21.0-1",
+    "file": "pool/main/w/wayland/libwayland-cursor0_1.21.0-1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/w/wayland/libwayland-cursor0_1.21.0-1_amd64.deb",
+    "sha256": "0b684467ec795024fcaae99ea4384959cc4052b2da5adec38c9b76dfed9bcf41",
+    "size": 14376
+  },
+  {
+    "name": "libwayland-egl1",
+    "version": "1.21.0-1",
+    "file": "pool/main/w/wayland/libwayland-egl1_1.21.0-1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/w/wayland/libwayland-egl1_1.21.0-1_amd64.deb",
+    "sha256": "cb4225f0e15e00a3570d4cbc288c87ff477d73e741c3f1c5a6d47cf350d45378",
+    "size": 8640
+  },
+  {
+    "name": "libwayland-server0",
+    "version": "1.21.0-1",
+    "file": "pool/main/w/wayland/libwayland-server0_1.21.0-1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/w/wayland/libwayland-server0_1.21.0-1_amd64.deb",
+    "sha256": "df0396221d7b794496a687ec61fae82b6465648bc0ab6501ba0a5ed7f56eb8d6",
+    "size": 35876
+  },
+  {
+    "name": "libwebkit2gtk-4.1-0",
+    "version": "2.50.6-1~deb12u2",
+    "file": "pool/main/w/webkit2gtk/libwebkit2gtk-4.1-0_2.50.6-1~deb12u2_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/w/webkit2gtk/libwebkit2gtk-4.1-0_2.50.6-1~deb12u2_amd64.deb",
+    "sha256": "bf0aab4b51cb8e6c5a605adb535e3fac0888a88357f79f3e72d4edf45f12c99e",
+    "size": 22635400
+  },
+  {
+    "name": "libwebp7",
+    "version": "1.2.4-0.2+deb12u1",
+    "file": "pool/main/libw/libwebp/libwebp7_1.2.4-0.2+deb12u1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libw/libwebp/libwebp7_1.2.4-0.2+deb12u1_amd64.deb",
+    "sha256": "7259b7ce46444694ce536360ad53acb68eb3b47a7ff81d7b1b8a3939b2ac9918",
+    "size": 285512
+  },
+  {
+    "name": "libwebpdemux2",
+    "version": "1.2.4-0.2+deb12u1",
+    "file": "pool/main/libw/libwebp/libwebpdemux2_1.2.4-0.2+deb12u1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libw/libwebp/libwebpdemux2_1.2.4-0.2+deb12u1_amd64.deb",
+    "sha256": "7d622d3cd1413fe55a2d3baaa32e0dfeba88bc511b1058dbe64562e2a9d7c176",
+    "size": 99408
+  },
+  {
+    "name": "libwebpmux3",
+    "version": "1.2.4-0.2+deb12u1",
+    "file": "pool/main/libw/libwebp/libwebpmux3_1.2.4-0.2+deb12u1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libw/libwebp/libwebpmux3_1.2.4-0.2+deb12u1_amd64.deb",
+    "sha256": "cc7d04d56ff8112ef5ed94050b0a440a9b4cea9d1d6f97e2a4016c8cc042c2f1",
+    "size": 109492
+  },
+  {
+    "name": "libwoff1",
+    "version": "1.0.2-2",
+    "file": "pool/main/w/woff2/libwoff1_1.0.2-2_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/w/woff2/libwoff1_1.0.2-2_amd64.deb",
+    "sha256": "b34b287d9a63dc70902063a7a738451613b09fcac8481958bb423c24dab8518e",
+    "size": 43020
+  },
+  {
+    "name": "libx11-6",
+    "version": "2:1.8.4-2+deb12u2",
+    "file": "pool/main/libx/libx11/libx11-6_1.8.4-2+deb12u2_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libx/libx11/libx11-6_1.8.4-2+deb12u2_amd64.deb",
+    "sha256": "d88c973e79fd9b65838d77624142952757e47a6eb1a58602acf0911cf35989f4",
+    "size": 759544
+  },
+  {
+    "name": "libx11-data",
+    "version": "2:1.8.4-2+deb12u2",
+    "file": "pool/main/libx/libx11/libx11-data_1.8.4-2+deb12u2_all.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libx/libx11/libx11-data_1.8.4-2+deb12u2_all.deb",
+    "sha256": "987a848aeb1c358e4186368871b0526f10bb14c6b53214ab3bf8b69abb830191",
+    "size": 291884
+  },
+  {
+    "name": "libx11-xcb1",
+    "version": "2:1.8.4-2+deb12u2",
+    "file": "pool/main/libx/libx11/libx11-xcb1_1.8.4-2+deb12u2_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libx/libx11/libx11-xcb1_1.8.4-2+deb12u2_amd64.deb",
+    "sha256": "f5da45e1d881a793250a96613f28c471a248877f1a0f18a5c90e2a620a76c898",
+    "size": 192356
+  },
+  {
+    "name": "libxau6",
+    "version": "1:1.0.9-1",
+    "file": "pool/main/libx/libxau/libxau6_1.0.9-1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libx/libxau/libxau6_1.0.9-1_amd64.deb",
+    "sha256": "679db1c4579ec7c61079adeaae8528adeb2e4bf5465baa6c56233b995d714750",
+    "size": 19720
+  },
+  {
+    "name": "libxcb-dri2-0",
+    "version": "1.15-1",
+    "file": "pool/main/libx/libxcb/libxcb-dri2-0_1.15-1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libx/libxcb/libxcb-dri2-0_1.15-1_amd64.deb",
+    "sha256": "ef4959aa9e09a0d38d1de432e747585129d5d2dc1d84c8b6b3d2ffc3708b5805",
+    "size": 106792
+  },
+  {
+    "name": "libxcb-dri3-0",
+    "version": "1.15-1",
+    "file": "pool/main/libx/libxcb/libxcb-dri3-0_1.15-1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libx/libxcb/libxcb-dri3-0_1.15-1_amd64.deb",
+    "sha256": "02699b144b9467de8636d27a76984b8f4e7b66e2d25d96df2b9677be86ee9a29",
+    "size": 106676
+  },
+  {
+    "name": "libxcb-glx0",
+    "version": "1.15-1",
+    "file": "pool/main/libx/libxcb/libxcb-glx0_1.15-1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libx/libxcb/libxcb-glx0_1.15-1_amd64.deb",
+    "sha256": "1bce55fc292d93fa5f7fa50f84cef99ec29be70d0ffe98e86b8008e59f4a34fa",
+    "size": 122392
+  },
+  {
+    "name": "libxcb-present0",
+    "version": "1.15-1",
+    "file": "pool/main/libx/libxcb/libxcb-present0_1.15-1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libx/libxcb/libxcb-present0_1.15-1_amd64.deb",
+    "sha256": "89383e627a4d17b9390d609b2459481bfd2029566367b43068586769e418b6e5",
+    "size": 105420
+  },
+  {
+    "name": "libxcb-randr0",
+    "version": "1.15-1",
+    "file": "pool/main/libx/libxcb/libxcb-randr0_1.15-1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libx/libxcb/libxcb-randr0_1.15-1_amd64.deb",
+    "sha256": "f86e3d8ff8622871008833e9d064919b7a6237399c903c59fc330ff00f199ff5",
+    "size": 116680
+  },
+  {
+    "name": "libxcb-render0",
+    "version": "1.15-1",
+    "file": "pool/main/libx/libxcb/libxcb-render0_1.15-1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libx/libxcb/libxcb-render0_1.15-1_amd64.deb",
+    "sha256": "29c32cc76be9393f409378be79a0f534b9f07dea06ae52fa80a7f27e298de239",
+    "size": 115012
+  },
+  {
+    "name": "libxcb-shm0",
+    "version": "1.15-1",
+    "file": "pool/main/libx/libxcb/libxcb-shm0_1.15-1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libx/libxcb/libxcb-shm0_1.15-1_amd64.deb",
+    "sha256": "c1afcef29dc78b95c475159b181b28b1dedaf1d5aa06efd2fa6d90c73bfbe0e5",
+    "size": 105472
+  },
+  {
+    "name": "libxcb-sync1",
+    "version": "1.15-1",
+    "file": "pool/main/libx/libxcb/libxcb-sync1_1.15-1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libx/libxcb/libxcb-sync1_1.15-1_amd64.deb",
+    "sha256": "3366ce715220d38dd0148b78a8e738137bade25ef7eec0698850c6f66800844f",
+    "size": 108692
+  },
+  {
+    "name": "libxcb-xfixes0",
+    "version": "1.15-1",
+    "file": "pool/main/libx/libxcb/libxcb-xfixes0_1.15-1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libx/libxcb/libxcb-xfixes0_1.15-1_amd64.deb",
+    "sha256": "d744a7ebad2cbcf301c96cd6a1ab3ee856e436fc7be5cff5b7c28ac2ac181a64",
+    "size": 109368
+  },
+  {
+    "name": "libxcb1",
+    "version": "1.15-1",
+    "file": "pool/main/libx/libxcb/libxcb1_1.15-1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libx/libxcb/libxcb1_1.15-1_amd64.deb",
+    "sha256": "fdc61332a3892168f3cc9cfa1fe9cf11a91dc3e0acacbc47cbc50ebaa234cc71",
+    "size": 144052
+  },
+  {
+    "name": "libxcomposite1",
+    "version": "1:0.4.5-1",
+    "file": "pool/main/libx/libxcomposite/libxcomposite1_0.4.5-1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libx/libxcomposite/libxcomposite1_0.4.5-1_amd64.deb",
+    "sha256": "4c26ebf519d2ebc22fc1416dee45e12c4c4ef68aa9b2ed890356830df42b652a",
+    "size": 16608
+  },
+  {
+    "name": "libxcursor1",
+    "version": "1:1.2.1-1",
+    "file": "pool/main/libx/libxcursor/libxcursor1_1.2.1-1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libx/libxcursor/libxcursor1_1.2.1-1_amd64.deb",
+    "sha256": "49e167048661be4c614fff81429e9eaef38e54ef1d2150a5d2a8c53919217529",
+    "size": 40904
+  },
+  {
+    "name": "libxdamage1",
+    "version": "1:1.1.6-1",
+    "file": "pool/main/libx/libxdamage/libxdamage1_1.1.6-1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libx/libxdamage/libxdamage1_1.1.6-1_amd64.deb",
+    "sha256": "fcdf7e4c29b307ba8711c864e1e646d76315a8f55121198143653e56592fa8a7",
+    "size": 15144
+  },
+  {
+    "name": "libxdmcp6",
+    "version": "1:1.1.2-3",
+    "file": "pool/main/libx/libxdmcp/libxdmcp6_1.1.2-3_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libx/libxdmcp/libxdmcp6_1.1.2-3_amd64.deb",
+    "sha256": "ecb8536f5fb34543b55bb9dc5f5b14c9dbb4150a7bddb3f2287b7cab6e9d25ef",
+    "size": 26344
+  },
+  {
+    "name": "libxext6",
+    "version": "2:1.3.4-1+b1",
+    "file": "pool/main/libx/libxext/libxext6_1.3.4-1+b1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libx/libxext/libxext6_1.3.4-1+b1_amd64.deb",
+    "sha256": "504b7be9d7df4f6f4519e8dd4d6f9d03a9fb911a78530fa23a692fba3058cba6",
+    "size": 52932
+  },
+  {
+    "name": "libxfixes3",
+    "version": "1:6.0.0-2",
+    "file": "pool/main/libx/libxfixes/libxfixes3_6.0.0-2_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libx/libxfixes/libxfixes3_6.0.0-2_amd64.deb",
+    "sha256": "1cd616396ff2ecae77e6e8b5b7695d414f0146de2d147837a2a02165f99e1a2c",
+    "size": 22684
+  },
+  {
+    "name": "libxi6",
+    "version": "2:1.8-1+b1",
+    "file": "pool/main/libx/libxi/libxi6_1.8-1+b1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libx/libxi/libxi6_1.8-1+b1_amd64.deb",
+    "sha256": "6c2fb5f241b311788990122c6e693915867cd8ed9d6da2e3524aec7ed3cdb4c0",
+    "size": 84208
+  },
+  {
+    "name": "libxinerama1",
+    "version": "2:1.1.4-3",
+    "file": "pool/main/libx/libxinerama/libxinerama1_1.1.4-3_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libx/libxinerama/libxinerama1_1.1.4-3_amd64.deb",
+    "sha256": "8dde8f74d2fc001f306fb1295a86850145e93191d35c983c7f52eb21b0a7f8cb",
+    "size": 17820
+  },
+  {
+    "name": "libxkbcommon0",
+    "version": "1.5.0-1",
+    "file": "pool/main/libx/libxkbcommon/libxkbcommon0_1.5.0-1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libx/libxkbcommon/libxkbcommon0_1.5.0-1_amd64.deb",
+    "sha256": "e3fe045b9a33a101de1c5a912a4a10928db055c3f68930f47eccbb44d7c7d54e",
+    "size": 106108
+  },
+  {
+    "name": "libxml2",
+    "version": "2.9.14+dfsg-1.3~deb12u6",
+    "file": "pool/main/libx/libxml2/libxml2_2.9.14+dfsg-1.3~deb12u6_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libx/libxml2/libxml2_2.9.14+dfsg-1.3~deb12u6_amd64.deb",
+    "sha256": "4460e39dda10a815881374217cde08474747cfa018358cd8612c14b390eff53b",
+    "size": 688760
+  },
+  {
+    "name": "libxrandr2",
+    "version": "2:1.5.2-2+b1",
+    "file": "pool/main/libx/libxrandr/libxrandr2_1.5.2-2+b1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libx/libxrandr/libxrandr2_1.5.2-2+b1_amd64.deb",
+    "sha256": "e2e10b672085ddf1d294cd689ed21bde5899325fd13626c2614b7d7b2d49a808",
+    "size": 39240
+  },
+  {
+    "name": "libxrender1",
+    "version": "1:0.9.10-1.1",
+    "file": "pool/main/libx/libxrender/libxrender1_0.9.10-1.1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libx/libxrender/libxrender1_0.9.10-1.1_amd64.deb",
+    "sha256": "b2a6d160578f359220101947c8d67059b44704a251e688de1d0b744fefedfd1a",
+    "size": 33228
+  },
+  {
+    "name": "libxshmfence1",
+    "version": "1.3-1",
+    "file": "pool/main/libx/libxshmfence/libxshmfence1_1.3-1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libx/libxshmfence/libxshmfence1_1.3-1_amd64.deb",
+    "sha256": "1a38142e40e3d32dc4f9a326bf5617363b7d9b4bb762fdcdd262f2192092024d",
+    "size": 8820
+  },
+  {
+    "name": "libxslt1.1",
+    "version": "1.1.35-1+deb12u4",
+    "file": "pool/main/libx/libxslt/libxslt1.1_1.1.35-1+deb12u4_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libx/libxslt/libxslt1.1_1.1.35-1+deb12u4_amd64.deb",
+    "sha256": "5bf795dc6374f744906d39a786024d98b2cb6b885c7776f5dc64eb4092b550a6",
+    "size": 231508
+  },
+  {
+    "name": "libxxf86vm1",
+    "version": "1:1.1.4-1+b2",
+    "file": "pool/main/libx/libxxf86vm/libxxf86vm1_1.1.4-1+b2_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libx/libxxf86vm/libxxf86vm1_1.1.4-1+b2_amd64.deb",
+    "sha256": "6f4ca916aaec26d7000fa7f58de3f71119309ab7590ce1f517abfe1825a676c7",
+    "size": 20820
+  },
+  {
+    "name": "libyuv0",
+    "version": "0.0~git20230123.b2528b0-1",
+    "file": "pool/main/liby/libyuv/libyuv0_0.0~git20230123.b2528b0-1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/liby/libyuv/libyuv0_0.0~git20230123.b2528b0-1_amd64.deb",
+    "sha256": "48225793c486310600459d08a417dca0c28cbaf184047c09c82aff19107aa6f2",
+    "size": 168120
+  },
+  {
+    "name": "libz3-4",
+    "version": "4.8.12-3.1",
+    "file": "pool/main/z/z3/libz3-4_4.8.12-3.1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/z/z3/libz3-4_4.8.12-3.1_amd64.deb",
+    "sha256": "6221ca25ad5abcfbe1965801029d85a88b4775320384b4b716de8fab7a4d2f7a",
+    "size": 7216172
+  },
+  {
+    "name": "libzstd1",
+    "version": "1.5.4+dfsg2-5",
+    "file": "pool/main/libz/libzstd/libzstd1_1.5.4+dfsg2-5_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libz/libzstd/libzstd1_1.5.4+dfsg2-5_amd64.deb",
+    "sha256": "6315b5ac38b724a710fb96bf1042019398cb656718b1522279a5185ed39318fa",
+    "size": 290036
+  },
+  {
+    "name": "shared-mime-info",
+    "version": "2.2-1",
+    "file": "pool/main/s/shared-mime-info/shared-mime-info_2.2-1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/s/shared-mime-info/shared-mime-info_2.2-1_amd64.deb",
+    "sha256": "dd026add873483566faefebbd8779a1e5e14ab2e44682ebfe238c3828a2b936b",
+    "size": 728896
+  },
+  {
+    "name": "fonts-noto-color-emoji",
+    "version": "2.042-0+deb12u1",
+    "file": "pool/main/f/fonts-noto-color-emoji/fonts-noto-color-emoji_2.042-0+deb12u1_all.deb",
+    "url": "https://deb.debian.org/debian/pool/main/f/fonts-noto-color-emoji/fonts-noto-color-emoji_2.042-0+deb12u1_all.deb",
+    "sha256": "a5ab0f69c7938423862320d9aca5dd187b3fd879d6a9a57dd52e17c3fa8d2751",
+    "size": 9893872
+  },
+  {
+    "name": "fonts-noto-core",
+    "version": "20201225-1",
+    "file": "pool/main/f/fonts-noto/fonts-noto-core_20201225-1_all.deb",
+    "url": "https://deb.debian.org/debian/pool/main/f/fonts-noto/fonts-noto-core_20201225-1_all.deb",
+    "sha256": "58f4f0bb6720f919f92096b3508e1412a0f1544424ade6c5b5bf1eb694dd64ba",
+    "size": 12192896
+  }
+]

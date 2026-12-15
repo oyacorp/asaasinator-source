@@ -1,0 +1,29 @@
+﻿<!doctype html><html><head><meta charset='utf-8'><title>aSaaSinator LLM benchmark</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#0b0f17;color:#e8eefb;margin:0;padding:28px}
+h1{font-size:26px;margin:0 0 4px} .sub{color:#8fa0bd;margin-bottom:20px}
+table{border-collapse:collapse;width:100%;background:#111827;border-radius:10px;overflow:hidden}
+th,td{padding:9px 11px;text-align:left;border-bottom:1px solid #26324a;font-size:13px}
+th{background:#16203a;color:#9fc5ff} tr:hover{background:#16203a}
+.pass{color:#5ee08a}.fail{color:#ff7b7b}
+.note{background:#111827;border:1px solid #26324a;border-radius:10px;padding:14px;margin-top:20px;color:#b9c7d6}
+code{background:#16203a;padding:2px 5px;border-radius:4px}
+</style></head><body>
+<h1>aSaaSinator — Ollama vs BYOK LLM benchmark</h1>
+<div class='sub'>Generated 2026-11-29 22:41:42Z · THESNIFF-XTREME · Microsoft Windows 11 Pro · 32 logical CPUs · 287.5 GB RAM · 3 run(s) per provider</div>
+<table><thead><tr><th>Provider</th><th>Model</th><th>Kind</th><th>Run</th><th>Wall ms</th><th>Output tokens</th><th>tok/s</th><th>CPU %</th><th>RAM Δ MB</th><th>Status</th><th>Note</th></tr></thead>
+<tbody><tr><td>Ollama (local)</td><td>qwen2.5:0.5b</td><td>local</td><td>1</td><td>47362</td><td>109</td><td>120.3</td><td>19.3</td><td>430.6</td><td class='pass'>PASS</td><td>native localhost:11434</td></tr>
+<tr><td>Ollama (local)</td><td>qwen2.5:0.5b</td><td>local</td><td>2</td><td>1038</td><td>116</td><td>122.2</td><td>11.9</td><td>-23.8</td><td class='pass'>PASS</td><td>native localhost:11434</td></tr>
+<tr><td>Ollama (local)</td><td>qwen2.5:0.5b</td><td>local</td><td>3</td><td>690</td><td>82</td><td>123.9</td><td>18.2</td><td>-40.1</td><td class='pass'>PASS</td><td>native localhost:11434</td></tr>
+<tr><td>OpenRouter (BYOK)</td><td>liquid/lfm-3-1.7b:free</td><td>remote</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td class='fail'>FAIL</td><td>The remote server returned an error: (429) Too Many Requests.</td></tr>
+<tr><td>OpenRouter (BYOK)</td><td>liquid/lfm-3-1.7b:free</td><td>remote</td><td>2</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td class='fail'>FAIL</td><td>The remote server returned an error: (429) Too Many Requests.</td></tr>
+<tr><td>OpenRouter (BYOK)</td><td>liquid/lfm-3-1.7b:free</td><td>remote</td><td>3</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td class='fail'>FAIL</td><td>The remote server returned an error: (429) Too Many Requests.</td></tr>
+<tr><td>Gemini (BYOK)</td><td>gemini-flash-lite-latest</td><td>remote</td><td>1</td><td>1315</td><td>89</td><td>67.7</td><td>8.5</td><td>-14.8</td><td class='pass'>PASS</td><td>free tier</td></tr>
+<tr><td>Gemini (BYOK)</td><td>gemini-flash-lite-latest</td><td>remote</td><td>2</td><td>799</td><td>88</td><td>110.1</td><td>11</td><td>14.4</td><td class='pass'>PASS</td><td>free tier</td></tr>
+<tr><td>Gemini (BYOK)</td><td>gemini-flash-lite-latest</td><td>remote</td><td>3</td><td>699</td><td>84</td><td>120.2</td><td>15</td><td>33.8</td><td class='pass'>PASS</td><td>free tier</td></tr></tbody></table>
+<div class='note'>
+<b>Blockers on this run.</b> none — all configured providers were measured<br><br>
+<b>Method.</b> Fixed prompt: <i>In one short paragraph, explain what a local-first micro-app runtime is.</i>. Wall time measured with Stopwatch; CPU% sampled before/after each call; RAM delta from Win32_OperatingSystem. Ollama tokens/s uses the engine's <code>eval_duration</code>; remote tokens/s uses completion tokens / wall seconds (network included).<br><br>
+<b>Setup notes.</b> Ollama must be listening on <code>http://127.0.0.1:11434</code>. BYOK providers require <code>OPENROUTER_API_KEY</code> or <code>GOOGLE_API_KEY</code>/<code>GEMINI_API_KEY</code> in the environment; keys are never written to this report.<br><br>
+Run with: <code>powershell -File scripts/benchmark-llm.ps1 -Runs 3</code>
+</div></body></html>

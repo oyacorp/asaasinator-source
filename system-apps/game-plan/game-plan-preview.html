@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Game Plan | Browser preview</title><style>#app-root{--gp-ink:var(--text,#edf4f5);--gp-muted:var(--muted,#a5b9bc);--gp-panel:var(--panel,#172931);--gp-ground:var(--bg,#101e25);--gp-edge:var(--border,#314851);--gp-hot:#cdee90;--gp-hot-ink:#21330e;--gp-move:#5ccbb4;--gp-block:#f09a7f;--gp-review:#f7cb86;--gp-done:#b2c0d8;min-height:100vh;color:var(--gp-ink);background:var(--gp-ground);font:14px/1.5 var(--font,system-ui,sans-serif);overflow-wrap:anywhere}
+#app-root,#app-root *{box-sizing:border-box}#app-root [hidden]{display:none!important}#app-root h1,#app-root h2,#app-root h3,#app-root p{margin:0}#app-root h1{font-size:clamp(37px,5vw,58px);line-height:1.02;letter-spacing:-.055em}#app-root h2{font-size:24px;letter-spacing:-.03em;line-height:1.16}#app-root h3{font-size:15px;line-height:1.32}#app-root button,#app-root input,#app-root select,#app-root textarea{font:inherit;color:inherit}#app-root button{padding:8px 12px;border:1px solid var(--gp-edge);border-radius:9px;background:var(--gp-panel);font-weight:650;cursor:pointer;min-height:40px;line-height:1.3}#app-root button:disabled{opacity:.55;cursor:default}#app-root :is(button,input,select,textarea):focus-visible{outline:2px solid var(--accent,#91d9c9);outline-offset:2px}#app-root button:not(:disabled):hover{border-color:var(--accent,#91d9c9)}#app-root .gp-primary{background:var(--gp-hot);color:var(--gp-hot-ink);border-color:transparent}#app-root .gp-danger{border-color:var(--err,#ea816e);color:var(--err,#ea816e)}#app-root .gp-text-btn{background:none;border:0;color:var(--gp-muted);padding-inline:6px;font-weight:600}#app-root input,#app-root select,#app-root textarea{border:1px solid var(--gp-edge);border-radius:8px;background:var(--gp-ground);padding:9px 11px;width:100%;min-height:42px}#app-root input[type=checkbox]{width:auto;min-height:0}#app-root textarea{resize:vertical;min-height:96px}#app-root kbd{border:1px solid currentColor;border-radius:4px;padding:0 5px;margin-inline-start:4px;font-size:11px;opacity:.72}#app-root .gp-wrap{max-width:1432px;padding:clamp(18px,4vw,52px);margin:auto}#app-root .gp-head{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:28px}#app-root .gp-kicker{font:700 11px/1.2 var(--mono,monospace);letter-spacing:.13em;color:var(--gp-muted);margin-bottom:9px}#app-root .gp-compass{color:var(--gp-move);font-size:17px;vertical-align:middle;margin-inline-end:6px}#app-root .gp-lead{margin-top:10px;color:var(--gp-muted);font-size:15px}#app-root .gp-actions,#app-root .gp-counts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#app-root .gp-layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(290px,1fr);gap:18px;align-items:start}#app-root .gp-map,#app-root .gp-panel{border:1px solid var(--gp-edge);border-radius:17px;min-width:0;background:var(--gp-panel);overflow:hidden}#app-root .gp-map-head,#app-root .gp-map-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 18px}#app-root .gp-map-foot{font:600 10px/1.4 var(--mono,monospace);letter-spacing:.08em;color:var(--gp-muted)}#app-root .gp-muted{color:var(--gp-muted);font-size:13px}#app-root .gp-banner{border:1px solid var(--gp-edge);border-radius:10px;padding:10px 13px;margin-bottom:14px}#app-root .gp-banner[data-error=true]{border-color:var(--err,#ea816e)}
+#app-root .gp-atlas{position:relative;min-height:405px;border-block:1px solid #344b52;background-color:#162831;background-image:radial-gradient(ellipse at 14% 28%,#2b4b48 0%,transparent 55%),radial-gradient(ellipse at 90% 82%,#313c56 0%,transparent 63%),radial-gradient(circle at 1px 1px,#63858a38 1px,transparent 1.4px);background-size:auto,auto,16px 16px;color:#edf5f4}#app-root .gp-routes{position:absolute;inset:0;inline-size:100%;block-size:100%;max-width:none;pointer-events:none}#app-root .gp-routes path{fill:none;stroke:#82dccb;stroke-width:2.4;stroke-linecap:round;stroke-opacity:.7;vector-effect:non-scaling-stroke}#app-root .gp-routes .is-blocked{stroke:#f09a7f;stroke-dasharray:5 6}#app-root .gp-map-grid{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 40px;padding:26px;min-height:405px;align-content:center}#app-root .gp-node{display:flex;flex-direction:column;align-items:flex-start;gap:7px;width:100%;min-height:124px;text-align:start;color:#ecf8f5;background:#17292fee;border:1px solid #698385;padding:13px;box-shadow:0 6px 14px #10212a70;border-radius:15px}#app-root .gp-node[aria-pressed=true]{border:2px solid var(--gp-hot);padding:12px}#app-root .gp-node:hover{border-color:#fff}#app-root .gp-node-name{font-size:16px;font-weight:760}#app-root .gp-node-foot{color:#b9cfcb;font-size:12px}#app-root .gp-node-index{color:#a8c7c1;font:600 10px var(--mono,monospace);letter-spacing:.13em}#app-root .gp-flag{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;white-space:nowrap}#app-root .gp-flag::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gp-flag,var(--gp-move));outline:1px solid #23404a;flex:none}#app-root .gp-flag[data-state=blocked]{--gp-flag:var(--gp-block)}#app-root .gp-flag[data-state=review]{--gp-flag:var(--gp-review)}#app-root .gp-flag[data-state=done]{--gp-flag:var(--gp-done)}#app-root .gp-empty-map{grid-column:1/-1;max-width:320px;margin:auto;padding:18px;text-align:center}#app-root .gp-empty-map p{color:#c7dcdd;margin:8px 0 15px}#app-root .gp-empty-map button:not(.gp-primary){color:#eff7f7;background:#183037;border-color:#719093}
+#app-root .gp-panel{padding:17px}#app-root .gp-title-row{display:flex;align-items:start;justify-content:space-between;gap:7px}#app-root .gp-panel .gp-lead{font-size:13px;margin-top:7px}#app-root .gp-part{margin-top:15px;padding-top:13px;border-top:1px solid var(--gp-edge)}#app-root .gp-part-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}#app-root .gp-part-head button{min-height:33px}#app-root .gp-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid var(--gp-edge)}#app-root .gp-row:first-of-type{border-top:0}#app-root .gp-row main,#app-root .gp-row div{min-width:0}#app-root .gp-row strong{display:block}#app-root .gp-row p{font-size:12px}#app-root .gp-row button{min-height:34px;flex:none}#app-root .gp-row .gp-mini{min-width:36px;padding:5px}#app-root .gp-meta{display:block;font-size:12px;color:var(--gp-muted)}#app-root .gp-next{background:var(--gp-ground);border:1px solid var(--gp-edge);border-radius:10px;padding:10px 11px;margin-top:13px}#app-root .gp-next p+p{margin-top:4px}#app-root .gp-next strong{font-size:12px}
+#app-root dialog{margin:0 0 0 auto;inline-size:min(100%,470px);max-inline-size:100%;block-size:100%;max-block-size:100%;border:0;border-inline-start:1px solid var(--gp-edge);padding:20px;background:var(--gp-panel);color:var(--gp-ink);overflow:auto;box-shadow:0 0 50px #0006}#app-root:dir(rtl) dialog{margin:0 auto 0 0}#app-root dialog::backdrop{background:#0712199c}#app-root .gp-dialog-head{display:flex;justify-content:space-between;gap:16px;align-items:start;margin-bottom:16px}#app-root .gp-close{font-size:23px;min-width:40px;padding:3px}#app-root .gp-fields{display:grid;gap:14px}#app-root .gp-fields label{display:grid;gap:5px;font-weight:650}#app-root .gp-fields .gp-muted{font-weight:400}#app-root .gp-field-help{font-size:12px;color:var(--gp-muted)}#app-root .gp-fields select:disabled{opacity:.55}#app-root .gp-error{color:var(--err,#ed9c88);border-inline-start:2px solid currentColor;padding-inline-start:8px}#app-root .gp-results{margin-top:14px}#app-root .gp-result-group{margin-top:15px}#app-root .gp-preview{margin-top:10px;padding:10px 11px;border:1px solid var(--gp-edge);border-radius:9px;white-space:pre-wrap}#app-root .gp-preview:empty{display:none}
+@media(max-width:790px){#app-root .gp-layout{grid-template-columns:1fr}#app-root .gp-map-grid,#app-root .gp-atlas{min-height:360px}}
+@media(max-width:470px){#app-root .gp-head{align-items:flex-start;flex-direction:column}#app-root .gp-map-grid{gap:17px 13px;padding:16px}#app-root .gp-map-head,#app-root .gp-map-foot,#app-root .gp-panel{padding:13px}#app-root .gp-node{min-height:108px;padding:9px}#app-root .gp-node[aria-pressed=true]{padding:8px}#app-root .gp-node-name{font-size:14px}#app-root .gp-atlas,#app-root .gp-map-grid{min-height:310px}}
+/* Project countries, with a stable coastline and palette for each project. */
+#app-root .gp-atlas{background-color:#142936;background-image:radial-gradient(ellipse at 24% 26%,#22464b 0%,transparent 58%),radial-gradient(ellipse at 90% 82%,#273952 0%,transparent 67%),repeating-radial-gradient(ellipse at 72% 28%,#7dacb319 0 1px,transparent 2px 24px);background-size:auto;isolation:isolate}
+#app-root .gp-atlas::after{content:'N';position:absolute;inset:10px 9px auto auto;text-align:center;font:700 11px/1.65 var(--mono,monospace);color:#9bb7b9;border:1px solid #65878f;width:22px;height:22px;border-radius:50%;pointer-events:none}
+#app-root .gp-map-grid{padding:13px 21px 15px;gap:14px 16px}
+#app-root button.gp-node,#app-root button.gp-node[aria-pressed=true]{position:relative;display:grid;place-items:center;min-height:156px;padding:20px 16px;color:#edf7f6;background:none;border:0;border-radius:10px;box-shadow:none;isolation:isolate;transition:opacity .15s}
+#app-root .gp-node.is-dimmed{opacity:.31}
+#app-root .gp-island{position:absolute;inset:0;width:100%;height:100%;overflow:visible;max-width:none;pointer-events:none;z-index:-1}
+#app-root .gp-island polygon{stroke-linejoin:round;vector-effect:non-scaling-stroke}
+#app-root .gp-island .coast{fill:hsl(var(--island-hue) 44% 16%);stroke:hsl(var(--island-hue) 34% 35%);stroke-width:1;transform:translate(0,3px)}
+#app-root .gp-island .land{fill:hsl(var(--island-hue) 30% 24%);stroke:hsl(var(--island-hue) 32% 58%);stroke-width:1.8}
+#app-root .gp-island .contour{fill:none;stroke:hsl(var(--island-hue) 32% 66%/.27);stroke-width:1.2;transform:scale(.88);transform-origin:center}
+#app-root .gp-node:hover .land,#app-root .gp-node:focus-visible .land{stroke:#f0fcfa;stroke-width:2.5}
+#app-root .gp-node[aria-pressed=true] .land{stroke:var(--gp-hot);stroke-width:2.5}
+#app-root .gp-node-content{display:grid;justify-items:start;gap:4px;max-width:76%;width:175px;text-align:start}
+#app-root .gp-node-name,#app-root .gp-node-foot{line-height:1.18}
+#app-root .gp-progress{width:100%;height:3px;margin-top:3px;border-radius:5px;background:#07131c66;overflow:hidden}
+#app-root .gp-progress>span{display:block;height:100%;background:hsl(var(--island-hue) 46% 71%);border-radius:5px}
+#app-root .gp-map-foot i{font-style:normal;font-size:14px;color:#76cbb8;margin-inline:4px}
+#app-root .gp-map-foot i:first-child{color:#f09a7f}
+#app-root .gp-title-row>.gp-actions{flex-wrap:nowrap}
+#app-root .gp-title-row>.gp-actions button{min-height:35px;padding-inline:9px}
+#app-root .gp-inline{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px;align-items:end;padding:9px;border:1px dashed var(--gp-edge);border-radius:9px}
+#app-root .gp-result-group{border-top:1px solid var(--gp-edge);padding-top:4px;margin-top:9px}
+#app-root .gp-result-group>.gp-meta{padding:5px 0}
+@media(max-width:470px){#app-root .gp-map-grid{padding:12px 6px 16px;gap:9px 0}#app-root button.gp-node,#app-root button.gp-node[aria-pressed=true]{min-height:137px;padding:17px 8px}#app-root .gp-node-content{max-width:75%}}
+#app-root .gp-node-content{min-width:0;grid-template-columns:minmax(0,1fr)}
+#app-root .gp-node-content>*{min-width:0;max-width:100%}
+#app-root .gp-progress{width:100%;max-width:100%}
+#app-root button.gp-node,#app-root button.gp-node[aria-pressed=true]{grid-template-columns:minmax(0,1fr)}
+#app-root .gp-node-content{width:min(175px,72%);max-width:100%}
+
+body{margin:0;background:#101e25}#app-root .gp-preview-label{padding:8px 10px;margin:0 0 18px;background:#1d3440;border:1px solid #4b6770;border-radius:7px;color:#c6dadf;font:700 11px monospace}</style></head><body><main id="app-root" class="gp">
+  <div class="gp-wrap">
+    <header class="gp-head">
+      <div><p class="gp-kicker"><span class="gp-compass" aria-hidden="true">✦</span> PROJECT WORKSPACE</p><h1>Game Plan</h1><p class="gp-lead">See what’s moving, what’s blocked, and what to do next.</p></div>
+      <div class="gp-actions"><button type="button" data-action="new-project">＋ Project</button><button class="gp-primary" type="button" data-action="drawer">Quick drawer <kbd>/</kbd></button></div>
+    </header>
+    <p id="gp-status" class="gp-banner" role="status" aria-live="polite" hidden></p>
+    <div class="gp-layout" aria-busy="true">
+      <section class="gp-map" aria-labelledby="gp-map-title">
+        <header class="gp-map-head"><div><p class="gp-kicker">WORLD VIEW</p><h2 id="gp-map-title">Project archipelago</h2></div><div class="gp-counts" aria-label="Map legend" id="gp-counts"></div></header>
+        <div class="gp-atlas">
+          <svg class="gp-routes" aria-hidden="true" focusable="false"></svg>
+          <div class="gp-map-grid" id="gp-map"><p class="gp-muted">Opening the workspace…</p></div>
+        </div>
+        <footer class="gp-map-foot"><span><i aria-hidden="true">╌</i> Blocked bridge <i aria-hidden="true">─</i> Open bridge</span><span id="gp-local">LOCAL WORKSPACE</span></footer>
+      </section>
+      <section class="gp-panel" id="gp-detail" aria-label="Selected project"></section>
+    </div>
+    <dialog id="gp-dialog" aria-labelledby="gp-dialog-title">
+      <div class="gp-dialog-head"><div><p class="gp-kicker" id="gp-dialog-label"></p><h2 id="gp-dialog-title"></h2></div><button type="button" aria-label="Close" data-action="close" class="gp-close">×</button></div>
+      <div id="gp-dialog-content"></div>
+    </dialog>
+  </div>
+</main>
+<script>
+// SPDX-License-Identifier: AGPL-3.0-or-later
+const GP_KEY = 'game-plan.workspace.v1';
+const GP_LABEL = {moving:'Moving', blocked:'Blocked', review:'Needs you', done:'Done'};
+const GP_ACCESS = {none:'No access', read:'Read snapshot', draft:'Read + propose'};
+const GP_MAX = 48;
+const GP_EMPTY = () => ({version:1, revision:0, projects:[]});
+const gpId = () => globalThis.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12);
+const gpText = (x, n) => typeof x === 'string' ? x.trim().slice(0,n) : '';
+function gpIsland(id) {
+  let h=2166136261;
+  for(const ch of id){h=Math.imul(h^ch.charCodeAt(0),16777619)>>>0;}
+  const hue=(((h >>> 14) ^ h) >>> 0) % 360;
+  const wobble=()=>{h=(Math.imul(h,1664525)+1013904223)>>>0;return (h>>>24)%10;};
+  const outline=[[3,35],[9,15],[24,7],[43,6],[56,11],[75,6],[92,21],[97,40],[95,60],[91,77],[76,91],[53,88],[38,96],[18,84],[7,69],[3,52]];
+  return {hue,points:outline.map(([x,y])=>`${x+(wobble()-4)*.55},${y+(wobble()-4)*.55}`).join(' ')};
+}
+function gpSearch(p,query){
+  const text=x=>x.toLocaleLowerCase().includes(query);
+  const project=text(p.name)||text(p.note)||p.links.some(l=>text(l.name));
+  const tasks=p.tasks.filter(t=>query ? text(t.title) : !t.done);
+  return {project,tasks};
+}
+function gpUrl(raw) {
+  if (typeof raw !== 'string' || raw.length > 2048) return null;
+  // Keep links navigable only. Do not accept query strings, fragments, userinfo,
+  // encoded forms of common credential delimiters, or obvious secret path segments.
+  if (!/^https:\/\//i.test(raw.trim()) || /[?#\\\s]|%(?:3f|23|40|5c|2f|25)/i.test(raw.trim())) return null;
+  try {
+    const u = new URL(raw.trim());
+    if (u.protocol !== 'https:' || u.username || u.password || u.search || u.hash || !u.hostname) return null;
+    if (u.pathname.split('/').some(x => /^(?:token[s]?|secret[s]?|api[-_]?key[s]?|password|magic[-_]?link)$/i.test(decodeURIComponent(x)) || /^(?:glpat-|gh[pousr]_|sk-|eyJ[A-Za-z0-9_-]{12,}\.)/.test(decodeURIComponent(x)))) return null;
+    return u.href;
+  } catch (_) { return null; }
+}
+function gpDecode(raw) {
+  if (raw === null) return GP_EMPTY();
+  const w = JSON.parse(raw);
+  if (!w || w.version !== 1 || !Number.isInteger(w.revision) || w.revision < 0 || !Array.isArray(w.projects) || w.projects.length > GP_MAX) throw Error('Unsupported workspace');
+  const whitelist = (arr, limit) => {
+    if (!Array.isArray(arr) || arr.length > limit || arr.some(x=>!x || typeof x.id!=='string' || !/^[a-zA-Z0-9_-]{1,80}$/.test(x.id)) || new Set(arr.map(x=>x.id)).size!==arr.length) throw Error('Invalid workspace records');
+    return arr;
+  };
+  return {version:1,revision:w.revision,projects:whitelist(w.projects,GP_MAX).map(p=>({
+    id:p.id, name:gpText(p.name,70), note:gpText(p.note,240),
+    state:Object.hasOwn(GP_LABEL,p.state)?p.state:'moving', access:Object.hasOwn(GP_ACCESS,p.access)?p.access:'none',
+    dependency:gpText(p.dependency,80),
+    tasks:whitelist(p.tasks,GP_MAX).map(t=>({id:t.id,title:gpText(t.title,140),done:t.done===true})),
+    links:whitelist(p.links,12).map(l=>({id:l.id,name:gpText(l.name,60),url:gpUrl(l.url),share:l.share===true})).filter(l=>l.url)
+  }))};
+}
+function gpBlocked(w,p){return w.projects.some(other=>other.id===p.dependency && other.state!=='done');}
+function gpState(w,p){return p.state==='done'?'done':gpBlocked(w,p)?'blocked':p.state;}
+function gpCycle(w,id,target){
+  const seen=new Set([id]);
+  while(target){if(seen.has(target))return true;seen.add(target);target=w.projects.find(p=>p.id===target)?.dependency||'';}
+  return false;
+}
+function gpSnapshot(w,p){
+  if (p.access==='none') throw Error('This project has no assistant access.');
+  return {format:'game-plan-handoff',version:1,projectId:p.id,revision:w.revision,access:p.access,
+    project:{name:p.name,note:p.note,state:gpState(w,p),waitingForDependency:gpBlocked(w,p),tasks:p.tasks.map(({id,title,done})=>({id,title,done})),links:p.links.filter(l=>l.share).map(({name,url})=>({name,url}))},
+    allowedProposals:p.access==='draft'?['add-task','complete-task']:[]};
+}
+function gpProposal(raw,w,p){
+  if (p.access!=='draft') throw Error('This project does not allow assistant proposals.');
+  if (typeof raw!=='string' || !raw.trim() || raw.length>4096) throw Error('Paste one proposal, up to 4 KB.');
+  let x;
+  try{x=JSON.parse(raw);}catch(_){throw Error('Paste a valid JSON proposal.');}
+  if (!x || Array.isArray(x) || x.format!=='game-plan-proposal' || x.version!==1 || x.projectId!==p.id) throw Error('This is not a proposal for this project.');
+  if (x.revision!==w.revision) throw Error('This proposal is out of date. Share a fresh snapshot.');
+  const keys=new Set(['format','version','projectId','revision','operation']);
+  if (x.operation==='add-task') {
+    keys.add('title');
+    if (typeof x.title!=='string' || !x.title.trim() || x.title.trim().length>140) throw Error('Use a task title between 1 and 140 characters.');
+    x.title=x.title.trim();
+  } else if (x.operation==='complete-task') {
+    keys.add('taskId');
+    if (!p.tasks.some(t=>t.id===x.taskId && !t.done)) throw Error('That task is missing or already done.');
+  } else { throw Error('Only adding or completing a task can be proposed.'); }
+  if (Object.keys(x).some(k=>!keys.has(k))) throw Error('Unsupported proposal fields.');
+  return x;
+}
+function gpDemo(){return [
+  {id:'sample-atlas',name:'Field guide',note:'Prepare a first draft for review.',state:'moving',access:'draft',dependency:'',tasks:[{id:'sample-notes',title:'Collect field notes',done:true},{id:'sample-outline',title:'Draft the guide outline',done:false}],links:[{id:'sample-tool',name:'Example project homepage',url:'https://example.com/',share:false}]},
+  {id:'sample-launch',name:'Trail launch',note:'Start once the field guide is done.',state:'moving',access:'none',dependency:'sample-atlas',tasks:[{id:'sample-trail',title:'Write the launch checklist',done:false}],links:[]},
+  {id:'sample-studio',name:'Signal studio',note:'Choose a direction for the next pass.',state:'review',access:'none',dependency:'',tasks:[{id:'sample-direction',title:'Pick one of the two directions',done:false}],links:[]},
+  {id:'sample-base',name:'Base camp',note:'The initial setup is complete.',state:'done',access:'none',dependency:'',tasks:[{id:'sample-setup',title:'Set up the project',done:true}],links:[]}
+];}
+function mount(ctx){
+  const r=ctx.container.querySelector('#app-root')||ctx.container, doc=r.ownerDocument, win=doc.defaultView;
+  const q=s=>r.querySelector(s), map=q('#gp-map'), detail=q('#gp-detail'), dialog=q('#gp-dialog'), dialogContent=q('#gp-dialog-content');
+  const routes=q('.gp-routes'), atlas=q('.gp-atlas'), status=q('#gp-status');
+  let w=GP_EMPTY(), selected='', loaded=false, saving=false, mode='', focusBack=null, scope='', proposal=null, pendingFocus='';
+  const svgNs='http://www.w3.org/2000/svg';
+  function el(tag,cl,text){const n=doc.createElement(tag);if(cl)n.className=cl;if(text!=null)n.textContent=text;return n;}
+  function button(text,action,opt={}){const b=el('button',opt.cls,text);b.type='button';b.dataset.action=action;if(opt.id)b.dataset.id=opt.id;if(opt.label)b.setAttribute('aria-label',opt.label);return b;}
+  function flag(state,text){const s=el('span','gp-flag',text||GP_LABEL[state]);s.dataset.state=state;return s;}
+  function find(id=selected){return w.projects.find(p=>p.id===id);}
+  function announce(msg,err){status.textContent=msg;status.hidden=!msg;status.dataset.error=String(!!err);}
+  function error(msg){const e=q('#gp-error');if(e)e.textContent=msg;else announce(msg,true);}
+  function saveBusy(busy){saving=busy;q('.gp-layout').setAttribute('aria-busy',String(!loaded||busy));}
+  async function commit(mutate, message){
+    if (!loaded||saving)return false;
+    saveBusy(true);
+    try{
+      const raw=await ctx.storage.get(GP_KEY);
+      const newest=gpDecode(raw);
+      if (newest.revision!==w.revision){w=newest;render();throw Error('The workspace changed in another window. Review the latest version and try again.');}
+      const next=gpDecode(JSON.stringify(w));
+      mutate(next);
+      next.revision++;
+      const data=JSON.stringify(next);
+      if(new TextEncoder().encode(data).length>250000)throw Error('This workspace is full. Remove unused items before adding more.');
+      if(await ctx.storage.set(GP_KEY,data)!==true)throw Error('Game Plan could not save. Try again.');
+      w=next; render(); if(message)announce(message); return true;
+    }catch(e){error(e.message||'Game Plan could not save.');return false;}finally{saveBusy(false);}
+  }
+  function drawRoutes(){
+    if (!r.isConnected) return;
+    const a=atlas.getBoundingClientRect();
+    routes.setAttribute('viewBox',`0 0 ${Math.max(a.width,1)} ${Math.max(a.height,1)}`);
+    routes.replaceChildren();
+    const boxes=new Map(Array.from(map.querySelectorAll('.gp-node')).map(b=>[b.dataset.id,b.getBoundingClientRect()]));
+    w.projects.forEach(p=>{
+      const source=boxes.get(p.dependency), dest=boxes.get(p.id);
+      if(!source||!dest)return;
+      const x1=source.left+source.width/2-a.left,x2=dest.left+dest.width/2-a.left;
+      const y1=source.top+source.height/2-a.top,y2=dest.top+dest.height/2-a.top;
+      const path=doc.createElementNS(svgNs,'path');
+      path.setAttribute('d',`M${x1},${y1} C${(x1+x2)/2},${y1} ${(x1+x2)/2},${y2} ${x2},${y2}`);
+      if(gpBlocked(w,p))path.setAttribute('class','is-blocked');
+      routes.append(path);
+    });
+  }
+  if(win.ResizeObserver)new win.ResizeObserver(drawRoutes).observe(atlas);
+  function render(){
+    if(!find())selected=w.projects[0]?.id||'';
+    const counts=q('#gp-counts');counts.replaceChildren();
+    for(const [state,label] of Object.entries(GP_LABEL)){
+      const n=w.projects.filter(p=>gpState(w,p)===state).length;
+      if(n)counts.append(flag(state,`${n} ${label.toLowerCase()}`));
+    }
+    map.replaceChildren();
+    if(!w.projects.length){
+      const empty=el('div','gp-empty-map');
+      empty.append(el('h3','','Start with one project'),el('p','','Add your next project, or explore how a sample map works.'),button('Create a project','new-project',{cls:'gp-primary'}),' ',button('Try sample','demo'));
+      map.append(empty);
+    }
+    w.projects.forEach((p,i)=>{
+      const node=button('','pick',{id:p.id,cls:'gp-node'}), state=gpState(w,p);
+      node.setAttribute('aria-pressed',String(p.id===selected));
+      const island=gpIsland(p.id), shape=doc.createElementNS(svgNs,'svg');
+      node.style.setProperty('--island-hue',island.hue);
+      shape.classList.add('gp-island');shape.setAttribute('viewBox','0 0 100 100');shape.setAttribute('preserveAspectRatio','none');shape.setAttribute('aria-hidden','true');shape.setAttribute('focusable','false');
+      for(const layer of ['coast','land','contour']){const poly=doc.createElementNS(svgNs,'polygon');poly.setAttribute('points',island.points);poly.setAttribute('class',layer);shape.append(poly);}
+      const content=el('span','gp-node-content');
+      content.append(el('span','gp-node-index',`✦   ${String(i+1).padStart(2,'0')}`),el('span','gp-node-name',p.name),flag(state),el('span','gp-node-foot',`${p.tasks.filter(t=>t.done).length}/${p.tasks.length} tasks`));
+      const rail=el('span','gp-progress');rail.setAttribute('aria-hidden','true');
+      const fill=el('span');fill.style.width=`${p.tasks.length?100*p.tasks.filter(t=>t.done).length/p.tasks.length:0}%`;rail.append(fill);content.append(rail);
+      node.append(shape,content);map.append(node);
+    });
+    const n=w.projects.filter(p=>gpBlocked(w,p)).length;
+    q('#gp-local').textContent=n?`${n} BLOCKED ROUTE${n===1?'':'S'}`:'LOCAL WORKSPACE';
+    drawRoutes();
+    renderDetail();
+  }
+  function section(title,label,action){const s=el('section','gp-part'), h=el('div','gp-part-head');h.append(el('h3','',title));if(action)h.append(button(label,action,{cls:'gp-text-btn'}));s.append(h);return s;}
+  function row(title,subtitle,...controls){const wrap=el('div','gp-row'), text=el('div');text.append(el('strong','',title));if(subtitle)text.append(el('span','gp-meta',subtitle));wrap.append(text,...controls);return wrap;}
+  function taskRow(t){return row(t.title,t.done?'Done':null,button(t.done?'↶':'✓','toggle-task',{id:t.id,cls:'gp-mini',label:(t.done?'Reopen ':'Complete ')+t.title}),button('⋯','edit-task',{id:t.id,cls:'gp-mini',label:'Edit '+t.title}));}
+  function renderDetail(){
+    const p=find();detail.replaceChildren();
+    if(!p){detail.append(el('p','gp-kicker','PROJECT DETAIL'),el('h2','','Nothing selected'),el('p','gp-lead','Pick a project to see the next move, tools, and assistant access.'));return;}
+    detail.append(el('p','gp-kicker','PROJECT DETAIL'));
+    const title=el('div','gp-title-row'), controls=el('div','gp-actions');
+    controls.append(button('Find','project-drawer',{label:'Find in '+p.name}),button('Edit','edit-project'));
+    title.append(el('h2','',p.name),controls);detail.append(title);
+    if(p.note)detail.append(el('p','gp-lead',p.note));
+    const next=el('div','gp-next');next.append(flag(gpState(w,p)));
+    const dependency=find(p.dependency), todo=p.tasks.find(t=>!t.done);
+    if(dependency)next.append(el('p','gp-meta',`${gpBlocked(w,p)?'Waiting for':'Route from'} ${dependency.name}`));
+    if(todo&&p.state!=='done')next.append(el('p','',`Next: ${todo.title}`));
+    detail.append(next);
+    const tasks=section('Tasks','＋ Add','new-task');
+    if(!p.tasks.length)tasks.append(el('p','gp-muted','What’s the next move?'));
+    [...p.tasks.filter(t=>!t.done),...p.tasks.filter(t=>t.done)].forEach(t=>tasks.append(taskRow(t)));detail.append(tasks);
+    const tools=section('Linked tools','＋ Link','new-link');
+    if(!p.links.length)tools.append(el('p','gp-muted','Add a clean HTTPS link you can open from this project.'));
+    p.links.forEach(l=>tools.append(row(l.name,`${new URL(l.url).hostname} · ${l.share&&p.access!=='none'?'In assistant snapshot':'Human only'}`,
+      button('Open ↗','open-link',{id:l.id,label:'Open '+l.name}),button('⋯','edit-link',{id:l.id,cls:'gp-mini',label:'Edit '+l.name}))));detail.append(tools);
+    const a=section('Assistant handoff','Open','handoff');a.append(el('p','gp-muted',`${GP_ACCESS[p.access]} · Manual transfer only. No connected accounts.`));detail.append(a);
+  }
+  function openDialog(type,kicker,title){
+    if(type!=='drawer'){for(const node of map.querySelectorAll('.is-dimmed'))node.classList.remove('is-dimmed');}
+    mode=type;q('#gp-dialog-label').textContent=kicker;q('#gp-dialog-title').textContent=title;dialogContent.replaceChildren();proposal=null;
+    if(!dialog.open){const returnTo=doc.activeElement;focusBack=r.contains(returnTo)?returnTo:null;dialog.showModal();}
+  }
+  function closeDialog(){for(const node of map.querySelectorAll('.is-dimmed'))node.classList.remove('is-dimmed');if(dialog.open)dialog.close();}
+  dialog.addEventListener('close',()=>{
+    if(dialog.open)return;
+    mode='';proposal=null;
+    const island=pendingFocus&&Array.from(map.querySelectorAll('.gp-node')).find(n=>n.dataset.id===pendingFocus);
+    if(island){island.focus({preventScroll:true});island.scrollIntoView({block:'nearest'});}
+    else if(focusBack?.isConnected)focusBack.focus();else q('[data-action=drawer]').focus();
+    focusBack=null;pendingFocus='';
+  });
+  dialog.addEventListener('cancel',e=>{e.preventDefault();closeDialog();});
+  function field(wrap,title,type,name,value,options={}){
+    const l=el('label','',title), input=el(type==='select'?'select':type==='textarea'?'textarea':'input');
+    if(type!=='select'&&type!=='textarea')input.type=type;
+    input.name=name;
+    if(type==='select')for(const [v,label] of options.items||[]){const opt=el('option','',label);opt.value=v;input.append(opt);}
+    if(type==='checkbox')input.checked=!!value;else input.value=value??'';
+    if(options.max)input.maxLength=options.max;
+    if(options.placeholder)input.placeholder=options.placeholder;
+    if(options.help){const s=el('span','gp-field-help',options.help);l.append(s);}
+    l.append(input);wrap.append(l);return input;
+  }
+  function prepareForm(){const f=el('div','gp-fields');dialogContent.append(f);return f;}
+  function addError(f){const n=el('p','gp-error');n.id='gp-error';n.setAttribute('role','alert');f.append(n);}
+  function formButtons(f,action,remove,id){const a=el('div','gp-actions');a.append(button('Save',action,{cls:'gp-primary',id}),button('Cancel','close'));if(remove)a.append(button('Delete',remove,{cls:'gp-danger',id}));f.append(a);addError(f);}
+  function projectForm(p){
+    openDialog('project','MAP',p?'Edit project':'New project');const f=prepareForm();
+    const first=field(f,'Project name','text','name',p?.name,{max:70});
+    field(f,'Status','select','state',p?.state||'moving',{items:Object.entries(GP_LABEL)});
+    field(f,'Current focus','textarea','note',p?.note,{max:240,help:'Short project context; never enter passwords, tokens or other secrets.'});
+    field(f,'Wait for another project','select','dependency',p?.dependency||'',{items:[['','No dependency'],...w.projects.filter(x=>x.id!==p?.id&&!gpCycle(w,p?.id||'',x.id)).map(x=>[x.id,x.name])]});
+    field(f,'Assistant handoff','select','access',p?.access||'none',{items:Object.entries(GP_ACCESS),help:'Controls what this board can share manually. Does not grant access to accounts.'});
+    formButtons(f,'save-project',p?'delete-project':null,p?.id);first.focus();
+  }
+  function taskForm(t){
+    openDialog('task',find().name,t?'Edit task':'New task');const f=prepareForm();
+    const first=field(f,'Task','text','title',t?.title,{max:140,help:'Do not include secrets in task text.'});
+    formButtons(f,'save-task',t?'delete-task':null,t?.id);first.focus();
+  }
+  function linkForm(l){
+    openDialog('link',find().name,l?'Edit tool link':'Link a tool');const f=prepareForm();
+    const first=field(f,'Link label','text','name',l?.name,{max:60});
+    field(f,'Tool URL','url','url',l?.url,{max:2048,placeholder:'https://example.com/project',help:'Use a clean HTTPS destination. No login links, account keys, URL parameters or fragments.'});
+    field(f,'Include in assistant snapshot','checkbox','share',l?.share,{help:'Off by default. This shares only the destination, never account access.'});
+    formButtons(f,'save-link',l?'delete-link':null,l?.id);first.focus();
+  }
+  function deletion(action,id,name){
+    openDialog('delete','CONFIRM','Delete '+name+'?');const f=prepareForm();f.append(el('p','gp-muted','This removes it from Game Plan. It does not change any linked service.'));
+    const a=el('div','gp-actions');a.append(button('Cancel','close'),button('Delete',action,{id,cls:'gp-danger'}));f.append(a);addError(f);a.firstElementChild.focus();
+  }
+  function drawer(initialScope=''){
+    openDialog('drawer','QUICK DRAWER','Find your next move');const f=prepareForm();
+    scope=initialScope;
+    const box=field(f,'Find projects, tasks or tools','search','query','',{placeholder:'Type to filter…',help:'Enter jumps to the first match. Escape returns you to the map.'});
+    const s=field(f,'Look in','select','scope',initialScope,{items:[['','All projects'],...w.projects.map(p=>[p.id,p.name])]});
+    const a=el('div','gp-actions');a.append(button('＋ Project','new-project'));if(find())a.append(button('＋ Task','drawer-add'));f.append(a);
+    const inline=el('div','gp-inline');inline.hidden=true;
+    const newTask=field(inline,'','text','inline-task','',{max:140,placeholder:'New task. Leave out secrets.'});
+    const add=button('Add','inline-save',{cls:'gp-primary'});
+    const results=el('div','gp-results');a.after(inline);
+    inline.append(add);f.append(results);addError(f);
+    function setInlineTarget(){const p=find(s.value)||find();add.dataset.id=p?.id||'';newTask.setAttribute('aria-label',`New task in ${p?.name||'selected project'}`);newTask.placeholder=`New task in ${p?.name||'selected project'}`;}
+    newTask.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();add.click();}if(e.key==='Escape'){e.preventDefault();e.stopPropagation();inline.hidden=true;q('[data-action=drawer-add]').focus();}});
+    inline.setTarget=setInlineTarget;
+    function list(){
+      const search=box.value.trim().toLocaleLowerCase();scope=s.value;setInlineTarget();
+      const rank={review:0,blocked:1,moving:2,done:3};
+      const projects=w.projects.filter(p=>!scope||p.id===scope).sort((p,b)=>rank[gpState(w,p)]-rank[gpState(w,b)]);
+      results.replaceChildren();
+      const hits=new Set();
+      for(const p of projects){
+        const {project,tasks}=gpSearch(p,search);
+        if(!project&&!tasks.length)continue;
+        hits.add(p.id);
+        const group=el('div','gp-result-group');group.append(row(p.name,GP_LABEL[gpState(w,p)],button('Locate ↗','drawer-pick',{id:p.id,label:'Locate '+p.name})));
+        if(search){
+          const tools=p.links.filter(l=>l.name.toLocaleLowerCase().includes(search));
+          tools.forEach(l=>group.append(row(l.name,'Linked tool')));
+          if(p.note.toLocaleLowerCase().includes(search))group.append(el('p','gp-meta',p.note));
+        }
+        tasks.forEach(t=>group.append(row(t.title,t.done?'Done':'Task',button(t.done?'Reopen':'Done','drawer-toggle',{id:t.id,label:(t.done?'Reopen ':'Complete ')+t.title}))));results.append(group);
+      }
+      for(const node of map.querySelectorAll('.gp-node'))node.classList.toggle('is-dimmed',Boolean(search)&&!hits.has(node.dataset.id));
+      if(!results.firstChild)results.append(el('p','gp-muted','No matching projects, tasks or tools.'));
+    }
+    s.addEventListener('change',list);box.addEventListener('input',list);box.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();results.querySelector('[data-action=drawer-pick]')?.click();}});
+    results.refresh=list;list();box.focus();
+  }
+  function handoff(){
+    const p=find();openDialog('handoff',p.name,'Assistant handoff');const f=prepareForm();
+    f.append(el('p','gp-muted','Manual transfer only. Game Plan does not connect an assistant to this board, your browser session or your accounts.'));
+    if(p.access==='none'){f.append(el('p','','No access. Change assistant handoff in Edit project to share a snapshot.'));return;}
+    const out=field(f,'Snapshot to share','textarea','snapshot',JSON.stringify(gpSnapshot(w,p),null,2),{help:'Review before sharing. Only explicitly shared tool links are included.'});out.readOnly=true;
+    f.append(button('Select snapshot','select-snapshot'));
+    if(p.access==='draft'){
+      const help=el('details');help.append(el('summary','','Proposal format'),el('pre','gp-preview',JSON.stringify({format:'game-plan-proposal',version:1,projectId:p.id,revision:w.revision,operation:'add-task',title:'Proposed task'},null,2)),el('p','gp-muted','For a completion use operation “complete-task” and taskId from the snapshot instead of title.'));
+      f.append(help);
+      field(f,'Paste a proposal','textarea','proposal','',{max:4096,help:'The board does not act on pasted text until you review and apply it.'});
+      f.append(button('Review proposal','preview-proposal'));
+      const preview=el('p','gp-preview');preview.id='gp-preview';f.append(preview);
+      const apply=button('Apply proposal','apply-proposal',{cls:'gp-primary'});apply.hidden=true;f.append(apply);
+      q('[name=proposal]').addEventListener('input',()=>{proposal=null;preview.textContent='';apply.hidden=true;error('');});
+    }
+    addError(f);
+  }
+  async function launch(p,l){
+    const url=gpUrl(l.url);
+    if(!url)return announce('This tool link is not a clean HTTPS destination.',true);
+    try{
+      const res=await ctx.post('sysCall',{op:'browserOpen',url});
+      // Sandbox receives the host's data; shadow mode receives the full response.
+      if(!res||res.success===false)throw Error(res?.error||'The shell did not open this link.');
+      announce(`Opened ${l.name} in the shell browser.`);
+    }catch(e){announce(e.message||'The shell did not open this link.',true);}
+  }
+  const val=name=>q(`[name=${name}]`)?.value||'';
+  const doSave=async(fn,msg)=>{const ok=await commit(fn,msg);if(ok)closeDialog();return ok;};
+  async function act(b){
+    const id=b.dataset.id, p=find();
+    switch(b.dataset.action){
+      case 'close':closeDialog();break;
+      case 'drawer':drawer();break;
+      case 'project-drawer':if(p)drawer(p.id);break;
+      case 'demo':if(!w.projects.length)await commit(n=>{n.projects=gpDemo();},'Four sample projects added.');break;
+      case 'pick':if(find(id)){selected=id;render();Array.from(map.querySelectorAll('.gp-node')).find(n=>n.dataset.id===id)?.focus();}break;
+      case 'drawer-pick':if(find(id)){selected=id;pendingFocus=id;closeDialog();render();}break;
+      case 'drawer-add':{const form=q('.gp-inline');form.setTarget();form.hidden=false;q('[name=inline-task]').focus();break;}
+      case 'inline-save':{
+        const target=find(id), input=q('[name=inline-task]'), title=gpText(input?.value,140);
+        if(!target||!title)return error('Enter a task title.');
+        const ok=await commit(n=>{const x=n.projects.find(i=>i.id===target.id);if(!x||x.tasks.length>=GP_MAX)throw Error('This project cannot accept another task.');x.tasks.push({id:gpId(),title,done:false});},'Task added to '+target.name+'.');
+        if(ok&&mode==='drawer'){input.value='';q('.gp-inline').hidden=true;q('[name=query]').value=title;q('.gp-results').refresh();q('[name=query]').focus();error('');}
+        break;}
+      case 'new-project':projectForm();break;
+      case 'edit-project':if(p)projectForm(p);break;
+      case 'new-task':if(p)taskForm();break;
+      case 'edit-task':if(p?.tasks.some(t=>t.id===id))taskForm(p.tasks.find(t=>t.id===id));break;
+      case 'new-link':if(p)linkForm();break;
+      case 'edit-link':if(p?.links.some(l=>l.id===id))linkForm(p.links.find(l=>l.id===id));break;
+      case 'open-link':{const l=p?.links.find(i=>i.id===id);if(l)await launch(p,l);break;}
+      case 'handoff':if(p)handoff();break;
+      case 'select-snapshot':{const a=q('[name=snapshot]');a.focus();a.select();break;}
+      case 'preview-proposal':{
+        error('');const preview=q('#gp-preview'),apply=q('[data-action=apply-proposal]');preview.textContent='';apply.hidden=true;proposal=null;
+        try{proposal=gpProposal(val('proposal'),w,p);preview.textContent=proposal.operation==='add-task'?`Add task: ${proposal.title}`:`Complete task: ${p.tasks.find(t=>t.id===proposal.taskId).title}`;apply.hidden=false;}
+        catch(e){error(e.message);}break;}
+      case 'apply-proposal':{
+        if(!proposal)break;
+        await doSave(n=>{
+          const x=n.projects.find(i=>i.id===p.id), change=gpProposal(JSON.stringify(proposal),n,x);
+          if(change.operation==='add-task'){
+            if(x.tasks.length>=GP_MAX)throw Error('This project is full.');
+            x.tasks.push({id:gpId(),title:change.title,done:false});
+          }else x.tasks.find(t=>t.id===change.taskId).done=true;
+        },'Proposal applied to this workspace.');break;}
+      case 'save-project':{
+        const name=gpText(val('name'),70),note=gpText(val('note'),240),state=val('state'),access=val('access'),dependency=val('dependency');
+        if(!name)return error('Enter a project name.');
+        if(!Object.hasOwn(GP_LABEL,state)||!Object.hasOwn(GP_ACCESS,access))return error('Select a valid status and handoff setting.');
+        const key=id||gpId();
+        await doSave(n=>{
+          if(dependency&&(gpCycle(n,key,dependency)||!n.projects.some(x=>x.id===dependency)))throw Error('Choose a valid dependency without a loop.');
+          const x=n.projects.find(i=>i.id===key);
+          if(x){Object.assign(x,{name,note,state,access,dependency});}
+          else {if(n.projects.length>=GP_MAX)throw Error('This workspace is full.');n.projects.push({id:key,name,note,state,access,dependency,tasks:[],links:[]});}
+        },'Project saved.');
+        if(find(key)&&!dialog.open){selected=key;render();}break;}
+      case 'save-task':{
+        if(!p)break;const title=gpText(val('title'),140);
+        if(!title)return error('Enter a task title.');
+        await doSave(n=>{const x=n.projects.find(i=>i.id===p.id), t=x.tasks.find(t=>t.id===id);if(t)t.title=title;else{if(x.tasks.length>=GP_MAX)throw Error('This project is full.');x.tasks.push({id:gpId(),title,done:false});}},'Task saved.');break;}
+      case 'save-link':{
+        if(!p)break;const name=gpText(val('name'),60),url=gpUrl(val('url')),share=q('[name=share]').checked;
+        if(!name||!url)return error('Enter a label and a clean HTTPS link without credentials, parameters or a fragment.');
+        await doSave(n=>{const x=n.projects.find(i=>i.id===p.id), l=x.links.find(l=>l.id===id);if(l)Object.assign(l,{name,url,share});else{if(x.links.length>=12)throw Error('This project already has 12 tools.');x.links.push({id:gpId(),name,url,share});}},'Tool link saved.');break;}
+      case 'toggle-task':case 'drawer-toggle':{
+        const target=b.dataset.action==='toggle-task'?p:w.projects.find(x=>x.tasks.some(t=>t.id===id));if(!target)break;
+        const ok=await commit(n=>{const t=n.projects.find(i=>i.id===target.id)?.tasks.find(t=>t.id===id);if(!t)throw Error('Task no longer exists.');t.done=!t.done;},'Task updated.');
+        if(ok&&mode==='drawer'){q('.gp-results')?.refresh();Array.from(q('.gp-results')?.querySelectorAll('button')||[]).find(btn=>btn.dataset.id===id)?.focus();}break;}
+      case 'delete-project':if(p?.id===id)deletion('confirm-project',id,p.name);break;
+      case 'delete-task':{const t=p?.tasks.find(i=>i.id===id);if(t)deletion('confirm-task',id,t.title);break;}
+      case 'delete-link':{const l=p?.links.find(i=>i.id===id);if(l)deletion('confirm-link',id,l.name);break;}
+      case 'confirm-project':await doSave(n=>{n.projects=n.projects.filter(i=>i.id!==id);n.projects.forEach(i=>{if(i.dependency===id)i.dependency='';});},'Project deleted.');break;
+      case 'confirm-task':await doSave(n=>{const x=n.projects.find(i=>i.id===p.id);x.tasks=x.tasks.filter(i=>i.id!==id);},'Task deleted.');break;
+      case 'confirm-link':await doSave(n=>{const x=n.projects.find(i=>i.id===p.id);x.links=x.links.filter(i=>i.id!==id);},'Link deleted.');break;
+    }
+  }
+  r.addEventListener('click',e=>{const b=e.target.closest('button[data-action]');if(b&&loaded&&!saving)act(b).catch(e=>error(e.message||'Game Plan could not finish that action.'));});
+  r.addEventListener('keydown',e=>{
+    if(!loaded||saving)return;
+    if(e.key==='/'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!dialog.open&&!e.target.closest('input,textarea,select,[contenteditable]')){e.preventDefault();drawer();}
+    if(e.key==='Enter'&&dialog.open&&e.target.matches('input[type=text],input[type=url]')){
+      const b=q('dialog .gp-primary');if(b){e.preventDefault();b.click();}
+    }
+  });
+  doc.addEventListener('keydown',e=>{
+    if(ctx.container===r && e.target===doc.body && e.key==='/' && loaded&&!saving&&!dialog.open){e.preventDefault();drawer();}
+  });
+  (async()=>{
+    try{w=gpDecode(await ctx.storage.get(GP_KEY));loaded=true;render();}
+    catch(_){map.replaceChildren(el('p','gp-empty-map','Game Plan couldn’t read its workspace. No saved data was changed.'));announce('Close and reopen Game Plan to try again.',true);}
+    finally{saveBusy(false);}
+  })();
+}
+
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Browser preview only. The native .asaapp does not load this adapter.
+const previewRoot=document.getElementById('app-root');
+const previewLabel=document.createElement('p');
+previewLabel.className='gp-preview-label';
+previewLabel.textContent='BROWSER PREVIEW · TEST DATA ONLY · NO SYSTEM OR ASSISTANT CONNECTION';
+previewRoot.querySelector('.gp-wrap').prepend(previewLabel);
+const previewKey='game-plan.browser-preview.';
+mount({container:document,storage:{
+  async get(k){return localStorage.getItem(previewKey+k);},
+  async set(k,v){localStorage.setItem(previewKey+k,v);return true;}
+},async post(type){
+  return {success:false,error:type==='sysCall'?'Tool launch is available only in the system app.':'Not available in browser preview.'};
+}});
+
+</script></body></html>

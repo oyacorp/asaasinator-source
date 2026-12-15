@@ -1,0 +1,2 @@
+function mount(ctx){var r=ctx.container.querySelector&&ctx.container.querySelector('#app-root')||ctx.container,p=r.querySelector('#p'),m=r.querySelector('#msg');
+r.querySelector('#go').addEventListener('click',function(){ctx.post('sysCall',{op:'pdfOpen',path:p.value.trim()}).then(function(x){if(!x||x.success===false){m.textContent=(x&&x.error)||'Failed';return;}var d=x.data||{};m.innerHTML='<embed type="application/pdf" style="width:100%;height:70vh" src="'+String(d.dataUri||'').replace(/"/g,'&quot;')+'">';});});}
