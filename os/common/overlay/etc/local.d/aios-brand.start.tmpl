@@ -1,0 +1,3 @@
+#!/bin/sh
+# aSaaSinator AI/OS: re-apply branding at boot and after package upgrades.
+[ -x /usr/local/bin/aios-brand ] && /usr/local/bin/aios-brand "$(cat /etc/aios/flavor 2>/dev/null || echo ${FLAVOR_ID})"

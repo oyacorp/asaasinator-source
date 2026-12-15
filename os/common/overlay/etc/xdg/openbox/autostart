@@ -1,0 +1,11 @@
+# AI/OS default desktop background (system-wide Openbox autostart).
+# Runs inside the kiosk session and picks up the flavor's WALLPAPER.
+if [ -r /etc/aios/flavor.env ]; then
+  . /etc/aios/flavor.env
+fi
+WALLPAPER="${WALLPAPER:-/usr/share/backgrounds/aios-wallpaper.jpg}"
+if command -v feh >/dev/null 2>&1; then
+  ( feh --bg-scale "$WALLPAPER" 2>/dev/null \
+    || feh --bg-scale /usr/share/backgrounds/aios-wallpaper-fallback.svg 2>/dev/null \
+    || true ) &
+fi

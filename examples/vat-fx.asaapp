@@ -1,0 +1,39 @@
+{
+  "format": "asaasinator-app",
+  "version": 2,
+  "exportedAt": "2026-11-26T23:25:30.8314191Z",
+  "name": "vat-fx",
+  "tier": "free",
+  "description": "A self-contained aSaaSinator micro-app: USD \u2192 ILS \u002B VAT.",
+  "previewCard": {
+    "title": "USD \u2192 ILS \u002B VAT",
+    "subtitle": "appId: vat-fx \u00B7 theme: browser",
+    "theme": "browser"
+  },
+  "dataSources": [
+    {
+      "type": "JSON_API",
+      "host": "query1.finance.yahoo.com",
+      "selector": ""
+    }
+  ],
+  "permissions": [
+    "network: query1.finance.yahoo.com"
+  ],
+  "manifest": {
+    "appId": "vat-fx",
+    "appName": "USD \u2192 ILS \u002B VAT",
+    "theme": "browser",
+    "dataSource": {
+      "type": "JSON_API",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/ILS=X?range=1d\u0026interval=5m",
+      "selectorOrRegex": "",
+      "refreshIntervalSec": 0
+    },
+    "ui": {
+      "html": "\u003Cdiv id=\u0027app-root\u0027\u003E\u003Ch2\u003EUSD \u2192 ILS \u002B \u05DE\u05E2\u0022\u05DE\u003C/h2\u003E\u003Clabel\u003EUSD \u003Cinput id=\u0027usd\u0027 type=\u0027number\u0027 step=\u00271\u0027 value=\u0027100\u0027\u003E\u003C/label\u003E\u003Clabel\u003E\u05DE\u05E2\u0022\u05DE % \u003Cinput id=\u0027vat\u0027 type=\u0027number\u0027 step=\u00270.5\u0027 value=\u002718\u0027\u003E\u003C/label\u003E\u003Cdiv id=\u0027rows\u0027\u003E\u003C/div\u003E\u003C/div\u003E",
+      "css": "#app-root{padding:22px}#app-root label{font-size:11px;color:var(--muted);margin-right:10px}#app-root input{width:110px;padding:7px;margin:4px 0 14px;border:1px solid var(--border);border-radius:8px}#app-root .row{display:flex;justify-content:space-between;padding:9px;border-bottom:1px solid var(--border)}#app-root b{color:var(--accent)}",
+      "js": "var RATE=null;\nfunction draw(){\n  if(RATE===null)return;\n  var usd=Number(document.getElementById(\u0027usd\u0027).value)||0;\n  var vat=Number(document.getElementById(\u0027vat\u0027).value)||0;\n  var base=usd*RATE, tax=base*vat/100;\n  var rows=[[\u0027USD/ILS\u0027,RATE.toFixed(4)],\u0027\u0027];\n\n  function row(a,b){return \u0027\u003Cdiv class=\u0022row\u0022\u003E\u003Cspan\u003E\u0027\u002Bctx.escape(a)\u002B\u0027\u003C/span\u003E\u003Cb\u003E\u0027\u002Bctx.escape(b)\u002B\u0027\u003C/b\u003E\u003C/div\u003E\u0027;}\n  document.getElementById(\u0027rows\u0027).innerHTML=\n    row(\u0027USD/ILS\u0027,RATE.toFixed(4))\u002Brow(\u0027\u05E1\u05DB\u05D5\u05DD \u05D1\u20AA\u0027,base.toFixed(2)\u002B\u0027 \u20AA\u0027)\u002B\n    row(\u0027\u05DE\u05E2\u0022\u05DE (\u0027\u002Bvat\u002B\u0027%)\u0027,tax.toFixed(2)\u002B\u0027 \u20AA\u0027)\u002Brow(\u0027\u05E1\u05D4\u0022\u05DB\u0027,(base\u002Btax).toFixed(2)\u002B\u0027 \u20AA\u0027);\n}\nfunction renderData(data,ctx){\n  var r=data\u0026\u0026data.chart\u0026\u0026data.chart.result\u0026\u0026data.chart.result[0];\n  if(!r){ctx.container.querySelector(\u0027#rows\u0027).textContent=\u0027No rate\u0027;return;}\n  RATE=Number(r.meta.regularMarketPrice||0);\n  [\u0027usd\u0027,\u0027vat\u0027].forEach(function(id){document.getElementById(id).addEventListener(\u0027input\u0027,draw);});\n  draw();\n}"
+    }
+  }
+}

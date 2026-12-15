@@ -1,0 +1,139 @@
+# GitLab CI for aSaaSinator standalone distribution
+stages:
+  - build
+  - test
+
+# Run for branches and merge requests; never on tags (nothing is released here).
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_TAG'
+      when: never
+    - if: '$CI_COMMIT_BRANCH'
+
+variables:
+  DOTNET_SDK_VERSION: 8.0.x
+
+
+
+
+# Linux builds
+build-debian-13:
+  stage: build
+  image: debian:13
+  before_script:
+    - apt-get update && apt-get install -y dotnet-sdk-8.0
+  script:
+    - ./build-single.sh linux-x64
+    - ./ship.sh --launch=shell linux-x64
+  artifacts:
+    paths:
+      - dist/asaasinator-1.0.0-linux-x64-shell.zip
+
+build-ubuntu-24:
+  stage: build
+  image: ubuntu:24.04
+  before_script:
+    - apt-get update && apt-get install -y dotnet-sdk-8.0
+  script:
+    - ./build-single.sh linux-x64
+    - ./ship.sh --launch=shell linux-x64
+  artifacts:
+    paths:
+      - dist/asaasinator-1.0.0-linux-x64-shell.zip
+
+build-fedora-40:
+  stage: build
+  image: fedora:40
+  before_script:
+    - dnf install -y dotnet-sdk-8.0
+  script:
+    - ./build-single.sh linux-x64
+    - ./ship.sh --launch=shell linux-x64
+  artifacts:
+    paths:
+      - dist/asaasinator-1.0.0-linux-x64-shell.zip
+
+
+
+
+# Linux smoke tests
+test-debian-13:
+  stage: test
+  image: debian:13
+  before_script:
+    - apt-get update && apt-get install -y dotnet-sdk-8.0 libwebkit2gtk-4.1-0 libgtk-3-0 xvfb
+    - ./build-single.sh linux-x64
+  script:
+    - xvfb-run -a ./dist/asaasinator-linux-x64 --smoke
+
+test-ubuntu-24:
+  stage: test
+  image: ubuntu:24.04
+  before_script:
+    - apt-get update && apt-get install -y dotnet-sdk-8.0 libwebkit2gtk-4.1-0 libgtk-3-0 xvfb
+    - ./build-single.sh linux-x64
+  script:
+    - xvfb-run -a ./dist/asaasinator-linux-x64 --smoke
+
+test-fedora-40:
+  stage: test
+  image: fedora:40
+  before_script:
+    - dnf install -y dotnet-sdk-8.0 webkit2gtk4.1 xorg-x11-server-Xvfb
+    - ./build-single.sh linux-x64
+  script:
+    - xvfb-run -a ./dist/asaasinator-linux-x64 --smoke
+
+
+
+
+# Windows build
+build-windows:
+  stage: build
+  tags:
+    - windows
+  script:
+    - ./build-single.bat win-x64
+    - ./ship.bat --launch=shell win-x64
+  artifacts:
+    paths:
+      - dist/asaasinator-1.0.0-win-x64-shell.zip
+
+# Windows smoke test
+test-windows:
+  stage: test
+  tags:
+    - windows
+  script:
+    - ./build-single.bat win-x64
+    - ./dist/asaasinator-win-x64.exe --smoke
+
+# macOS build
+build-macos:
+  stage: build
+  tags:
+    - macos
+  script:
+    - ./build-single.sh osx-x64
+    - ./ship.sh --launch=shell osx-x64
+  artifacts:
+    paths:
+      - dist/asaasinator-1.0.0-osx-x64-shell.zip
+
+# macOS smoke test
+test-macos:
+  stage: test
+  tags:
+    - macos
+  script:
+    - ./build-single.sh osx-x64
+    - ./dist/asaasinator-osx-x64 --smoke
+
+# Track A: capability catalog artifact validation (shared by site and app).
+catalog-validate:
+  stage: test
+  image: python:3.12
+  script:
+    - python3 scripts/catalog.py validate catalog/capability-catalog.v1.json
+    - python3 scripts/catalog-test.py

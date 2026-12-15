@@ -1,0 +1,16 @@
+<div id='app-root'>
+  <header class='term-head'>
+    <span class='term-dot red'></span><span class='term-dot amber'></span><span class='term-dot green'></span>
+    <b>Terminal</b>
+    <span class='term-note'>runs as the kiosk user · no root</span>
+    <button id='clear' class='term-clear' type='button' title='Clear scrollback'>Clear</button>
+  </header>
+  <div class='term-body' id='out' role='log' aria-live='polite'>
+    <div class='term-line term-hint'>Type a command and press Enter. Up/Down recalls history, Ctrl+L clears.</div>
+  </div>
+  <div class='term-input-row' id='form'>
+    <span class='term-prompt'>$</span>
+    <input id='cmd' autocomplete='off' autocapitalize='off' spellcheck='false' placeholder='ls -la' aria-label='Command'>
+    <button id='go' type='button'>Run</button>
+  </div>
+</div>

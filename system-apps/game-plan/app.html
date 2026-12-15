@@ -1,0 +1,24 @@
+<main id="app-root" class="gp">
+  <div class="gp-wrap">
+    <header class="gp-head">
+      <div><p class="gp-kicker"><span class="gp-compass" aria-hidden="true">✦</span> PROJECT WORKSPACE</p><h1>Game Plan</h1><p class="gp-lead">See what’s moving, what’s blocked, and what to do next.</p></div>
+      <div class="gp-actions"><button type="button" data-action="new-project">＋ Project</button><button class="gp-primary" type="button" data-action="drawer">Quick drawer <kbd>/</kbd></button></div>
+    </header>
+    <p id="gp-status" class="gp-banner" role="status" aria-live="polite" hidden></p>
+    <div class="gp-layout" aria-busy="true">
+      <section class="gp-map" aria-labelledby="gp-map-title">
+        <header class="gp-map-head"><div><p class="gp-kicker">WORLD VIEW</p><h2 id="gp-map-title">Project archipelago</h2></div><div class="gp-counts" aria-label="Map legend" id="gp-counts"></div></header>
+        <div class="gp-atlas">
+          <svg class="gp-routes" aria-hidden="true" focusable="false"></svg>
+          <div class="gp-map-grid" id="gp-map"><p class="gp-muted">Opening the workspace…</p></div>
+        </div>
+        <footer class="gp-map-foot"><span><i aria-hidden="true">╌</i> Blocked bridge <i aria-hidden="true">─</i> Open bridge</span><span id="gp-local">LOCAL WORKSPACE</span></footer>
+      </section>
+      <section class="gp-panel" id="gp-detail" aria-label="Selected project"></section>
+    </div>
+    <dialog id="gp-dialog" aria-labelledby="gp-dialog-title">
+      <div class="gp-dialog-head"><div><p class="gp-kicker" id="gp-dialog-label"></p><h2 id="gp-dialog-title"></h2></div><button type="button" aria-label="Close" data-action="close" class="gp-close">×</button></div>
+      <div id="gp-dialog-content"></div>
+    </dialog>
+  </div>
+</main>

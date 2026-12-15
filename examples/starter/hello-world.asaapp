@@ -1,0 +1,22 @@
+{
+  "format": "asaasinator-app",
+  "version": 1,
+  "exportedAt": "2026-11-28T16:00:00.0000000Z",
+  "name": "hello-world",
+  "tier": "free",
+  "manifest": {
+    "appId": "hello-world",
+    "appName": "Hello, AI/OS",
+    "theme": "browser",
+    "dataSource": {
+      "type": "NONE",
+      "url": "",
+      "selectorOrRegex": ""
+    },
+    "ui": {
+      "html": "<div id='app-root'><h2>Hello, AI/OS</h2><p class='sub'>This is the smallest useful app: one sentence of HTML, a little CSS, a little JS. No network, no data source.</p><div class='card'><div class='count'>0</div><button class='btn'>Tap me</button></div></div>",
+      "css": "#app-root{box-sizing:border-box;min-height:100%;padding:20px;background:var(--panel,#ffffff);color:var(--text,#202124);font-family:var(--font,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif)}#app-root *{box-sizing:border-box}#app-root h2{margin:0 0 4px;font-size:20px}#app-root .sub{margin:0 0 16px;font-size:13px;color:var(--muted,#5f6368)}#app-root .card{background:var(--panel-2,#f8f9fb);border:1px solid var(--border,#d9dee6);border-radius:12px;padding:14px}#app-root button{border:0;border-radius:9px;padding:9px 14px;font-weight:600;font-size:13px;font-family:inherit;cursor:pointer;background:var(--accent,#1a73e8);color:#fff}#app-root button.ghost{background:transparent;color:var(--accent,#1a73e8);border:1px solid var(--border,#d9dee6)}#app-root a{color:var(--accent,#1a73e8)}#app-root .count{font-size:48px;font-weight:700;margin-bottom:10px}",
+      "js": "// Optional hook. Runs once when the app is mounted.\n// ctx.container is the app root (or a shadow root that contains it).\nfunction mount(ctx) {\n  var root = (ctx.container.querySelector && ctx.container.querySelector('#app-root')) || ctx.container;\n  var count = root.querySelector('.count');\n  var n = 0;\n  // Inline on* attributes are stripped by the shell, so attach handlers here.\n  root.querySelector('.btn').addEventListener('click', function () {\n    n += 1;\n    count.textContent = String(n);\n  });\n}\n"
+    }
+  }
+}
