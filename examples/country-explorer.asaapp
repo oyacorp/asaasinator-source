@@ -1,0 +1,22 @@
+{
+  "format": "asaasinator-app",
+  "version": 1,
+  "exportedAt": "2026-11-23T17:08:51.1046191Z",
+  "name": "country-explorer",
+  "tier": "free",
+  "manifest": {
+    "appId": "table",
+    "appName": "Data Table",
+    "theme": "browser",
+    "dataSource": {
+      "type": "JSON_API",
+      "url": "https://restcountries.com/v3.1/all?fields=name,flags,population",
+      "selectorOrRegex": ""
+    },
+    "ui": {
+      "html": "\u003Cdiv id=\u0027app-root\u0027\u003E\u003Cdiv class=\u0027head\u0027\u003E\u003Cstrong\u003EData table\u003C/strong\u003E\u003Cinput id=\u0027q\u0027 placeholder=\u0027Filter\u2026\u0027\u003E\u003C/div\u003E\u003Cdiv class=\u0027rows\u0027\u003E\u003C/div\u003E\u003C/div\u003E",
+      "css": "#app-root{padding:16px}#app-root .head{display:flex;gap:10px;align-items:center;margin-bottom:12px}#app-root input{padding:7px 10px;border:1px solid #d9dee6;border-radius:8px;min-width:220px}#app-root .rows{display:flex;flex-direction:column;gap:5px}#app-root .row{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;border:1px solid var(--border);border-radius:8px;background:var(--panel-2)}",
+      "js": "function renderData(data, ctx) {\n  var root = (ctx.container.querySelector \u0026\u0026 ctx.container.querySelector(\u0027#app-root\u0027)) || ctx.container;\n  var list = Array.isArray(data) ? data : (data.items || data.coins || []);\n  var box = root.querySelector(\u0027.rows\u0027);\n  var filter = root.querySelector(\u0027#q\u0027);\n  function draw() {\n    var term = (filter.value || \u0027\u0027).toLowerCase();\n    box.innerHTML = list.filter(function(x){ return JSON.stringify(x).toLowerCase().indexOf(term) \u003E= 0; })\n      .slice(0, 40).map(function(x){\n        var name = x.name || x.title || x.id || JSON.stringify(x).slice(0,40);\n        var value = x.current_price || x.population || x.score || \u0027\u0027;\n        return \u0027\u003Cdiv class=\u0022row\u0022\u003E\u003Cspan\u003E\u0027\u002Bctx.escape(String(name))\u002B\u0027\u003C/span\u003E\u003Cspan\u003E\u0027\u002Bctx.escape(String(value))\u002B\u0027\u003C/span\u003E\u003C/div\u003E\u0027;\n      }).join(\u0027\u0027) || \u0027\u003Cdiv class=\u0022empty\u0022\u003ENo rows.\u003C/div\u003E\u0027;\n  }\n  filter.oninput = draw; draw();\n}"
+    }
+  }
+}

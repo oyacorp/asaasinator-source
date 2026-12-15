@@ -1,0 +1,33 @@
+# Build output
+bin/
+obj/
+# Kiosk overlay scripts live under usr/local/bin and are source, not build output.
+!os/common/overlay/usr/local/bin/
+!os/common/overlay/usr/local/bin/kiosk-session.sh.tmpl
+dist/
+dist-os/
+os/build/
+ollama/
+ollama-models/
+ollama-windows-amd64.zip
+*.dll
+*.exe
+*.pdb
+*.deps.json
+*.runtimeconfig.json
+
+# IDE / OS
+.vs/
+.idea/
+*.user
+*.suo
+.DS_Store
+Thumbs.db
+
+# Logs and local state
+*.log
+*.sqlite
+*.sqlite-*
+*.duckdb
+*.duckdb.wal
+backend/

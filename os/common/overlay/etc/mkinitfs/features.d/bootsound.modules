@@ -1,0 +1,6 @@
+snd
+snd-pcm
+snd-timer
+snd-intel8x0
+snd-hda-intel
+snd-usb-audio

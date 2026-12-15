@@ -1,0 +1,11 @@
+::sysinit:/sbin/openrc sysinit
+::sysinit:/sbin/openrc boot
+::wait:/sbin/openrc default
+# Alpine's BusyBox image has no /sbin/agetty (no --autologin support).
+# Run the kiosk session directly on tty1 as root: /dev/console, /dev/tty0
+# and /dev/ttyS0 are 0600 root-only here, so tc cannot write the serial
+# readiness marker or start Xorg on the console VT.
+tty1::respawn:/usr/local/bin/kiosk-fallback.sh
+tty2::respawn:/sbin/getty 38400 tty2
+::ctrlaltdel:/sbin/reboot
+::shutdown:/sbin/openrc shutdown

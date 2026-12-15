@@ -1,0 +1,4 @@
+.ss-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.ss-card{display:flex;flex-direction:column;gap:10px;min-width:0}
+.ss-card h3{margin:0;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.ss-value{margin:0;font:600 12.5px var(--mono,monospace);color:var(--text);overflow-wrap:anywhere}

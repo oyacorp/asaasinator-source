@@ -1,0 +1,612 @@
+{
+  "source_url": "https://asaasinator.pages.dev/catalog",
+  "extraction_note": "The catalog payload is embedded in the page as <script type=\"application/json\" id=\"catalog\">. The page also has an inline renderer script, no external JS bundle is needed to extract the data.",
+  "catalog": {
+    "schema_version": "0.1.0",
+    "checked_on": "2026-12-11",
+    "release_status": "review_only",
+    "capability_tags_en": {
+      "image_input": "Image or screenshot understanding",
+      "video_input": "Video input",
+      "audio_input": "Audio input",
+      "document_input": "Document input",
+      "reasoning": "Reasoning",
+      "tool_calling": "Tool calling",
+      "structured_output": "Structured output",
+      "code_editing": "Code editing",
+      "terminal": "Terminal",
+      "desktop_actions": "Desktop actions",
+      "browser_actions": "Browser actions",
+      "model_routing": "Model routing",
+      "model_catalog": "Model catalog",
+      "inline_completion": "Code completion",
+      "chat": "Chat",
+      "ide_agent_mode": "IDE agent mode",
+      "mcp": "MCP support"
+    },
+    "access_labels_en": {
+      "dev_only": "Free for trial and development",
+      "free_rate_limited": "Free with a quota",
+      "temporary_client_only": "Temporarily free in OpenCode",
+      "free_product_plan": "Limited free plan",
+      "separate_inference": "Tool separate, model separate",
+      "not_verified_free": "Free access not verified"
+    },
+    "sources": {
+      "nvCatalog": {
+        "title": "NVIDIA Build: Models",
+        "url": "https://build.nvidia.com/models",
+        "checked_on": "2026-12-11"
+      },
+      "nvVision": {
+        "title": "NVIDIA Build: Vision",
+        "url": "https://build.nvidia.com/models?label=vision",
+        "checked_on": "2026-12-11"
+      },
+      "nvSuper": {
+        "title": "NVIDIA Build: Nemotron 3.5 Super VL",
+        "url": "https://build.nvidia.com/nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "checked_on": "2026-12-11"
+      },
+      "nvTerms": {
+        "title": "NVIDIA NIM: Developer Program FAQ",
+        "url": "https://docs.api.nvidia.com/nim/docs/product",
+        "checked_on": "2026-12-11"
+      },
+      "ocAgent": {
+        "title": "OpenCode: Agents",
+        "url": "https://opencode.ai/docs/agents/",
+        "checked_on": "2026-12-11"
+      },
+      "ocTools": {
+        "title": "OpenCode: Tools",
+        "url": "https://opencode.ai/docs/tools/",
+        "checked_on": "2026-12-11"
+      },
+      "ocZen": {
+        "title": "OpenCode: Zen / Console models",
+        "url": "https://opencode.ai/docs/en/zen/",
+        "checked_on": "2026-12-11"
+      },
+      "ocProvider": {
+        "title": "OpenCode: Providers",
+        "url": "https://opencode.ai/docs/providers/",
+        "checked_on": "2026-12-11"
+      },
+      "modelsDevRepo": {
+        "title": "Models.dev: API schema and licensing",
+        "url": "https://github.com/anomalyco/models.dev",
+        "checked_on": "2026-12-11"
+      },
+      "modelsDevAPI": {
+        "title": "Models.dev: Live metadata",
+        "url": "https://models.dev/api.json",
+        "checked_on": "2026-12-11"
+      },
+      "orMeta": {
+        "title": "OpenRouter: Models API reference",
+        "url": "https://openrouter.ai/docs/api/api-reference/models/list-all-models-and-their-properties",
+        "checked_on": "2026-12-11"
+      },
+      "orAPI": {
+        "title": "OpenRouter: Live models metadata",
+        "url": "https://openrouter.ai/api/v1/models",
+        "checked_on": "2026-12-11"
+      },
+      "orFreeLimits": {
+        "title": "OpenRouter: Free rate limits",
+        "url": "https://openrouter.ai/docs/api_reference/limits",
+        "checked_on": "2026-12-11"
+      },
+      "orRouter": {
+        "title": "OpenRouter: Free Models Router",
+        "url": "https://openrouter.ai/docs/guides/routing/routers/free-router",
+        "checked_on": "2026-12-11"
+      },
+      "orSuper": {
+        "title": "OpenRouter: Nemotron 3.5 Super VL (free)",
+        "url": "https://openrouter.ai/nvidia/nemotron-3.5-super-vl:free",
+        "checked_on": "2026-12-11"
+      },
+      "ghPlan": {
+        "title": "GitHub: Copilot plans",
+        "url": "https://docs.github.com/en/copilot/get-started/plans",
+        "checked_on": "2026-12-11"
+      },
+      "ghBilling": {
+        "title": "GitHub: Copilot billing and usage",
+        "url": "https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing",
+        "checked_on": "2026-12-11"
+      },
+      "ghModels": {
+        "title": "GitHub: Copilot model availability",
+        "url": "https://docs.github.com/en/copilot/reference/ai-models/supported-models?lang=en",
+        "checked_on": "2026-12-11"
+      },
+      "ghAgent": {
+        "title": "GitHub: Copilot agent mode",
+        "url": "https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/use-copilot-agents/use-agent-mode",
+        "checked_on": "2026-12-11"
+      },
+      "anthropicCU": {
+        "title": "Anthropic: Claude computer use",
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool",
+        "checked_on": "2026-12-11"
+      },
+      "openaiCU": {
+        "title": "OpenAI: Computer use",
+        "url": "https://developers.openai.com/api/docs/guides/tools-computer-use",
+        "checked_on": "2026-12-11"
+      }
+    },
+    "providers": [
+      {
+        "id": "nvidia-build",
+        "name": "NVIDIA Build",
+        "role": "endpoint_catalog",
+        "description_en": "A NIM catalog with capability tags. A Free Endpoint mark is not a license to operate a service for end users.",
+        "sources": [
+          "nvCatalog",
+          "nvVision",
+          "nvTerms"
+        ]
+      },
+      {
+        "id": "opencode-zen",
+        "name": "OpenCode Zen / Console",
+        "role": "model_provider",
+        "description_en": "A model channel separate from the agent. The free chat models require use through OpenCode.",
+        "sources": [
+          "ocZen"
+        ]
+      },
+      {
+        "id": "openrouter",
+        "name": "OpenRouter",
+        "role": "provider_router",
+        "description_en": "An API for discovering models and routing between providers. Routing is not an agent that operates applications.",
+        "sources": [
+          "orMeta",
+          "orRouter"
+        ]
+      },
+      {
+        "id": "github-copilot",
+        "name": "GitHub Copilot",
+        "role": "coding_product",
+        "description_en": "A coding product. The Free plan is not an offer of general API access to a specific model.",
+        "sources": [
+          "ghPlan",
+          "ghModels"
+        ]
+      },
+      {
+        "id": "anthropic-api",
+        "name": "Anthropic API",
+        "role": "model_provider",
+        "description_en": "Defines computer-action tools. The local client executes the actions.",
+        "sources": [
+          "anthropicCU"
+        ]
+      },
+      {
+        "id": "openai-api",
+        "name": "OpenAI API",
+        "role": "model_provider",
+        "description_en": "Documents integration for browser or desktop control through an isolated runtime environment.",
+        "sources": [
+          "openaiCU"
+        ]
+      }
+    ],
+    "models": [
+      {
+        "id": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "name": "Nemotron 3.5 Super VL",
+        "developer": "NVIDIA",
+        "sources": [
+          "nvSuper",
+          "modelsDevAPI",
+          "orSuper"
+        ]
+      },
+      {
+        "id": "subquadratic/subq-savant-1.4",
+        "name": "SubQ Savant 1.4",
+        "developer": "Subquadratic",
+        "sources": [
+          "modelsDevAPI",
+          "ocZen"
+        ]
+      },
+      {
+        "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+        "name": "Nemotron 3 Nano Omni",
+        "developer": "NVIDIA",
+        "sources": [
+          "orAPI"
+        ]
+      },
+      {
+        "id": "anthropic/claude-sonnet-4.6",
+        "name": "Claude Sonnet 4.6",
+        "developer": "Anthropic",
+        "sources": [
+          "anthropicCU"
+        ]
+      },
+      {
+        "id": "openai/gpt-6-astra",
+        "name": "GPT-6 Astra",
+        "developer": "OpenAI",
+        "sources": [
+          "openaiCU"
+        ]
+      }
+    ],
+    "entries": [
+      {
+        "id": "opencode-agent",
+        "name": "OpenCode",
+        "kind": "agent",
+        "provider_id": null,
+        "model_id": null,
+        "endpoint_model_id": null,
+        "tag_ids": [
+          "code_editing",
+          "terminal"
+        ],
+        "modalities": null,
+        "context_tokens": null,
+        "access_status": "separate_inference",
+        "description_en": "A coding agent that picks a model from a connected provider. Build mode can edit files and run commands; Plan mode is for exploration and planning.",
+        "limitation_en": "The agent's permissions are not the aSaaSinator sandbox. Model cost depends on the plan.",
+        "sources": [
+          "ocAgent",
+          "ocTools",
+          "ocProvider"
+        ],
+        "checked_on": "2026-12-11",
+        "evidence": "documented",
+        "asaasinator_validation": "not_tested"
+      },
+      {
+        "id": "copilot-free",
+        "name": "GitHub Copilot Free",
+        "kind": "agent",
+        "provider_id": "github-copilot",
+        "model_id": null,
+        "endpoint_model_id": null,
+        "tag_ids": [
+          "inline_completion",
+          "chat",
+          "ide_agent_mode",
+          "mcp"
+        ],
+        "modalities": null,
+        "context_tokens": null,
+        "access_status": "free_product_plan",
+        "description_en": "Chat and code assistance, up to 2,000 completions a month, and an IDE agent mode that consumes GitHub AI Credits. The plan table also includes MCP.",
+        "limitation_en": "Automatic model selection only. No guaranteed choice of a specific model and no general GUI access.",
+        "sources": [
+          "ghPlan",
+          "ghBilling",
+          "ghModels",
+          "ghAgent"
+        ],
+        "checked_on": "2026-12-11",
+        "evidence": "documented",
+        "asaasinator_validation": "not_tested",
+        "free_limits": {
+          "completions_per_month": 2000,
+          "ai_credits_per_month": null
+        },
+        "model_selection": "auto"
+      },
+      {
+        "id": "nv-build",
+        "name": "NVIDIA Build",
+        "kind": "provider",
+        "provider_id": "nvidia-build",
+        "model_id": null,
+        "endpoint_model_id": null,
+        "tag_ids": [
+          "model_catalog"
+        ],
+        "modalities": null,
+        "context_tokens": null,
+        "access_status": "dev_only",
+        "description_en": "A source for model tags and specs through the NVIDIA NIM catalog.",
+        "limitation_en": "Trial and development access through the NVIDIA Developer Program, not a free production offer.",
+        "sources": [
+          "nvCatalog",
+          "nvVision",
+          "nvTerms"
+        ],
+        "checked_on": "2026-12-11",
+        "evidence": "documented",
+        "asaasinator_validation": "not_tested"
+      },
+      {
+        "id": "zen-catalog",
+        "name": "OpenCode Zen / Console",
+        "kind": "provider",
+        "provider_id": "opencode-zen",
+        "model_id": null,
+        "endpoint_model_id": null,
+        "tag_ids": [
+          "model_catalog"
+        ],
+        "modalities": null,
+        "context_tokens": null,
+        "access_status": "temporary_client_only",
+        "description_en": "A paid model catalog alongside free promotions.",
+        "limitation_en": "The free chat path requires OpenCode; access from another client is not part of this offer.",
+        "sources": [
+          "ocZen"
+        ],
+        "checked_on": "2026-12-11",
+        "evidence": "documented",
+        "asaasinator_validation": "not_tested"
+      },
+      {
+        "id": "openrouter-free",
+        "name": "OpenRouter Free Models Router",
+        "kind": "router",
+        "provider_id": "openrouter",
+        "model_id": null,
+        "endpoint_model_id": "openrouter/free",
+        "tag_ids": [
+          "model_routing"
+        ],
+        "modalities": null,
+        "context_tokens": null,
+        "access_status": "free_rate_limited",
+        "description_en": "Selects a free model from those available based on the request's requirements.",
+        "limitation_en": "The model you get can change between requests. For an experiment that must stay consistent, choose a fixed model ID.",
+        "sources": [
+          "orRouter",
+          "orFreeLimits"
+        ],
+        "checked_on": "2026-12-11",
+        "evidence": "documented",
+        "asaasinator_validation": "not_tested",
+        "model_selection": "dynamic"
+      },
+      {
+        "id": "nemotron-vl-nvidia",
+        "name": "Nemotron 3.5 Super VL",
+        "kind": "model_offer",
+        "provider_id": "nvidia-build",
+        "model_id": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "endpoint_model_id": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "tag_ids": [
+          "image_input",
+          "video_input",
+          "reasoning",
+          "tool_calling",
+          "structured_output"
+        ],
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "context_tokens": null,
+        "access_status": "dev_only",
+        "description_en": "An image and video understanding model with tool calling and structured output. NVIDIA lists a 262K context window.",
+        "limitation_en": "Trial and development only on this path. No mouse control or built-in GUI access here.",
+        "sources": [
+          "nvSuper",
+          "nvTerms"
+        ],
+        "checked_on": "2026-12-11",
+        "evidence": "documented",
+        "asaasinator_validation": "not_tested",
+        "context_display": "262K"
+      },
+      {
+        "id": "nemotron-vl-openrouter",
+        "name": "Nemotron 3.5 Super VL",
+        "kind": "model_offer",
+        "provider_id": "openrouter",
+        "model_id": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "endpoint_model_id": "nvidia/nemotron-3.5-super-vl:free",
+        "tag_ids": [
+          "image_input",
+          "video_input",
+          "reasoning",
+          "tool_calling",
+          "structured_output"
+        ],
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "context_tokens": 1000000,
+        "access_status": "free_rate_limited",
+        "description_en": "The same model through OpenRouter, with a million tokens of context and documented support for image, video, tools, and structured JSON.",
+        "limitation_en": "20 requests per minute and 50 per day on the base quota for :free versions; the daily quota rises for accounts that purchased enough volume. Not tested on a connected account.",
+        "sources": [
+          "orSuper",
+          "orAPI",
+          "orFreeLimits"
+        ],
+        "checked_on": "2026-12-11",
+        "evidence": "documented",
+        "asaasinator_validation": "not_tested",
+        "free_limits": {
+          "requests_per_minute": 20,
+          "requests_per_day_base": 50
+        }
+      },
+      {
+        "id": "nemotron-vl-opencode",
+        "name": "Nemotron 3.5 Super VL",
+        "kind": "model_offer",
+        "provider_id": "opencode-zen",
+        "model_id": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "endpoint_model_id": "nemotron-3.5-super-vl-free",
+        "tag_ids": [
+          "image_input",
+          "reasoning",
+          "tool_calling"
+        ],
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "context_tokens": 1048576,
+        "access_status": "temporary_client_only",
+        "description_en": "The OpenCode version is marked on Models.dev as supporting text, image, and tool calling.",
+        "limitation_en": "Do not import video or structured JSON support from another provider's offer. The free tier is temporary and for OpenCode use.",
+        "sources": [
+          "ocZen",
+          "modelsDevAPI"
+        ],
+        "checked_on": "2026-12-11",
+        "evidence": "documented",
+        "asaasinator_validation": "not_tested"
+      },
+      {
+        "id": "subq-opencode",
+        "name": "SubQ Savant 1.4",
+        "kind": "model_offer",
+        "provider_id": "opencode-zen",
+        "model_id": "subquadratic/subq-savant-1.4",
+        "endpoint_model_id": "subq-savant-1.4-free",
+        "tag_ids": [
+          "image_input",
+          "document_input",
+          "reasoning",
+          "tool_calling",
+          "structured_output"
+        ],
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "pdf"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "context_tokens": 4194304,
+        "access_status": "temporary_client_only",
+        "description_en": "OpenCode lists a free promotion; Models.dev reports PDF and image input, structured output, and a context window of about 4.19 million tokens.",
+        "limitation_en": "There is a separate daily quota and the promotion is temporary. The exact number and end date were not verified.",
+        "sources": [
+          "ocZen",
+          "modelsDevAPI"
+        ],
+        "checked_on": "2026-12-11",
+        "evidence": "documented",
+        "asaasinator_validation": "not_tested"
+      },
+      {
+        "id": "omni-openrouter",
+        "name": "Nemotron 3 Nano Omni",
+        "kind": "model_offer",
+        "provider_id": "openrouter",
+        "model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+        "endpoint_model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+        "tag_ids": [
+          "image_input",
+          "video_input",
+          "audio_input",
+          "reasoning",
+          "tool_calling"
+        ],
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "audio",
+            "video"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "context_tokens": 256000,
+        "access_status": "free_rate_limited",
+        "description_en": "Audio, image, video, and text input per the API. Output is text only.",
+        "limitation_en": "Audio input is not screen recording, sound editing, or audio production. :free quotas apply.",
+        "sources": [
+          "orAPI",
+          "orFreeLimits"
+        ],
+        "checked_on": "2026-12-11",
+        "evidence": "documented",
+        "asaasinator_validation": "not_tested",
+        "free_limits": {
+          "requests_per_minute": 20,
+          "requests_per_day_base": 50
+        }
+      },
+      {
+        "id": "claude-desktop-adapter",
+        "name": "Claude Sonnet 4.6 + Anthropic Computer Use",
+        "kind": "gui_reference",
+        "provider_id": "anthropic-api",
+        "model_id": "anthropic/claude-sonnet-4.6",
+        "endpoint_model_id": null,
+        "tag_ids": [
+          "desktop_actions"
+        ],
+        "modalities": null,
+        "context_tokens": null,
+        "access_status": "not_verified_free",
+        "description_en": "A documented Computer Use integration example: the model requests screenshots and mouse or keyboard actions; the local application executes them.",
+        "limitation_en": "Requires a connection and a tool version compatible with the model. Not connected to aSaaSinator and not tested in professional applications.",
+        "sources": [
+          "anthropicCU"
+        ],
+        "checked_on": "2026-12-11",
+        "evidence": "documented",
+        "asaasinator_validation": "not_tested",
+        "tool_protocol": "computer_20251124"
+      },
+      {
+        "id": "openai-gui-adapter",
+        "name": "GPT-6 Astra + OpenAI Computer Use",
+        "kind": "gui_reference",
+        "provider_id": "openai-api",
+        "model_id": "openai/gpt-6-astra",
+        "endpoint_model_id": "gpt-6-astra",
+        "tag_ids": [
+          "desktop_actions",
+          "browser_actions"
+        ],
+        "modalities": null,
+        "context_tokens": null,
+        "access_status": "not_verified_free",
+        "description_en": "A documented integration example for browser and desktop, with an isolated runtime that returns screenshots.",
+        "limitation_en": "Not connected to aSaaSinator; nothing here authorizes screen access, recording, or operating an application.",
+        "sources": [
+          "openaiCU"
+        ],
+        "checked_on": "2026-12-11",
+        "evidence": "documented",
+        "asaasinator_validation": "not_tested"
+      }
+    ]
+  }
+}
