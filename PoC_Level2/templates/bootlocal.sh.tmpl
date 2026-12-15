@@ -1,0 +1,40 @@
+#!/bin/sh
+# ${FLAVOR_NAME} kiosk boot. Runs after Tiny Core init, as root, from the RAM rootfs.
+echo "${BOOT_SPLASH_TEXT}" > /dev/console
+echo "ASAASINATOR_BOOT_OK" > /dev/console
+
+hostname ${HOSTNAME} 2>/dev/null || true
+export HOME=/home/tc
+export USER=tc
+export DISPLAY=:0
+
+# Offline llama.cpp service (baked model, no network at runtime).
+if [ -x /opt/llama/llama-server ]; then
+  LD_LIBRARY_PATH=/opt/llama${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH} \
+    /opt/llama/llama-server -m /opt/llama/model.gguf --host 127.0.0.1 --port 11434 -c 2048 \
+    > /dev/console 2>&1 &
+  echo "LLAMA_SERVICE_STARTED" > /dev/console
+fi
+
+if command -v Xorg >/dev/null 2>&1; then
+  Xorg :0 -config /etc/X11/xorg.conf -nolisten tcp > /dev/console 2>&1 &
+elif command -v Xfbdev >/dev/null 2>&1; then
+  Xfbdev :0 -nolisten tcp -screen 0 1024x768x24 > /dev/console 2>&1 &
+elif command -v Xvesa >/dev/null 2>&1; then
+  Xvesa :0 -nolisten tcp -screen 1024x768x24 > /dev/console 2>&1 &
+fi
+
+for i in 1 2 3 4 5 6 7 8 9 10; do
+  [ -S /tmp/.X11-unix/X0 ] && break
+  sleep 1
+done
+
+if [ -f "${WALLPAPER}" ] && command -v feh >/dev/null 2>&1; then
+  feh --bg-scale "${WALLPAPER}" > /dev/console 2>&1 || true
+fi
+
+APPS=$(cat /opt/asaasinator/examples/*.asaapp 2>/dev/null | grep -c '"appId"' 2>/dev/null || echo 0)
+echo "APPS=$APPS" > /dev/console
+
+/opt/asaasinator/bin/asaasinator asaasinator://weather-now.faketld > /dev/console 2>&1 &
+echo "ASAASINATOR_LAUNCHED" > /dev/console

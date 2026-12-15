@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openbox_config xmlns="http://openbox.org/">
+  <!-- aSaaSinator is the only client: make it the desktop, not a normal window. -->
+  <applications>
+    <application name="asaasinator" class="Asaasinator" title="aSaaSinator">
+      <fullscreen>yes</fullscreen>
+      <decor>no</decor>
+      <maximized>yes</maximized>
+      <layer>above</layer>
+    </application>
+  </applications>
+</openbox_config>

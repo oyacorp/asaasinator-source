@@ -1,0 +1,42 @@
+<div id='app-root' dir='rtl'>
+  <header class='titlebar'>
+    <h2>מעקב הוצאות</h2>
+    <span class='badge' id='demoBadge' hidden>הדגמה · Sandbox</span>
+  </header>
+  <p class='hint'>חיבור מאובטח לבנק דרך OAuth — הנתונים נשארים במכשיר, ההרשאה ניתנת לביטול בכל עת.</p>
+
+  <section id='wizard'>
+    <h3>1 · בחרו בנק / כרטיס</h3>
+    <div id='providers' class='list'><p class='hint'>טוען ספקים…</p></div>
+    <div id='cbRow' hidden>
+      <p class='hint'>לא חזרתם מהדפדפן? הדביקו את קוד האישור מהכתובת:</p>
+      <div class='row'>
+        <input id='cbCode' placeholder='code' autocomplete='off'>
+        <input id='cbState' placeholder='state' autocomplete='off'>
+        <button id='cbBtn' type='button'>סיום חיבור</button>
+      </div>
+    </div>
+  </section>
+
+  <section id='connSection' hidden>
+    <h3>2 · חיבור</h3>
+    <div id='connInfo' class='panel'></div>
+    <div class='row' style='margin-top:8px'>
+      <button id='syncBtn' type='button'>סנכרון</button>
+      <button id='disconnectBtn' type='button' class='g'>ניתוק</button>
+    </div>
+    <p class='hint' id='syncMsg'></p>
+  </section>
+
+  <section id='summarySection' hidden>
+    <h3>סיכום חודשי</h3>
+    <div id='monthly'></div>
+    <h3>לפי נותן/מקבל</h3>
+    <div id='byCounterparty'></div>
+  </section>
+
+  <section id='listSection' hidden>
+    <h3>תנועות אחרונות</h3>
+    <div id='txList' class='list'></div>
+  </section>
+</div>

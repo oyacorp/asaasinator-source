@@ -1,0 +1,88 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\Models\*.cs" Link="Models\%(Filename)%(Extension)" />
+    <Compile Include="..\Services\AppPaths.cs" Link="Services\AppPaths.cs" />
+    <Compile Include="..\Services\DataService.cs" Link="Services\DataService.cs" />
+    <Compile Include="..\Services\DuckDbAnalytics.cs" Link="Services\DuckDbAnalytics.cs" />
+    <Compile Include="..\Services\LlmCatalog.cs" Link="Services\LlmCatalog.cs" />
+    <Compile Include="..\Services\LlmService.cs" Link="Services\LlmService.cs" />
+    <Compile Include="..\Services\GenericProviders.cs" Link="Services\GenericProviders.cs" />
+    <Compile Include="..\Services\PaymentService.cs" Link="Services\PaymentService.cs" />
+    <Compile Include="..\Services\RetryHelper.cs" Link="Services\RetryHelper.cs" />
+    <Compile Include="..\Services\SessionBridge.cs" Link="Services\SessionBridge.cs" />
+    <Compile Include="..\Services\StorageService.cs" Link="Services\StorageService.cs" />
+    <Compile Include="..\Services\ThemeService.cs" Link="Services\ThemeService.cs" />
+    <Compile Include="..\Services\LaunchTarget.cs" Link="Services\LaunchTarget.cs" />
+    <Compile Include="..\Services\DevFileSystemService.cs" Link="Services\DevFileSystemService.cs" />
+    <Compile Include="..\Services\WorkspaceService.cs" Link="Services\WorkspaceService.cs" />
+    <Compile Include="..\Services\SeedCatalog.cs" Link="Services\SeedCatalog.cs" />
+    <Compile Include="..\Services\RandomLlmProvider.cs" Link="Services\RandomLlmProvider.cs" />
+    <Compile Include="..\Services\BackendClient.cs" Link="Services\BackendClient.cs" />
+    <Compile Include="..\Services\CredentialStore.cs" Link="Services\CredentialStore.cs" />
+    <Compile Include="..\Services\AppRegistry.cs" Link="Services\AppRegistry.cs" />
+    <Compile Include="..\Services\AppKvStore.cs" Link="Services\AppKvStore.cs" />
+    <Compile Include="..\Services\SystemAppService.cs" Link="Services\SystemAppService.cs" />
+    <Compile Include="..\Services\AppPackageService.cs" Link="Services\AppPackageService.cs" />
+    <Compile Include="..\Services\OllamaService.cs" Link="Services\OllamaService.cs" />
+    <Compile Include="..\Services\RefreshPolicy.cs" Link="Services\RefreshPolicy.cs" />
+    <Compile Include="..\Services\FeedService.cs" Link="Services\FeedService.cs" />
+    <Compile Include="..\Services\PrivacyService.cs" Link="Services\PrivacyService.cs" />
+    <Compile Include="..\Services\WizardService.cs" Link="Services\WizardService.cs" />
+    <Compile Include="..\Services\UpdateService.cs" Link="Services\UpdateService.cs" />
+    <Compile Include="..\Services\NativeDependencyHint.cs" Link="Services\NativeDependencyHint.cs" />
+    <Compile Include="..\Services\NativeWindowService.cs" Link="Services\NativeWindowService.cs" />
+    <Compile Include="..\Services\DiscoverCatalogService.cs" Link="Services\DiscoverCatalogService.cs" />
+    <Compile Include="..\Services\MineService.cs" Link="Services\MineService.cs" />
+    <Compile Include="..\Services\OsStatusService.cs" Link="Services\OsStatusService.cs" />
+    <Compile Include="..\Services\GuiBroker.cs" Link="Services\GuiBroker.cs" />
+    <Compile Include="..\Services\GuiBrokerAdapters.cs" Link="Services\GuiBrokerAdapters.cs" />
+    <Compile Include="..\Services\GuiBrokerHost.cs" Link="Services\GuiBrokerHost.cs" />
+    <Compile Include="..\Services\OAuth\OAuthContracts.cs" Link="Services\OAuth\OAuthContracts.cs" />
+    <Compile Include="..\Services\OAuth\OAuthProviders.cs" Link="Services\OAuth\OAuthProviders.cs" />
+    <Compile Include="..\Services\OAuth\OAuthStore.cs" Link="Services\OAuth\OAuthStore.cs" />
+    <Compile Include="..\Services\OAuth\OAuthService.cs" Link="Services\OAuth\OAuthService.cs" />
+    <Compile Include="..\Services\Fintech\FintechContracts.cs" Link="Services\Fintech\FintechContracts.cs" />
+    <Compile Include="..\Services\Fintech\FintechProviders.cs" Link="Services\Fintech\FintechProviders.cs" />
+    <Compile Include="..\Services\Fintech\IFintechAdapter.cs" Link="Services\Fintech\IFintechAdapter.cs" />
+    <Compile Include="..\Services\Fintech\FintechTransport.cs" Link="Services\Fintech\FintechTransport.cs" />
+    <Compile Include="..\Services\Fintech\Xs2aAdapter.cs" Link="Services\Fintech\Xs2aAdapter.cs" />
+    <Compile Include="..\Services\Fintech\SandboxAdapter.cs" Link="Services\Fintech\SandboxAdapter.cs" />
+    <Compile Include="..\Services\Fintech\ProviderAdapter.cs" Link="Services\Fintech\ProviderAdapter.cs" />
+    <Compile Include="..\Services\Fintech\FintechStore.cs" Link="Services\Fintech\FintechStore.cs" />
+    <Compile Include="..\Services\Fintech\Xs2aConsentService.cs" Link="Services\Fintech\Xs2aConsentService.cs" />
+    <Compile Include="..\Services\Fintech\FintechService.cs" Link="Services\Fintech\FintechService.cs" />
+    <EmbeddedResource Include="..\catalog\capability-catalog.v1.json" LogicalName="asaasinator.catalog.capability-catalog.json" />
+    <Compile Include="..\Services\SemanticSearchService.cs" Link="Services\SemanticSearchService.cs" />
+    <Compile Include="*.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="HtmlAgilityPack" Version="1.12.4" />
+    <PackageReference Include="System.Text.Json" Version="8.0.5" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="9.0.23" />
+    <PackageReference Include="DuckDB.NET.Data.Full" Version="1.5.6.1" />
+    <PackageReference Include="CredentialManager" Version="2.1.1" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="4.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\config\llm-catalog.json" Link="config\llm-catalog.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="..\wwwroot\index.html" Link="wwwroot\index.html">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,3 @@
+function mount(ctx){var r=ctx.container.querySelector&&ctx.container.querySelector('#app-root')||ctx.container,p=r.querySelector('#p'),m=r.querySelector('#msg');
+function send(op){ctx.post('sysCall',{op:op,path:p.value.trim()}).then(function(x){m.textContent=x&&x.success===false?x.error:'Done';});}
+r.querySelector('#zip').addEventListener('click',function(){send('archiveZip');});r.querySelector('#unzip').addEventListener('click',function(){send('archiveUnzip');});}

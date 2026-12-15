@@ -1,0 +1,32 @@
+<div id='app-root'>
+  <header class='titlebar'><h2>System settings</h2><span class='badge'>AI/OS</span></header>
+  <div class='ss-grid'>
+    <section class='card ss-card'>
+      <h3>Display</h3>
+      <div class='row'><select id='res'><option>auto</option><option>1280x720</option><option>1920x1080</option></select>
+      <button id='applyRes'>Apply</button></div>
+    </section>
+    <section class='card ss-card'>
+      <h3>Language / keyboard</h3>
+      <div class='row'><select id='lang'><option value='en'>English</option><option value='he'>&#1506;&#1489;&#1512;&#1497;&#1514; (RTL)</option></select>
+      <button id='applyLang'>Apply</button></div>
+    </section>
+    <section class='card ss-card'>
+      <h3>Network</h3>
+      <p class='ss-value' id='net'>checking&#8230;</p>
+    </section>
+    <section class='card ss-card'>
+      <h3>Power</h3>
+      <p class='ss-value' id='pwr'>checking&#8230;</p>
+    </section>
+    <section class='card ss-card'>
+      <h3>Date &amp; time</h3>
+      <p class='ss-value' id='dt'></p>
+    </section>
+    <section class='card ss-card'>
+      <h3>About</h3>
+      <p class='ss-value'>aSaaSinator OS &middot; AI/OS</p>
+    </section>
+  </div>
+  <pre id='msg'></pre>
+</div>

@@ -1,0 +1,2 @@
+function mount(ctx){var r=ctx.container.querySelector&&ctx.container.querySelector('#app-root')||ctx.container,p=r.querySelector('#pw'),m=r.querySelector('#msg');
+r.querySelector('#lock').addEventListener('click',function(){ctx.post('sysCall',{op:'lockScreen',password:p.value}).then(function(x){m.textContent=x&&x.success===false?x.error:'Locked';});});}
