@@ -1,0 +1,15 @@
+{
+  "appId": "disk-backup",
+  "appName": "Disk & backup",
+  "theme": "nord",
+  "dataSource": {
+    "type": "NONE",
+    "url": "",
+    "selectorOrRegex": ""
+  },
+  "ui": {
+    "html": "<div id='app-root'><h2>Disk & backup</h2><pre id='info'></pre><div class='row'><button id='bak'>Backup workspace</button><button id='rst'>Restore</button></div><pre id='msg'></pre></div>",
+    "css": "#app-root{box-sizing:border-box;min-height:100%;padding:20px;background:var(--panel,#fff);color:var(--text,#202124);font-family:var(--font,system-ui,sans-serif)}#app-root *{box-sizing:border-box}#app-root h2{margin:0 0 5px;font-size:21px}#app-root .sub,#app-root .warn{margin:0 0 14px;font-size:12px;color:var(--muted,#5f6368)}#app-root .warn{color:#b26a00}#app-root button,#app-root input,#app-root select{font:inherit;border:1px solid var(--border,#d9dee6);border-radius:8px;padding:8px 10px;background:var(--panel,#fff);color:var(--text,#202124)}#app-root button{cursor:pointer;background:var(--accent,#1a73e8);color:#fff;border:0;font-weight:600}#app-root button.g{background:transparent;color:var(--accent,#1a73e8);border:1px solid var(--border,#d9dee6)}#app-root .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}#app-root pre{background:var(--panel-2,#f8f9fb);border:1px solid var(--border,#d9dee6);border-radius:10px;padding:12px;overflow:auto;max-height:380px;white-space:pre-wrap;font-size:12px}#app-root .card{border:1px solid var(--border,#d9dee6);border-radius:12px;padding:14px;margin:10px 0}#app-root img{max-width:100%;border-radius:8px}",
+    "js": "function mount(ctx){var r=ctx.container.querySelector&&ctx.container.querySelector('#app-root')||ctx.container,i=r.querySelector('#info'),m=r.querySelector('#msg');\nctx.post('sysCall',{op:'diskInfo'}).then(function(x){i.textContent=x&&x.success?JSON.stringify(x.data,null,2):x.error;});\nr.querySelector('#bak').addEventListener('click',function(){ctx.post('sysCall',{op:'backupCreate'}).then(function(x){m.textContent=x&&x.success===false?x.error:'Backup created';});});\nr.querySelector('#rst').addEventListener('click',function(){if(window.confirm('Restore workspace from latest backup?'))ctx.post('sysCall',{op:'backupRestore'}).then(function(x){m.textContent=x&&x.success===false?x.error:'Restored';});});}"
+  }
+}

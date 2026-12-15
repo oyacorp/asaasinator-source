@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Restore
+        run: dotnet restore AppHost.csproj
+      - name: Build (warnings are errors)
+        run: dotnet build AppHost.csproj --no-restore -warnaserror
+      - name: Test
+        run: dotnet test AppHost.Tests/AppHost.Tests.csproj --no-restore
+      - name: QA report (no GUI launch in CI)
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File qa.ps1 -SkipLaunch
+      - name: Upload QA report
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-report
+          path: docs/qa-report.html
+
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Restore
+        run: dotnet restore AppHost.csproj
+      - name: Build
+        run: dotnet build AppHost.csproj --no-restore -warnaserror
+      - name: Test
+        run: dotnet test AppHost.Tests/AppHost.Tests.csproj --no-restore
+      - name: Shell script syntax
+        run: bash -n run.sh && bash -n install.sh

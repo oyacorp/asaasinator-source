@@ -1,0 +1,13 @@
+[Unit]
+Description=aSaaSinator AI/OS Identity
+DefaultDependencies=no
+Before=sysinit.target aios-kiosk.service
+After=systemd-remount-fs.service
+
+[Service]
+Type=oneshot
+ExecStart=-/usr/local/bin/aios-identity
+RemainAfterExit=yes
+
+[Install]
+WantedBy=sysinit.target
