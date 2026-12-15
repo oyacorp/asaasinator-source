@@ -1,5 +1,5 @@
 {
-  "source_url": "https://asaasinator.pages.dev/catalog",
+  "source_url": "https://asaasinator.oyacorp.com/catalog",
   "extraction_note": "The catalog payload is embedded in the page as <script type=\"application/json\" id=\"catalog\">. The page also has an inline renderer script, no external JS bundle is needed to extract the data.",
   "catalog": {
     "schema_version": "0.1.0",

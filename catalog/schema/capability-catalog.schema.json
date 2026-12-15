@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://asaasinator.pages.dev/catalog/capability-catalog.schema.json",
+  "$id": "https://asaasinator.oyacorp.com/catalog/capability-catalog.schema.json",
   "title": "aSaaSinator capability catalog",
   "description": "One versioned artifact consumed by the product site and (later) the aSaaSinator Discover view. Documents capabilities and access; it never grants GUI permission.",
   "type": "object",

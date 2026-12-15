@@ -2,7 +2,7 @@
   "schemaVersion": "1.0.0",
   "datasetVersion": "2026.12.2",
   "generatedAt": "2026-12-15T00:00:00Z",
-  "verification": "Mapped from the reviewed website catalog (https://asaasinator.pages.dev/catalog, checked 2026-12-11). Capability states are documented-only; nothing was tested live in this build.",
+  "verification": "Mapped from the reviewed website catalog (https://asaasinator.oyacorp.com/catalog, checked 2026-12-11). Capability states are documented-only; nothing was tested live in this build.",
   "entries": [
     {
       "id": "opencode/opencode-agent",

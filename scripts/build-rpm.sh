@@ -35,7 +35,7 @@ Version:        $VERSION
 Release:        1
 Summary:        aSaaSinator AI/OS floating assistant
 License:        AGPL-3.0-or-later
-URL:            https://asaasinator.pages.dev/
+URL:            https://asaasinator.oyacorp.com/
 BuildArch:      x86_64
 Requires:       webkit2gtk4.1, gtk3, libnotify
 

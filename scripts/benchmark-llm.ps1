@@ -72,7 +72,7 @@ function Test-OpenRouter {
         try {
             $m = Measure-Call {
                 Invoke-RestMethod -Uri 'https://openrouter.ai/api/v1/chat/completions' -Method Post -TimeoutSec 180 `
-                    -Headers @{ Authorization = "Bearer $key"; 'HTTP-Referer' = 'https://asaasinator.pages.dev' } `
+                    -Headers @{ Authorization = "Bearer $key"; 'HTTP-Referer' = 'https://asaasinator.oyacorp.com' } `
                     -ContentType 'application/json' `
                     -Body (@{ model = $OpenRouterModel; messages = @(@{ role='user'; content=$Prompt }) } | ConvertTo-Json -Depth 5 -Compress)
             }

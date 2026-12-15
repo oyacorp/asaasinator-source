@@ -44,7 +44,7 @@ Priority: optional
 Architecture: $ARCH
 Depends: libwebkit2gtk-4.1-0, libgtk-3-0, libnotify4
 Maintainer: aSaaSinator contributors <noreply@asaasinator.pages.dev>
-Homepage: https://asaasinator.pages.dev/
+Homepage: https://asaasinator.oyacorp.com/
 Description: aSaaSinator AI/OS floating assistant
  A compact, always-on-top assistant window that lists and manages native
  windows without replacing the desktop, panel or taskbar.
