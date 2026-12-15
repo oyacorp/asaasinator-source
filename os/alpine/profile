@@ -1,0 +1,14 @@
+# mkimage profile for AI/OS Alpine.
+# shellcheck disable=SC2034
+profile="aios"
+profile_version="${BASE_RELEASE}"
+profile_arch="${ARCH}"
+profile_kernel="lts"
+profile_build_type="iso"
+profile_packages="alpine-base linux-lts bash xorg-server-xvfb openbox wmctrl feh"
+profile_repositories="https://dl-cdn.alpinelinux.org/alpine/v${BASE_RELEASE}/main
+https://dl-cdn.alpinelinux.org/alpine/v${BASE_RELEASE}/community"
+profile_overlay="/work/overlay"
+profile_apkovl="/work/apkovl"
+profile_cmdline="quiet splash aios.hitlist"
+profile_init="openrc"

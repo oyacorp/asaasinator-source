@@ -1,0 +1,41 @@
+#!/bin/sh
+# AI/OS boot animation player.
+#
+# Plays the hero loop fullscreen while the kiosk session comes up, then leaves
+# the still poster as the desktop background. The canonical source is the
+# animated boot.gif; feh only renders the first frame of a GIF, so it plays the
+# PNG frame sequence extracted from that GIF (regenerate with
+# os/scripts/make-boot-frames.sh after a GIF swap). Light by design: 30 PNG-8
+# frames at 480x270 (~1.6 MB total), played forward at 10 fps, looped twice,
+# no reverse ping-pong. Runs on feh, which every flavor already installs; with
+# no feh or no frames it exits silently and the wallpaper/poster stills carry
+# the branding.
+#
+# Boot stages that cannot animate (isolinux/syslinux and GRUB) keep their
+# still image; see OS_BUILD.md section 5.
+#
+# Tunables (environment): AIOS_BOOT_ANIM_DIR, AIOS_BOOT_ANIM_LOOPS,
+# AIOS_BOOT_ANIM_DELAY (seconds per frame).
+
+DIR="${AIOS_BOOT_ANIM_DIR:-/usr/share/aios/boot-anim}"
+LOOPS="${AIOS_BOOT_ANIM_LOOPS:-2}"
+DELAY="${AIOS_BOOT_ANIM_DELAY:-0.1}"
+
+command -v feh >/dev/null 2>&1 || exit 0
+
+if ls "$DIR"/frame-*.png >/dev/null 2>&1; then
+  i=0
+  while [ "$i" -lt "$LOOPS" ]; do
+    i=$((i + 1))
+    feh --fullscreen --auto-zoom --hide-pointer --no-menus \
+        --cycle-once --slideshow-delay "$DELAY" \
+        "$DIR"/frame-*.png >/dev/null 2>&1
+  done
+fi
+
+# Resting state and fallback: the still poster.
+if [ -r "$DIR/poster.jpg" ]; then
+  feh --bg-scale "$DIR/poster.jpg" >/dev/null 2>&1 || true
+fi
+
+exit 0

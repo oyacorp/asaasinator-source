@@ -1,0 +1,2 @@
+function mount(ctx){var r=ctx.container.querySelector&&ctx.container.querySelector('#app-root')||ctx.container,m=r.querySelector('#msg');
+r.querySelector('#cap').addEventListener('click',function(){ctx.post('sysCall',{op:'screenShot'}).then(function(x){m.textContent=x&&x.success===false?x.error:JSON.stringify(x.data||{});});});}
