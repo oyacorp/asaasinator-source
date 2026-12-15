@@ -1,0 +1,39 @@
+{
+  "format": "asaasinator-app",
+  "version": 2,
+  "exportedAt": "2026-11-26T23:25:30.8303147Z",
+  "name": "metal-ratio",
+  "tier": "free",
+  "description": "A self-contained aSaaSinator micro-app: Gold / Silver Ratio.",
+  "previewCard": {
+    "title": "Gold / Silver Ratio",
+    "subtitle": "appId: metal-ratio \u00B7 theme: nord",
+    "theme": "nord"
+  },
+  "dataSources": [
+    {
+      "type": "JSON_API",
+      "host": "query1.finance.yahoo.com",
+      "selector": ""
+    }
+  ],
+  "permissions": [
+    "network: query1.finance.yahoo.com"
+  ],
+  "manifest": {
+    "appId": "metal-ratio",
+    "appName": "Gold / Silver Ratio",
+    "theme": "nord",
+    "dataSource": {
+      "type": "JSON_API",
+      "url": "https://query1.finance.yahoo.com/v7/finance/spark?symbols=GC=F,SI=F\u0026range=1d\u0026interval=5m",
+      "selectorOrRegex": "",
+      "refreshIntervalSec": 0
+    },
+    "ui": {
+      "html": "\u003Cdiv id=\u0027app-root\u0027\u003E\u003Ch2\u003EGold / Silver\u003C/h2\u003E\u003Cdiv id=\u0027rows\u0027\u003E\u003C/div\u003E\u003C/div\u003E",
+      "css": "#app-root{padding:22px}#app-root .row{display:flex;justify-content:space-between;padding:10px;border-bottom:1px solid var(--border)}#app-root b{color:var(--accent)}",
+      "js": "function renderData(data,ctx){\n  var out={};(data.spark.result||[]).forEach(function(r){\n    var m=r.response\u0026\u0026r.response[0]\u0026\u0026r.response[0].meta;if(m)out[r.symbol]=m.regularMarketPrice;});\n  var gold=out[\u0027GC=F\u0027]||0,silver=out[\u0027SI=F\u0027]||0;\n  var rows=[[\u0027Gold (USD/ozt)\u0027,gold.toFixed(2)],[\u0027Silver (USD/ozt)\u0027,silver.toFixed(3)],\n    [\u0027Gold / Silver ratio\u0027,(silver?gold/silver:0).toFixed(2)],\n    [\u0027Gold per gram\u0027,(gold/31.1034768).toFixed(2)\u002B\u0027 $\u0027],\n    [\u0027Silver per gram\u0027,(silver/31.1034768).toFixed(4)\u002B\u0027 $\u0027]];\n  ctx.container.querySelector(\u0027#rows\u0027).innerHTML=rows.map(function(r){\n    return \u0027\u003Cdiv class=\u0022row\u0022\u003E\u003Cspan\u003E\u0027\u002Bctx.escape(r[0])\u002B\u0027\u003C/span\u003E\u003Cb\u003E\u0027\u002Bctx.escape(r[1])\u002B\u0027\u003C/b\u003E\u003C/div\u003E\u0027;}).join(\u0027\u0027);\n}"
+    }
+  }
+}

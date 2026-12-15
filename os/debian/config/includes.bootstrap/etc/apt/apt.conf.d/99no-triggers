@@ -1,0 +1,3 @@
+// dictionaries-common's aspell-autobuildhash trigger is broken in this
+// minimal chroot; defer triggers until after the image is assembled.
+DPkg::Options:: "--no-triggers";

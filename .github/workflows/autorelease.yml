@@ -1,0 +1,29 @@
+name: AI/OS autorelease
+
+on:
+  schedule:
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  autorelease:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build and smoke-test tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gettext-base qemu-system-x86 curl python3
+
+      - name: Publish the software binary used by both ISO flavors
+        run: ./build-single.sh linux-x64
+
+      - name: Check base releases and publish changed flavors
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ./os/scripts/autorelease.sh

@@ -1,0 +1,444 @@
+{
+  "schemaVersion": "1.0.0",
+  "datasetVersion": "2026.12.1",
+  "generatedAt": "2026-12-12T00:00:00Z",
+  "verification": "Seed pass: source URLs are recorded per entry, but live quotas and capabilities were not re-checked in this build. Unknown stays unknown.",
+  "entries": [
+    {
+      "id": "nvidia-build/deepseek-r1/api",
+      "offerId": "nvidia-build:api:deepseek-r1",
+      "kind": "model",
+      "name": "DeepSeek R1",
+      "nameHe": "DeepSeek R1",
+      "provider": "NVIDIA Build",
+      "channel": "api",
+      "capabilities": {
+        "imageInput": {
+          "state": "unknown"
+        },
+        "videoInput": {
+          "state": "unknown"
+        },
+        "toolCalling": {
+          "state": "unknown"
+        },
+        "structuredOutput": {
+          "state": "unknown"
+        },
+        "computerUseAdapter": {
+          "state": "unknown"
+        }
+      },
+      "access": {
+        "classification": "account",
+        "requiresAccount": true,
+        "requiresCredits": false,
+        "byok": false,
+        "developmentOnly": false,
+        "promotion": false,
+        "note": "Development access via NVIDIA Build; production terms differ."
+      },
+      "limits": [
+        {
+          "kind": "rate",
+          "value": null,
+          "unit": "requests/min",
+          "note": "Not verified in this build."
+        }
+      ],
+      "contextWindow": null,
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "provenance": [
+        {
+          "claim": "provider catalog and product terms",
+          "sourceUrl": "https://build.nvidia.com/models",
+          "checkedDate": "2026-12-12",
+          "state": "documented"
+        }
+      ],
+      "compatibility": {
+        "state": "unknown",
+        "testedAppVersions": [],
+        "platformVersions": []
+      }
+    },
+    {
+      "id": "opencode/agents/agent",
+      "offerId": "opencode:agent:default",
+      "kind": "agent",
+      "name": "OpenCode agents",
+      "nameHe": "סוכני OpenCode",
+      "provider": "OpenCode",
+      "channel": "agent",
+      "capabilities": {
+        "imageInput": {
+          "state": "unknown"
+        },
+        "videoInput": {
+          "state": "unknown"
+        },
+        "toolCalling": {
+          "state": "documented"
+        },
+        "structuredOutput": {
+          "state": "unknown"
+        },
+        "computerUseAdapter": {
+          "state": "unknown"
+        }
+      },
+      "access": {
+        "classification": "byok",
+        "requiresAccount": true,
+        "requiresCredits": false,
+        "byok": true,
+        "developmentOnly": false,
+        "promotion": false,
+        "note": "Agent harness; the model key comes from the user."
+      },
+      "limits": [],
+      "contextWindow": null,
+      "modalities": {
+        "input": [
+          "text",
+          "file"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "provenance": [
+        {
+          "claim": "agent documentation",
+          "sourceUrl": "https://opencode.ai/docs/agents/",
+          "checkedDate": "2026-12-12",
+          "state": "documented"
+        }
+      ],
+      "compatibility": {
+        "state": "unknown",
+        "testedAppVersions": [],
+        "platformVersions": []
+      }
+    },
+    {
+      "id": "opencode/zen/api",
+      "offerId": "opencode:api:zen",
+      "kind": "model",
+      "name": "OpenCode Zen",
+      "nameHe": "OpenCode Zen",
+      "provider": "OpenCode",
+      "channel": "api",
+      "capabilities": {
+        "imageInput": {
+          "state": "unknown"
+        },
+        "videoInput": {
+          "state": "unknown"
+        },
+        "toolCalling": {
+          "state": "unknown"
+        },
+        "structuredOutput": {
+          "state": "unknown"
+        },
+        "computerUseAdapter": {
+          "state": "unknown"
+        }
+      },
+      "access": {
+        "classification": "credits",
+        "requiresAccount": true,
+        "requiresCredits": true,
+        "byok": false,
+        "developmentOnly": false,
+        "promotion": false
+      },
+      "limits": [
+        {
+          "kind": "credits",
+          "value": null,
+          "unit": "USD",
+          "note": "Per-model pricing; not verified in this build."
+        }
+      ],
+      "contextWindow": null,
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "provenance": [
+        {
+          "claim": "Zen documentation",
+          "sourceUrl": "https://opencode.ai/docs/zen/",
+          "checkedDate": "2026-12-12",
+          "state": "documented"
+        }
+      ],
+      "compatibility": {
+        "state": "unknown",
+        "testedAppVersions": [],
+        "platformVersions": []
+      }
+    },
+    {
+      "id": "openrouter/free-tier/api",
+      "offerId": "openrouter:api:free",
+      "kind": "model",
+      "name": "OpenRouter free models",
+      "nameHe": "מודלים חינמיים ב-OpenRouter",
+      "provider": "OpenRouter",
+      "channel": "api",
+      "capabilities": {
+        "imageInput": {
+          "state": "unknown"
+        },
+        "videoInput": {
+          "state": "unknown"
+        },
+        "toolCalling": {
+          "state": "unknown"
+        },
+        "structuredOutput": {
+          "state": "unknown"
+        },
+        "computerUseAdapter": {
+          "state": "unknown"
+        }
+      },
+      "access": {
+        "classification": "account",
+        "requiresAccount": true,
+        "requiresCredits": false,
+        "byok": false,
+        "developmentOnly": false,
+        "promotion": false,
+        "note": "Free variants are rate limited; availability changes."
+      },
+      "limits": [
+        {
+          "kind": "rate",
+          "value": null,
+          "unit": "requests/day",
+          "note": "See provider limits page."
+        }
+      ],
+      "contextWindow": null,
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "provenance": [
+        {
+          "claim": "model list",
+          "sourceUrl": "https://openrouter.ai/api/v1/models",
+          "checkedDate": "2026-12-12",
+          "state": "documented"
+        }
+      ],
+      "compatibility": {
+        "state": "unknown",
+        "testedAppVersions": [],
+        "platformVersions": []
+      }
+    },
+    {
+      "id": "github-copilot/ide/client",
+      "offerId": "github-copilot:ide:client",
+      "kind": "client",
+      "name": "GitHub Copilot (IDE)",
+      "nameHe": "GitHub Copilot (IDE)",
+      "provider": "GitHub Copilot",
+      "channel": "ide",
+      "capabilities": {
+        "imageInput": {
+          "state": "unknown"
+        },
+        "videoInput": {
+          "state": "unknown"
+        },
+        "toolCalling": {
+          "state": "unknown"
+        },
+        "structuredOutput": {
+          "state": "unknown"
+        },
+        "computerUseAdapter": {
+          "state": "unknown"
+        }
+      },
+      "access": {
+        "classification": "account",
+        "requiresAccount": true,
+        "requiresCredits": false,
+        "byok": false,
+        "developmentOnly": false,
+        "promotion": false,
+        "note": "Client/IDE features; distinct from API model availability."
+      },
+      "limits": [
+        {
+          "kind": "plan",
+          "value": null,
+          "unit": "plan",
+          "note": "See plan table."
+        }
+      ],
+      "contextWindow": null,
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "provenance": [
+        {
+          "claim": "plans",
+          "sourceUrl": "https://docs.github.com/en/copilot/get-started/plans",
+          "checkedDate": "2026-12-12",
+          "state": "documented"
+        }
+      ],
+      "compatibility": {
+        "state": "unknown",
+        "testedAppVersions": [],
+        "platformVersions": []
+      }
+    },
+    {
+      "id": "claude/computer-use/adapter",
+      "offerId": "claude:adapter:computer-use",
+      "kind": "adapter",
+      "name": "Claude computer use",
+      "nameHe": "שימוש במחשב (Claude)",
+      "provider": "Anthropic",
+      "channel": "adapter",
+      "capabilities": {
+        "imageInput": {
+          "state": "documented"
+        },
+        "videoInput": {
+          "state": "unknown"
+        },
+        "toolCalling": {
+          "state": "documented"
+        },
+        "structuredOutput": {
+          "state": "unknown"
+        },
+        "computerUseAdapter": {
+          "state": "documented"
+        }
+      },
+      "access": {
+        "classification": "byok",
+        "requiresAccount": true,
+        "requiresCredits": true,
+        "byok": true,
+        "developmentOnly": false,
+        "promotion": false,
+        "note": "Documented adapter; does not grant any local GUI permission."
+      },
+      "limits": [],
+      "contextWindow": null,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "provenance": [
+        {
+          "claim": "computer use tool",
+          "sourceUrl": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool",
+          "checkedDate": "2026-12-12",
+          "state": "documented"
+        }
+      ],
+      "compatibility": {
+        "state": "unknown",
+        "testedAppVersions": [],
+        "platformVersions": []
+      }
+    },
+    {
+      "id": "openai/computer-use/adapter",
+      "offerId": "openai:adapter:computer-use",
+      "kind": "adapter",
+      "name": "OpenAI computer use",
+      "nameHe": "שימוש במחשב (OpenAI)",
+      "provider": "OpenAI",
+      "channel": "adapter",
+      "capabilities": {
+        "imageInput": {
+          "state": "documented"
+        },
+        "videoInput": {
+          "state": "unknown"
+        },
+        "toolCalling": {
+          "state": "documented"
+        },
+        "structuredOutput": {
+          "state": "unknown"
+        },
+        "computerUseAdapter": {
+          "state": "documented"
+        }
+      },
+      "access": {
+        "classification": "byok",
+        "requiresAccount": true,
+        "requiresCredits": true,
+        "byok": true,
+        "developmentOnly": false,
+        "promotion": false,
+        "note": "Documented adapter; local GUI access is a separate user grant."
+      },
+      "limits": [],
+      "contextWindow": null,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "provenance": [
+        {
+          "claim": "computer use guide",
+          "sourceUrl": "https://developers.openai.com/api/docs/guides/tools-computer-use",
+          "checkedDate": "2026-12-12",
+          "state": "documented"
+        }
+      ],
+      "compatibility": {
+        "state": "unknown",
+        "testedAppVersions": [],
+        "platformVersions": []
+      }
+    }
+  ]
+}

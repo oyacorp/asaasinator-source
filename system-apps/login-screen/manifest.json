@@ -1,0 +1,15 @@
+{
+  "appId": "login-screen",
+  "appName": "Login Screen",
+  "theme": "midnight",
+  "dataSource": {
+    "type": "NONE",
+    "url": "",
+    "selectorOrRegex": ""
+  },
+  "ui": {
+    "html": "<div id='app-root'>\n  <div class='login-card'>\n    <div class='brand'>aSaaSinator</div>\n    <h1>Sign in</h1>\n    <p class='hint'>Enter your kiosk password to continue.</p>\n    <div class='row'>\n      <input id='pw' type='password' placeholder='Password' autofocus>\n      <button id='login'>Sign in</button>\n    </div>\n    <pre id='msg'></pre>\n  </div>\n</div>\n",
+    "css": "#app-root{box-sizing:border-box;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--panel,#0f172a);color:var(--text,#f8fafc);font-family:var(--font,system-ui,sans-serif)}#app-root *{box-sizing:border-box}#app-root .brand{font-size:24px;font-weight:700;letter-spacing:-0.5px;margin-bottom:8px;color:var(--accent,#38bdf8)}#app-root h1{margin:0 0 10px;font-size:32px}#app-root .hint{margin:0 0 24px;font-size:14px;color:var(--muted,#94a3b8)}#app-root .row{display:flex;gap:10px;margin-bottom:20px}#app-root input{flex:1;font:inherit;border:1px solid var(--border,#334155);border-radius:8px;padding:10px 12px;background:var(--panel-2,#1e293b);color:var(--text,#f8fafc)}#app-root button{cursor:pointer;font:inherit;border:0;border-radius:8px;padding:10px 20px;background:var(--accent,#38bdf8);color:#0f172a;font-weight:600}#app-root button:disabled{opacity:0.5;cursor:not-allowed}#app-root pre{background:var(--panel-2,#1e293b);border:1px solid var(--border,#334155);border-radius:8px;padding:12px;margin-top:12px;white-space:pre-wrap;max-height:200px;overflow:auto;font-size:12px;color:#f87171}\n",
+    "js": "function mount(ctx){var r=ctx.container.querySelector&&ctx.container.querySelector('#app-root')||ctx.container,p=r.querySelector('#pw'),b=r.querySelector('#login'),m=r.querySelector('#msg');b.disabled=false;b.addEventListener('click',function(){b.disabled=true;m.textContent='';ctx.post('sysCall',{op:'loginVerify',password:p.value}).then(function(x){if(x&&x.success){window.location.reload();}else{m.textContent=x&&x.error?'Invalid password.':'Login failed.';b.disabled=false;}});});p.addEventListener('keydown',function(e){if(e.key==='Enter')b.click();});}\n"
+  }
+}

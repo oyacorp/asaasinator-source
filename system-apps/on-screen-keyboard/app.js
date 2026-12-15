@@ -1,0 +1,1 @@
+function mount(ctx){var r=ctx.container.querySelector&&ctx.container.querySelector('#app-root')||ctx.container,m=r.querySelector('#msg');r.querySelectorAll('button[data-k]').forEach(function(b){b.addEventListener('click',function(){ctx.post('sysCall',{op:'typeText',text:b.dataset.k}).then(function(x){m.textContent=x&&x.success===false?x.error:'Sent';});});});}

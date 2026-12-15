@@ -1,0 +1,7 @@
+{
+  "name": "login-screen",
+  "version": "1.0.0",
+  "description": "Kiosk login screen",
+  "main": "app.js",
+  "type": "asaasinator-app"
+}
