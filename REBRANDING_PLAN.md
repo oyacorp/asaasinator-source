@@ -1,1 +1,0 @@
-Rebranding plan placeholder
