@@ -4,6 +4,11 @@ A modular **AI-OS** desktop shell built with **C# / .NET 8 + Photino.NET**. The 
 
 ---
 
+## Related repositories
+
+- [Desktop app downloads](https://gitlab.com/th3.sniff/asaasinator-release): Desktop app downloads and installers.
+- [AI/OS image](https://gitlab.com/th3.sniff/asaasinator-os): Bootable Debian AI/OS image and torrent.
+
 ## Standalone Distribution
 
 Standalone **software** download from the `asaasinator-release` GitLab project. **Not an operating system image;** it is a single-file desktop app for Windows and Linux. **Not self-contained** — requires the system WebView/WebKit runtime.
