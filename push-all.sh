@@ -20,7 +20,7 @@ resolve_git(){
 GIT="$(resolve_git)"
 
 SRC_URL="$GLAB_HOST/$GITLAB_USER/asaasinator-source.git"
-DIST_URL="$GLAB_HOST/$GITLAB_USER/asaasinator-dist.git"
+DIST_URL="$GLAB_HOST/$GITLAB_USER/asaasinator-release.git"
 OS_URL="$GLAB_HOST/$GITLAB_USER/asaasinator-os.git"
 
 need "$GIT"; need dotnet
@@ -51,7 +51,7 @@ rm -f "$TMP/source.zip"
   "$GIT" add -A; "$GIT" commit -q -m "Update clean source import" 2>/dev/null || true
   "$GIT" push -u origin main )
 
-log "rebuild binaries + stage dist -> asaasinator-dist"
+log "rebuild binaries + stage dist -> asaasinator-release"
 DIST="$REPO_ROOT/dist"; mkdir -p "$DIST"
 bash "$REPO_ROOT/build-single.sh" linux-x64
 if command -v cmd.exe >/dev/null 2>&1; then
@@ -73,8 +73,9 @@ cp "$REPO_ROOT/scripts/dist-install.sh" "$DIST_TMP/install.sh"
 cp "$REPO_ROOT/scripts/dist-uninstall.sh" "$DIST_TMP/uninstall.sh"
 cp "$REPO_ROOT/scripts/native-probe.sh" "$DIST_TMP/native-probe.sh"
 cp "$REPO_ROOT/scripts/install.bat" "$DIST_TMP/install.bat"
+cp "$REPO_ROOT/install-mac.sh" "$DIST_TMP/install-mac.sh"
 cp "$REPO_ROOT/scripts/uninstall.bat" "$DIST_TMP/uninstall.bat"
-chmod +x "$DIST_TMP/run.sh" "$DIST_TMP/install.sh" "$DIST_TMP/uninstall.sh" "$DIST_TMP/native-probe.sh" 2>/dev/null || true
+chmod +x "$DIST_TMP/run.sh" "$DIST_TMP/install.sh" "$DIST_TMP/install-mac.sh" "$DIST_TMP/uninstall.sh" "$DIST_TMP/native-probe.sh" 2>/dev/null || true
 cp "$REPO_ROOT/README.md" "$DIST_TMP/README.md" 2>/dev/null || true
 cp "$REPO_ROOT/assets/asaasinator-192.png" "$DIST_TMP/assets/asaasinator-192.png" 2>/dev/null || true
 cp "$REPO_ROOT/assets/asaasinator-192.png" "$DIST_TMP/asaasinator-192.png" 2>/dev/null || true
@@ -90,10 +91,10 @@ while IFS= read -r app; do
 done < "$REPO_ROOT/system-apps/roster.txt"
 STAGED_APPS=$(find "$DIST_TMP/system-apps" -maxdepth 1 -name '*.asaapp' | wc -l)
 if [ "$STAGED_APPS" -ne "$EXPECTED_APPS" ]; then
-  echo "[ERROR] staged $STAGED_APPS of $EXPECTED_APPS system apps for asaasinator-dist" >&2
+  echo "[ERROR] staged $STAGED_APPS of $EXPECTED_APPS system apps for asaasinator-release" >&2
   exit 1
 fi
-log "staged $STAGED_APPS system apps + native-probe.sh for asaasinator-dist"
+log "staged $STAGED_APPS system apps + native-probe.sh for asaasinator-release"
 ( cd "$DIST_TMP"
   "$GIT" init -q; "$GIT" add -A; "$GIT" commit -q -m "Update software distribution artifacts"; "$GIT" branch -M main
   "$GIT" remote add origin "$DIST_URL" 2>/dev/null || true

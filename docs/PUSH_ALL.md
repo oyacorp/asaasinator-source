@@ -19,7 +19,7 @@ On Windows run from **Git Bash** (`"C:\Program Files\Git\bin\bash.exe" -lc "cd /
 
 1. `git add -A`, commit pending work, `git push gitlab main` for **aSaasinator**.
 2. `git archive HEAD` → strip generated artifacts (`bin/`, `obj/`, `dist/`, `dist-os/`, `*.iso`, `*.zip`, `*.exe`, `*.dll`, `*.pdb`, `node_modules/`, `PoC_Level2/build|venv|tools`, `os/build`, `.opencode`, `.git`) → push `th3.sniff/asaasinator-source` `main`. **Clean source, no generated artifacts.**
-3. `build-single.sh linux-x64` + `build-single.bat win-x64`; stage `asaasinator`, `asaasinator.exe`, `ship.json`, `run.sh`/`run.bat`, `install.sh`/`install.bat`, `uninstall.sh`/`uninstall.bat`, `README.md`, `assets/asaasinator-192.png` → push `th3.sniff/asaasinator-dist` `main`. **Software artifacts.**
+3. `build-single.sh linux-x64` + `build-single.bat win-x64`; stage `asaasinator`, `asaasinator.exe`, `ship.json`, `run.sh`/`run.bat`, `install.sh`/`install.bat`, `install-mac.sh`, `uninstall.sh`/`uninstall.bat`, `native-probe.sh`, system apps, `README.md`, `assets/asaasinator-192.png` → push `th3.sniff/asaasinator-release` `main`. **Software artifacts.**
 4. (unless `--skip-iso`) `wsl.exe -d Debian -- ./os/build.sh debian` → `dist-os/asaasinator-aios-1.0.0-amd64.iso`; push (Git LFS `*.iso`) + run scripts → `th3.sniff/asaasinator-os` `main`. **OS image.**
 
 ## Requirements

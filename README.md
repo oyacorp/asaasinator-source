@@ -6,7 +6,7 @@ A modular **AI-OS** desktop shell built with **C# / .NET 8 + Photino.NET**. The 
 
 ## Standalone Distribution
 
-Standalone **software** download from the `asaasinator-dist` GitLab project. **Not an operating system image;** it is a single-file desktop app for Windows and Linux. **Not self-contained** — requires the system WebView/WebKit runtime.
+Standalone **software** download from the `asaasinator-release` GitLab project. **Not an operating system image;** it is a single-file desktop app for Windows and Linux. **Not self-contained** — requires the system WebView/WebKit runtime.
 
 ### Per-Platform Requirements
 
@@ -62,10 +62,10 @@ GITLAB_USER=th3.sniff ./push-all.sh
 It will:
 1. commit pending changes + push `asaasinator` to `gitlab/main`;
 2. re-export clean source (no generated artifacts) → `asaasinator-source`;
-3. rebuild single-file binaries + stage `ship.json`, `run.sh`/`run.bat`, `install.sh`/`install.bat`, `uninstall.sh`/`uninstall.bat`, README, icon → `asaasinator-dist`;
+3. rebuild single-file binaries + stage `ship.json`, `run.sh`/`run.bat`, `install.sh`/`install.bat`, `install-mac.sh`, `uninstall.sh`/`uninstall.bat`, `native-probe.sh`, system apps, README, icon → `asaasinator-release`;
 4. rebuild `dist-os/asaasinator-aios-1.0.0-amd64.iso` (WSL2+Docker) + push (Git LFS) → `asaasinator-os`.
 
-Repos: `th3.sniff/asaasinator`, `th3.sniff/asaasinator-source`, `th3.sniff/asaasinator-dist`, `th3.sniff/asaasinator-os`. Uses `git`, `dotnet`, `unzip`, `wsl.exe`/Docker for ISO. On Windows run from Git Bash. **Repo visibility unchanged.** See **docs/PUSH_ALL.md**. (GitHub `origin` is suspended; this targets `gitlab`.)
+Repos: `th3.sniff/asaasinator`, `th3.sniff/asaasinator-source`, `th3.sniff/asaasinator-release`, `th3.sniff/asaasinator-os`. Uses `git`, `dotnet`, `unzip`, `wsl.exe`/Docker for ISO. On Windows run from Git Bash. **Repo visibility unchanged.** See **docs/PUSH_ALL.md**. (GitHub `origin` is suspended; this targets `gitlab`.)
 
 ---
 
