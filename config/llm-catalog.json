@@ -1,0 +1,149 @@
+[
+  {
+    "id": "gemini-2-5-flash", "label": "Google Gemini 2.5 Flash", "provider": "google", "tier": "free",
+    "protocol": "gemini-generate", "baseUrl": "https://generativelanguage.googleapis.com/v1beta",
+    "model": "gemini-2.5-flash", "keyRequired": true, "contextK": 1000,
+    "supportsResponseFormat": true, "supportsStreaming": false,
+    "note": "Generous free tier; JSON responseMimeType supported."
+  },
+  {
+    "id": "gemini-2-0-flash", "label": "Google Gemini 2.0 Flash", "provider": "google", "tier": "free",
+    "protocol": "gemini-generate", "baseUrl": "https://generativelanguage.googleapis.com/v1beta",
+    "model": "gemini-2.0-flash", "keyRequired": true, "contextK": 1000,
+    "supportsResponseFormat": true, "supportsStreaming": false,
+    "note": "Fast free-tier workhorse."
+  },
+  {
+    "id": "groq-llama-33", "label": "Groq · Llama 3.3 70B", "provider": "groq", "tier": "free",
+    "protocol": "openai-chat", "baseUrl": "https://api.groq.com/openai/v1",
+    "model": "llama-3.3-70b-versatile", "keyRequired": true, "contextK": 128,
+    "supportsResponseFormat": true, "supportsStreaming": true,
+    "note": "Very fast inference; free rate limits apply."
+  },
+  {
+    "id": "groq-llama-4-scout", "label": "Groq · Llama 4 Scout", "provider": "groq", "tier": "free",
+    "protocol": "openai-chat", "baseUrl": "https://api.groq.com/openai/v1",
+    "model": "meta-llama/llama-4-scout-17b-16e-instruct", "keyRequired": true, "contextK": 128,
+    "supportsResponseFormat": true, "supportsStreaming": true,
+    "note": "Multimodal model on Groq's free tier."
+  },
+  {
+    "id": "mistral-small-free", "label": "Mistral Small", "provider": "mistral", "tier": "free",
+    "protocol": "openai-chat", "baseUrl": "https://api.mistral.ai/v1",
+    "model": "mistral-small-latest", "keyRequired": true, "contextK": 32,
+    "supportsResponseFormat": true, "supportsStreaming": true,
+    "note": "Free experimental tier with rate limits."
+  },
+  {
+    "id": "cerebras-llama-33", "label": "Cerebras · Llama 3.3 70B", "provider": "cerebras", "tier": "free",
+    "protocol": "openai-chat", "baseUrl": "https://api.cerebras.ai/v1",
+    "model": "llama-3.3-70b", "keyRequired": true, "contextK": 128,
+    "supportsResponseFormat": false, "supportsStreaming": true,
+    "note": "Wafer-scale inference; no response_format, rely on the system prompt."
+  },
+  {
+    "id": "openrouter-deepseek-free", "label": "OpenRouter · DeepSeek R1 (free)", "provider": "openrouter", "tier": "free",
+    "protocol": "openai-chat", "baseUrl": "https://openrouter.ai/api/v1",
+    "model": "deepseek/deepseek-r1:free", "keyRequired": true, "contextK": 64,
+    "supportsResponseFormat": false, "supportsStreaming": true,
+    "note": "Free model slot; OpenRouter free models can rotate — check the dashboard."
+  },
+  {
+    "id": "github-models-phi4", "label": "GitHub Models · Phi-4", "provider": "github", "tier": "free",
+    "protocol": "openai-chat", "baseUrl": "https://models.inference.ai.azure.com",
+    "model": "Phi-4", "keyRequired": true, "contextK": 16,
+    "supportsResponseFormat": true, "supportsStreaming": true,
+    "note": "Free with a GitHub PAT carrying models:read scope."
+  },
+  {
+    "id": "cloudflare-llama-33", "label": "Cloudflare Workers AI · Llama 3.3", "provider": "cloudflare", "tier": "free",
+    "protocol": "openai-chat", "baseUrl": "https://api.cloudflare.com/client/v4/accounts/ACCOUNT_ID/ai/v1",
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "keyRequired": true, "contextK": 64,
+    "supportsResponseFormat": false, "supportsStreaming": true,
+    "note": "Replace ACCOUNT_ID in the base URL; free daily allocation."
+  },
+  {
+    "id": "huggingface-qwen3", "label": "Hugging Face Router · Qwen3 32B", "provider": "huggingface", "tier": "free",
+    "protocol": "openai-chat", "baseUrl": "https://router.huggingface.co/v1",
+    "model": "Qwen/Qwen3-32B", "keyRequired": true, "contextK": 32,
+    "supportsResponseFormat": false, "supportsStreaming": true,
+    "note": "Provider availability varies; free inference endpoints are rate limited."
+  },
+  {
+    "id": "openai-gpt-4o", "label": "OpenAI GPT-4o", "provider": "openai", "tier": "paid",
+    "protocol": "openai-chat", "baseUrl": "https://api.openai.com/v1",
+    "model": "gpt-4o", "keyRequired": true, "contextK": 128,
+    "supportsResponseFormat": true, "supportsStreaming": true,
+    "note": "Original reference provider."
+  },
+  {
+    "id": "openai-gpt-4-1", "label": "OpenAI GPT-4.1", "provider": "openai", "tier": "paid",
+    "protocol": "openai-chat", "baseUrl": "https://api.openai.com/v1",
+    "model": "gpt-4.1", "keyRequired": true, "contextK": 1000,
+    "supportsResponseFormat": true, "supportsStreaming": true,
+    "note": "Large context, strong instruction following."
+  },
+  {
+    "id": "anthropic-claude-sonnet-4", "label": "Anthropic Claude Sonnet 4", "provider": "anthropic", "tier": "paid",
+    "protocol": "anthropic-messages", "baseUrl": "https://api.anthropic.com/v1",
+    "model": "claude-sonnet-4-20250514", "keyRequired": true, "contextK": 200,
+    "supportsResponseFormat": false, "supportsStreaming": false,
+    "note": "Streaming is not implemented for the Anthropic adapter; use the model override field if Anthropic has rotated the alias."
+  },
+  {
+    "id": "google-gemini-2-5-pro", "label": "Google Gemini 2.5 Pro", "provider": "google", "tier": "paid",
+    "protocol": "gemini-generate", "baseUrl": "https://generativelanguage.googleapis.com/v1beta",
+    "model": "gemini-2.5-pro", "keyRequired": true, "contextK": 1000,
+    "supportsResponseFormat": true, "supportsStreaming": false,
+    "note": "Deep reasoning; paid tier."
+  },
+  {
+    "id": "xai-grok-4", "label": "xAI Grok 4", "provider": "xai", "tier": "paid",
+    "protocol": "openai-chat", "baseUrl": "https://api.x.ai/v1",
+    "model": "grok-4", "keyRequired": true, "contextK": 256,
+    "supportsResponseFormat": true, "supportsStreaming": true,
+    "note": "OpenAI-compatible endpoint."
+  },
+  {
+    "id": "opencode-local", "label": "OpenCode (local serve)", "provider": "opencode", "tier": "extra",
+    "protocol": "openai-chat", "baseUrl": "http://127.0.0.1:4096/v1",
+    "model": "opencode", "keyRequired": false, "contextK": 128,
+    "supportsResponseFormat": false, "supportsStreaming": true,
+    "note": "Runs against a local OpenCode serve endpoint. Change base URL/model to match your instance; builds manifests, not chat."
+  },
+  {
+    "id": "openrouter-qwen-free", "label": "OpenRouter · Qwen3 235B (free)", "provider": "openrouter", "tier": "extra",
+    "protocol": "openai-chat", "baseUrl": "https://openrouter.ai/api/v1",
+    "model": "qwen/qwen3-235b-a22b:free", "keyRequired": true, "contextK": 128,
+    "supportsResponseFormat": false, "supportsStreaming": true,
+    "note": "Additional OpenRouter free slot for app generation, not just chat."
+  },
+  {
+    "id": "nvidia-llama-33", "label": "NVIDIA NIM · Llama 3.3 70B", "provider": "nvidia", "tier": "extra",
+    "protocol": "openai-chat", "baseUrl": "https://integrate.api.nvidia.com/v1",
+    "model": "meta/llama-3.3-70b-instruct", "keyRequired": true, "contextK": 128,
+    "supportsResponseFormat": false, "supportsStreaming": true,
+    "note": "NVIDIA NIM OpenAI-compatible endpoint; free credits on signup."
+  },
+  {
+    "id": "test-random", "label": "🧪 Test / random builder", "provider": "local", "tier": "test",
+    "protocol": "local-random", "baseUrl": "", "model": "random-test",
+    "keyRequired": false, "contextK": 0,
+    "supportsResponseFormat": false, "supportsStreaming": false,
+    "note": "No key, no network: generates a random seeded micro-app so you can test the full build pipeline."
+  },
+  {
+    "id": "ollama-local", "label": "Ollama (local machine)", "provider": "ollama", "tier": "local",
+    "protocol": "ollama-generate", "baseUrl": "http://localhost:11434", "model": "llama3.2",
+    "keyRequired": false, "contextK": 8,
+    "supportsResponseFormat": true, "supportsStreaming": false,
+    "note": "Uses an Ollama daemon you installed yourself. Models are stored locally (often 1-10 GB each). Models download only when you explicitly start it, and the provider is never switched behind your back. Set OLLAMA_HOST to change the endpoint."
+  },
+  {
+    "id": "ollama-fixture", "label": "Ollama fixture (offline demo)", "provider": "ollama", "tier": "test",
+    "protocol": "ollama-fixture", "baseUrl": "", "model": "ollama-fixture",
+    "keyRequired": false, "contextK": 0,
+    "supportsResponseFormat": false, "supportsStreaming": false,
+    "note": "No daemon required. Produces the deterministic Hello World manifest for the local-generation demo."
+  }
+]

@@ -1,0 +1,3 @@
+function mount(ctx){var r=ctx.container.querySelector&&ctx.container.querySelector('#app-root')||ctx.container,p=r.querySelector('#p'),m=r.querySelector('#msg');
+function send(op){ctx.post('sysCall',{op:op,path:p.value.trim()}).then(function(x){if(!x||x.success===false){m.textContent=(x&&x.error)||'Failed';return;}if(op==='mediaStop'){m.innerHTML='Stopped';return;}var d=x.data||{},tag=String(d.mime||'').indexOf('audio')===0?'audio':'video';m.innerHTML='<'+tag+' controls autoplay style="max-width:100%" src="'+String(d.dataUri||'').replace(/"/g,'&quot;')+'"></'+tag+'>';});}
+r.querySelector('#play').addEventListener('click',function(){send('mediaPlay');});r.querySelector('#stop').addEventListener('click',function(){send('mediaStop');});}

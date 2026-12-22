@@ -1,0 +1,23 @@
+{
+  "format": "asaasinator-app",
+  "version": 1,
+  "exportedAt": "2026-12-16T00:00:00.0000000Z",
+  "name": "sandbox-probe",
+  "tier": "free",
+  "privilege": 1,
+  "system": false,
+  "description": "Sandbox probe (test fixture): measures and marks sources from inside the bwrap worker.",
+  "permissions": [],
+  "manifest": {
+    "appId": "sandbox-probe",
+    "appName": "Sandbox Probe",
+    "theme": "midnight",
+    "dataSource": { "type": "NONE", "url": "", "selectorOrRegex": "" },
+    "privilege": { "tier": "sandboxed", "allowlist": ["display"] },
+    "ui": {
+      "html": "<div id='app-root'><h1>Sandbox Probe</h1><p>Runs in its own sandboxed window. Records go outward only.</p><button id='measure'>Measure</button> <button id='mark'>Mark</button><pre id='out'>Nothing sent yet.</pre></div>",
+      "css": "#app-root{padding:20px;font-family:system-ui,sans-serif}#out{margin-top:12px;white-space:pre-wrap}",
+      "js": "function mount(ctx){var out=ctx.container.querySelector('#out');function send(label,rec){ctx.post('mineRecord',rec).then(function(){out.textContent=label+' sent';}).catch(function(e){out.textContent=label+' blocked: '+e;});}ctx.container.querySelector('#measure').addEventListener('click',function(){send('measure',{offerId:'sandbox-probe',label:'Sandbox Probe',origin:'measured'});});ctx.container.querySelector('#mark').addEventListener('click',function(){send('mark',{offerId:'sandbox-probe-marked',label:'Sandbox Probe (marked)',origin:'marked'});});setTimeout(function(){send('measure',{offerId:'sandbox-probe',label:'Sandbox Probe',origin:'measured'});send('mark',{offerId:'sandbox-probe-marked',label:'Sandbox Probe (marked)',origin:'marked'});try{window.external.sendMessage('{\"v\":1,\"kind\":\"mine\",\"offerId\":\"BAD ID\",\"label\":\"x\",\"privilege\":\"root\"}');}catch(e){}try{window.external.sendMessage('not json at all');}catch(e){}setTimeout(function(){try{window.external.sendMessage('__close__');}catch(e){}},500);},1200);}"
+    }
+  }
+}

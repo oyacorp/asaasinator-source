@@ -1,0 +1,20 @@
+# Base system apps. Every product ships and registers these automatically.
+# One app folder name per line; the package is <name>/<name>.asaapp.
+file-manager
+terminal
+task-manager
+browser
+image-viewer
+media-player
+pdf-viewer
+system-settings
+screenshot
+app-manager
+disk-backup
+lock-screen
+archive
+clipboard
+on-screen-keyboard
+login-screen
+game-plan
+expense-tracker

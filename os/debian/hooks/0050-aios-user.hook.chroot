@@ -1,0 +1,17 @@
+#!/bin/sh
+# aSaaSinator AI/OS live session account.
+#
+# The Try session runs as this unprivileged account. It has NO password:
+# nothing logs in as it - the kiosk service starts the session and drops
+# privileges to it. The installed account is created by the Debian installer
+# from the user's own choices and must never come from this image: a regular
+# account here makes user-setup treat the target as already provisioned and
+# skip the account, which is how the chosen password used to get lost.
+set -eu
+if ! id live >/dev/null 2>&1; then
+  useradd --system --create-home --home-dir /home/live --shell /bin/bash live
+fi
+# Older images shipped a regular account with a default password: remove it.
+if id sicarii >/dev/null 2>&1; then
+  userdel -r sicarii >/dev/null 2>&1 || true
+fi

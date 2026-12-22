@@ -1,0 +1,160 @@
+#!/bin/sh
+# AI/OS kiosk session: X + Openbox, boot animation, login screen, then the Hit List app.
+set -eu
+# Make guest-side failures visible: every message from this session and the app
+# lands in /var/log/kiosk.log instead of /dev/null.
+exec > /var/log/kiosk.log 2>&1
+echo "AIOS: kiosk session starting $(date -u +%FT%TZ)"
+export WLR_LOG=debug
+
+if [ -r /etc/aios/flavor.env ]; then
+  . /etc/aios/flavor.env
+fi
+export DISPLAY=:0
+export ASAASINATOR_LAUNCH="${DEFAULT_LAUNCH:-shell}"
+
+# The desktop shell never runs as root. The installer records the account the
+# user created (see the preseed late command); the Try session uses the
+# unprivileged live account from the image.
+KIOSK_USER=live
+if [ -r /etc/aios/kiosk-user ]; then
+  KIOSK_USER="$(cat /etc/aios/kiosk-user)"
+fi
+id "$KIOSK_USER" >/dev/null 2>&1 || KIOSK_USER=live
+KIOSK_UID="$(id -u "$KIOSK_USER")"
+KIOSK_GID="$(id -g "$KIOSK_USER")"
+KIOSK_HOME="$(getent passwd "$KIOSK_USER" | cut -d: -f6)"
+[ -n "${KIOSK_HOME:-}" ] || KIOSK_HOME="/home/$KIOSK_USER"
+
+# Run graphical programs as the unprivileged account. No sudo is involved:
+# the session service runs as root and only drops privileges for the GUI.
+if [ "$(id -u)" -eq 0 ]; then
+  run_as_kiosk () {
+    runuser -u "$KIOSK_USER" -- env HOME="$KIOSK_HOME" DISPLAY=:0 \
+      XAUTHORITY="$XAUTH" XDG_RUNTIME_DIR="/run/user/$KIOSK_UID" "$@"
+  }
+else
+  run_as_kiosk () { "$@"; }
+fi
+
+# Per-user runtime directory.
+install -d -o "$KIOSK_USER" -g "$KIOSK_GID" -m 0700 "/run/user/$KIOSK_UID"
+# The shell keeps its plugin directory next to the executable; the desktop
+# account must own it or the shell aborts at startup when it is not root.
+install -d -o "$KIOSK_USER" -g "$KIOSK_GID" -m 0755 /usr/local/bin/plugins 2>/dev/null || true
+export XDG_RUNTIME_DIR="/run/user/$KIOSK_UID"
+export WLR_RENDERER=pixman
+export WLR_RENDERER_ALLOW_SOFTWARE=1
+# Low-resource WebKit: avoid compositor/DMABUF paths on software-rendered VMs.
+export WEBKIT_DISABLE_COMPOSITING_MODE=1
+export WEBKIT_DISABLE_DMABUF_RENDERER=1
+
+# Shared X cookie: X runs on the VM console as root, the clients run as the
+# unprivileged account.
+XAUTH=/run/aios-xauth
+rm -f "$XAUTH"
+COOKIE="$(mcookie 2>/dev/null || od -An -tx1 -N16 /dev/urandom | tr -d ' \n')"
+xauth -f "$XAUTH" add :0 . "$COOKIE" 2>/dev/null || true
+chmod 644 "$XAUTH"
+export XAUTHORITY="$XAUTH"
+
+# Minimal display stack: prefer a real X server on the VM console so the GUI
+# is visible in QEMU/VirtualBox; fall back to Xvfb for headless builds.
+if command -v Xorg >/dev/null 2>&1 && [ -e /dev/tty0 ] && [ -w /dev/tty0 ]; then
+  echo "AIOS: starting Xorg on vt1" > /dev/console 2>/dev/null || true
+  Xorg :0 vt1 -nolisten tcp -auth "$XAUTH" &
+  display_pid=$!
+else
+  echo "AIOS: starting Xvfb (no console VT)" > /dev/console 2>/dev/null || true
+  Xvfb :0 -screen 0 1920x1080x24 -nolisten tcp -auth "$XAUTH" &
+  display_pid=$!
+fi
+for i in 1 2 3 4 5 6 7 8 9 10; do
+  [ -S /tmp/.X11-unix/X0 ] && break
+  sleep 1
+done
+if [ -S /tmp/.X11-unix/X0 ]; then
+  echo "AIOS: X display ready" > /dev/console 2>/dev/null || true
+else
+  echo "AIOS: X display FAILED" > /dev/console 2>/dev/null || true
+fi
+# O6: start the WM only after the X server is actually accepting clients.
+run_as_kiosk openbox &
+wm_pid=$!
+sleep 1
+
+# Root-window wallpaper. The app window will cover this fullscreen, but this
+# keeps the background correct if the shell ever exits and the fallback shell
+# appears on tty1.
+WALLPAPER="${WALLPAPER:-/usr/share/backgrounds/aios-wallpaper.jpg}"
+if command -v feh >/dev/null 2>&1; then
+  run_as_kiosk feh --bg-scale "$WALLPAPER" >/dev/null 2>&1 ||
+    run_as_kiosk feh --bg-scale /usr/share/backgrounds/aios-wallpaper-fallback.svg >/dev/null 2>&1 || true
+fi
+
+# Short branded animation while the shell loads (silent if feh/frames are absent).
+if [ -x /usr/local/bin/aios-boot-anim ]; then
+  run_as_kiosk sh /usr/local/bin/aios-boot-anim >/dev/null 2>&1 &
+fi
+
+# Login screen (shell-style .asaapp, no native GUI toolkits).
+# Launch the shell in login-only mode. It loads the login-screen app,
+# waits for a successful loginVerify sysCall, then exits with code 0.
+# On failure it stays running showing the error; we restart it.
+echo "AIOS: starting login screen" > /dev/console 2>/dev/null || true
+while :; do
+  run_as_kiosk /usr/local/bin/asaasinator --login &
+  login_pid=$!
+  sleep 3
+  if ! kill -0 "$login_pid" 2>/dev/null; then
+    echo "AIOS: login screen exited during startup" > /dev/console 2>/dev/null || true
+    sleep 2
+    continue
+  fi
+  wait "$login_pid"
+  login_rc=$?
+  if [ "$login_rc" -eq 0 ]; then
+    echo "AIOS: login successful" > /dev/console 2>/dev/null || true
+    break
+  fi
+  echo "AIOS: login failed (rc=$login_rc), restarting login screen" > /dev/console 2>/dev/null || true
+  sleep 2
+done
+
+# Main shell (Hit List or dev workbench).
+ready=0
+while :; do
+  echo "AIOS: launching shell" > /dev/console 2>/dev/null || true
+  run_as_kiosk /usr/local/bin/asaasinator &
+  app_pid=$!
+  echo "AIOS: shell pid=$app_pid" > /dev/console 2>/dev/null || true
+  sleep 4
+  if ! kill -0 "$app_pid" 2>/dev/null; then
+    echo "AIOS_HIT_LIST_FAILED: shell exited during startup" > /dev/console 2>/dev/null || true
+    sleep 2
+    continue
+  fi
+
+  if command -v wmctrl >/dev/null 2>&1; then
+    i=0
+    while [ "$i" -lt 30 ]; do
+      if wmctrl -l 2>/dev/null | grep -q 'aSaaSinator'; then
+        wmctrl -r aSaaSinator -b remove,maximized_vert,maximized_horz >/dev/null 2>&1 || true
+        wmctrl -r aSaaSinator -b add,fullscreen >/dev/null 2>&1 || true
+        break
+      fi
+      i=$((i + 1))
+      sleep 1
+    done
+  fi
+
+  if [ "$ready" -eq 0 ]; then
+    echo AIOS_HIT_LIST_READY > /dev/console 2>/dev/null || echo AIOS_HIT_LIST_READY
+    ready=1
+  fi
+
+  wait "$app_pid" || true
+  echo "AIOS: shell exited; restarting in 2s" > /dev/console 2>/dev/null || true
+  sleep 2
+done
+kill "$wm_pid" "$display_pid" 2>/dev/null || true

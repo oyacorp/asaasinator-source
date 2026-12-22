@@ -1,0 +1,33 @@
+#!/bin/sh
+# aSaaSinator AI/OS identity setup - best effort, never fails the boot.
+# The live root may be read-only at sysinit time and optional tools (hostnamectl,
+# usermod) may be absent, so nothing here is fatal.
+set -u
+
+if [ -w /etc/hostname ]; then
+  echo aSaaSinator > /etc/hostname 2>/dev/null || true
+fi
+if command -v hostnamectl >/dev/null 2>&1; then
+  hostnamectl set-hostname aSaaSinator 2>/dev/null || true
+fi
+if command -v hostname >/dev/null 2>&1; then
+  hostname aSaaSinator 2>/dev/null || true
+fi
+
+if [ -w /etc/hosts ] && ! grep -q 'aSaaSinator' /etc/hosts 2>/dev/null; then
+  echo '127.0.1.1 aSaaSinator' >> /etc/hosts 2>/dev/null || true
+fi
+
+# Give the desktop account a readable comment. The account name comes from the
+# installer (kiosk-user) or is the live session account.
+if command -v usermod >/dev/null 2>&1; then
+  _user=live
+  if [ -r /etc/aios/kiosk-user ]; then
+    _user="$(cat /etc/aios/kiosk-user)"
+  fi
+  if id "$_user" >/dev/null 2>&1; then
+    usermod -c 'aSaaSinator AI/OS Kiosk' "$_user" 2>/dev/null || true
+  fi
+fi
+
+exit 0

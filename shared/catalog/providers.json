@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "providers": [
+    {
+      "id": "openrouter",
+      "label": "OpenRouter",
+      "protocol": "openai-chat",
+      "baseUrl": "https://openrouter.ai/api/v1",
+      "defaultModel": "openai/gpt-4o-mini",
+      "supportsResponseFormat": true,
+      "oauth": "openrouter-pkce"
+    },
+    {
+      "id": "openai-compatible",
+      "label": "OpenAI-compatible endpoint",
+      "protocol": "openai-chat",
+      "baseUrl": "https://api.openai.com/v1",
+      "defaultModel": "gpt-4o-mini",
+      "supportsResponseFormat": true,
+      "baseUrlEditable": true
+    },
+    {
+      "id": "gemini",
+      "label": "Google Gemini",
+      "protocol": "gemini-generate",
+      "baseUrl": "https://generativelanguage.googleapis.com/v1beta",
+      "defaultModel": "gemini-2.0-flash"
+    },
+    {
+      "id": "anthropic",
+      "label": "Anthropic",
+      "protocol": "anthropic-messages",
+      "baseUrl": "https://api.anthropic.com/v1",
+      "defaultModel": "claude-3-5-haiku-latest"
+    },
+    {
+      "id": "ollama",
+      "label": "Ollama (local, opt-in)",
+      "protocol": "openai-chat",
+      "baseUrl": "http://127.0.0.1:11434/v1",
+      "defaultModel": "llama3.2:3b",
+      "keyRequired": false,
+      "optIn": true,
+      "baseUrlEditable": true
+    },
+    {
+      "id": "pollinations",
+      "label": "Pollinations (no key)",
+      "protocol": "openai-chat",
+      "baseUrl": "https://text.pollinations.ai",
+      "defaultModel": "openai-fast",
+      "keyRequired": false,
+      "note": "Anonymous tier: POST {baseUrl}/openai with an explicit model id (the plain GET default is broken). Pollinations is moving toward paid tiers, so the anonymous model list is volatile; the picker refreshes it from /models at runtime."
+    },
+    {
+      "id": "kilo",
+      "label": "Kilo gateway (no key)",
+      "protocol": "openai-chat",
+      "baseUrl": "https://api.kilo.ai/api/gateway",
+      "defaultModel": "kilo-auto/free",
+      "keyRequired": false,
+      "note": "No key, no account; 200 requests/hour per IP. Free models carry 'free' in the model id. Caveat: Kilo warns the free pool may route to providers that log prompts, and the NVIDIA free endpoints say trial use only, do not submit personal or confidential data."
+    },
+    {
+      "id": "llm7",
+      "label": "LLM7 (no key)",
+      "protocol": "openai-chat",
+      "baseUrl": "https://api.llm7.io/v1",
+      "defaultModel": "turbo",
+      "keyRequired": false,
+      "note": "Only the turbo-class models answer without a key; the rest of /models is priced for keyed use. This free access is undocumented and can end without notice."
+    },
+    {
+      "id": "ovh",
+      "label": "OVHcloud AI Endpoints (no key)",
+      "protocol": "openai-chat",
+      "baseUrl": "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1",
+      "defaultModel": "gpt-oss-20b",
+      "keyRequired": false,
+      "note": "Anonymous tier: 2 requests/minute per IP per model, EU-hosted. Non-chat models listed by /models (TTS, translation, embeddings, image) are filtered out."
+    }
+  ]
+}

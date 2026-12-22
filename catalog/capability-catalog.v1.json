@@ -1,0 +1,812 @@
+{
+  "schemaVersion": "1.0.0",
+  "datasetVersion": "2026.12.2",
+  "generatedAt": "2026-12-15T00:00:00Z",
+  "verification": "Mapped from the reviewed website catalog (https://asaasinator.pages.dev/catalog, checked 2026-12-11). Capability states are documented-only; nothing was tested live in this build.",
+  "entries": [
+    {
+      "id": "opencode/opencode-agent",
+      "offerId": "opencode:agent:opencode-agent",
+      "kind": "agent",
+      "name": "OpenCode",
+      "provider": "OpenCode",
+      "channel": "agent",
+      "capabilities": {
+        "imageInput": {
+          "state": "unknown"
+        },
+        "videoInput": {
+          "state": "unknown"
+        },
+        "toolCalling": {
+          "state": "documented"
+        },
+        "structuredOutput": {
+          "state": "unknown"
+        },
+        "computerUseAdapter": {
+          "state": "unknown"
+        }
+      },
+      "access": {
+        "classification": "byok",
+        "requiresAccount": true,
+        "requiresCredits": false,
+        "byok": true,
+        "developmentOnly": false,
+        "promotion": false,
+        "note": "Tool separate, model separate"
+      },
+      "limits": [],
+      "contextWindow": null,
+      "modalities": {
+        "input": [],
+        "output": []
+      },
+      "provenance": [
+        {
+          "claim": "OpenCode: Agents",
+          "sourceUrl": "https://opencode.ai/docs/agents/",
+          "checkedDate": "2026-12-11",
+          "state": "documented"
+        },
+        {
+          "claim": "OpenCode: Tools",
+          "sourceUrl": "https://opencode.ai/docs/tools/",
+          "checkedDate": "2026-12-11",
+          "state": "documented"
+        },
+        {
+          "claim": "OpenCode: Providers",
+          "sourceUrl": "https://opencode.ai/docs/providers/",
+          "checkedDate": "2026-12-11",
+          "state": "documented"
+        }
+      ],
+      "compatibility": {
+        "state": "unknown",
+        "testedAppVersions": [],
+        "platformVersions": [],
+        "note": "asaasinator_validation: not_tested"
+      }
+    },
+    {
+      "id": "github-copilot/copilot-free",
+      "offerId": "github-copilot:agent:copilot-free",
+      "kind": "agent",
+      "name": "GitHub Copilot Free",
+      "provider": "GitHub Copilot",
+      "channel": "agent",
+      "capabilities": {
+        "imageInput": {
+          "state": "unknown"
+        },
+        "videoInput": {
+          "state": "unknown"
+        },
+        "toolCalling": {
+          "state": "documented"
+        },
+        "structuredOutput": {
+          "state": "unknown"
+        },
+        "computerUseAdapter": {
+          "state": "unknown"
+        }
+      },
+      "access": {
+        "classification": "account",
+        "requiresAccount": true,
+        "requiresCredits": false,
+        "byok": false,
+        "developmentOnly": false,
+        "promotion": false,
+        "note": "Limited free plan"
+      },
+      "limits": [],
+      "contextWindow": null,
+      "modalities": {
+        "input": [],
+        "output": []
+      },
+      "provenance": [
+        {
+          "claim": "GitHub: Copilot plans",
+          "sourceUrl": "https://docs.github.com/en/copilot/get-started/plans",
+          "checkedDate": "2026-12-11",
+          "state": "documented"
+        },
+        {
+          "claim": "GitHub: Copilot billing and usage",
+          "sourceUrl": "https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing",
+          "checkedDate": "2026-12-11",
+          "state": "documented"
+        },
+        {
+          "claim": "GitHub: Copilot model availability",
+          "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models?lang=en",
+          "checkedDate": "2026-12-11",
+          "state": "documented"
+        },
+        {
+          "claim": "GitHub: Copilot agent mode",
+          "sourceUrl": "https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/use-copilot-agents/use-agent-mode",
+          "checkedDate": "2026-12-11",
+          "state": "documented"
+        }
+      ],
+      "compatibility": {
+        "state": "unknown",
+        "testedAppVersions": [],
+        "platformVersions": [],
+        "note": "asaasinator_validation: not_tested"
+      }
+    },
+    {
+      "id": "nvidia-build/nv-build",
+      "offerId": "nvidia-build:client:nv-build",
+      "kind": "client",
+      "name": "NVIDIA Build",
+      "provider": "NVIDIA Build",
+      "channel": "client",
+      "capabilities": {
+        "imageInput": {
+          "state": "unknown"
+        },
+        "videoInput": {
+          "state": "unknown"
+        },
+        "toolCalling": {
+          "state": "unknown"
+        },
+        "structuredOutput": {
+          "state": "unknown"
+        },
+        "computerUseAdapter": {
+          "state": "unknown"
+        }
+      },
+      "access": {
+        "classification": "development-only",
+        "requiresAccount": true,
+        "requiresCredits": false,
+        "byok": false,
+        "developmentOnly": true,
+        "promotion": false,
+        "note": "Free for trial and development"
+      },
+      "limits": [],
+      "contextWindow": null,
+      "modalities": {
+        "input": [],
+        "output": []
+      },
+      "provenance": [
+        {
+          "claim": "NVIDIA Build: Models",
+          "sourceUrl": "https://build.nvidia.com/models",
+          "checkedDate": "2026-12-11",
+          "state": "documented"
+        },
+        {
+          "claim": "NVIDIA Build: Vision",
+          "sourceUrl": "https://build.nvidia.com/models?label=vision",
+          "checkedDate": "2026-12-11",
+          "state": "documented"
+        },
+        {
+          "claim": "NVIDIA NIM: Developer Program FAQ",
+          "sourceUrl": "https://docs.api.nvidia.com/nim/docs/product",
+          "checkedDate": "2026-12-11",
+          "state": "documented"
+        }
+      ],
+      "compatibility": {
+        "state": "unknown",
+        "testedAppVersions": [],
+        "platformVersions": [],
+        "note": "asaasinator_validation: not_tested"
+      }
+    },
+    {
+      "id": "opencode-zen-console/zen-catalog",
+      "offerId": "opencode-zen-console:client:zen-catalog",
+      "kind": "client",
+      "name": "OpenCode Zen / Console",
+      "provider": "OpenCode Zen / Console",
+      "channel": "client",
+      "capabilities": {
+        "imageInput": {
+          "state": "unknown"
+        },
+        "videoInput": {
+          "state": "unknown"
+        },
+        "toolCalling": {
+          "state": "unknown"
+        },
+        "structuredOutput": {
+          "state": "unknown"
+        },
+        "computerUseAdapter": {
+          "state": "unknown"
+        }
+      },
+      "access": {
+        "classification": "limited-promotion",
+        "requiresAccount": true,
+        "requiresCredits": false,
+        "byok": false,
+        "developmentOnly": false,
+        "promotion": true,
+        "note": "Temporarily free in OpenCode"
+      },
+      "limits": [],
+      "contextWindow": null,
+      "modalities": {
+        "input": [],
+        "output": []
+      },
+      "provenance": [
+        {
+          "claim": "OpenCode: Zen / Console models",
+          "sourceUrl": "https://opencode.ai/docs/en/zen/",
+          "checkedDate": "2026-12-11",
+          "state": "documented"
+        }
+      ],
+      "compatibility": {
+        "state": "unknown",
+        "testedAppVersions": [],
+        "platformVersions": [],
+        "note": "asaasinator_validation: not_tested"
+      }
+    },
+    {
+      "id": "openrouter/openrouter-free",
+      "offerId": "openrouter:api:openrouter-free",
+      "kind": "client",
+      "name": "OpenRouter Free Models Router",
+      "provider": "OpenRouter",
+      "channel": "api",
+      "capabilities": {
+        "imageInput": {
+          "state": "unknown"
+        },
+        "videoInput": {
+          "state": "unknown"
+        },
+        "toolCalling": {
+          "state": "unknown"
+        },
+        "structuredOutput": {
+          "state": "unknown"
+        },
+        "computerUseAdapter": {
+          "state": "unknown"
+        }
+      },
+      "access": {
+        "classification": "account",
+        "requiresAccount": true,
+        "requiresCredits": false,
+        "byok": false,
+        "developmentOnly": false,
+        "promotion": false,
+        "note": "Free with a quota"
+      },
+      "limits": [
+        {
+          "kind": "rate",
+          "value": null,
+          "unit": "requests",
+          "note": "Free with a quota - see the provider limits."
+        }
+      ],
+      "contextWindow": null,
+      "modalities": {
+        "input": [],
+        "output": []
+      },
+      "provenance": [
+        {
+          "claim": "OpenRouter: Free Models Router",
+          "sourceUrl": "https://openrouter.ai/docs/guides/routing/routers/free-router",
+          "checkedDate": "2026-12-11",
+          "state": "documented"
+        },
+        {
+          "claim": "OpenRouter: Free rate limits",
+          "sourceUrl": "https://openrouter.ai/docs/api_reference/limits",
+          "checkedDate": "2026-12-11",
+          "state": "documented"
+        }
+      ],
+      "compatibility": {
+        "state": "unknown",
+        "testedAppVersions": [],
+        "platformVersions": [],
+        "note": "asaasinator_validation: not_tested"
+      }
+    },
+    {
+      "id": "nvidia-build/nemotron-vl-nvidia",
+      "offerId": "nvidia-build:api:nemotron-vl-nvidia",
+      "kind": "model",
+      "name": "Nemotron 3.5 Super VL",
+      "provider": "NVIDIA Build",
+      "channel": "api",
+      "capabilities": {
+        "imageInput": {
+          "state": "documented"
+        },
+        "videoInput": {
+          "state": "documented"
+        },
+        "toolCalling": {
+          "state": "documented"
+        },
+        "structuredOutput": {
+          "state": "documented"
+        },
+        "computerUseAdapter": {
+          "state": "unknown"
+        }
+      },
+      "access": {
+        "classification": "development-only",
+        "requiresAccount": true,
+        "requiresCredits": false,
+        "byok": false,
+        "developmentOnly": true,
+        "promotion": false,
+        "note": "Free for trial and development"
+      },
+      "limits": [],
+      "contextWindow": null,
+      "modalities": {
+        "input": [
+          "image",
+          "text",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "provenance": [
+        {
+          "claim": "NVIDIA Build: Nemotron 3.5 Super VL",
+          "sourceUrl": "https://build.nvidia.com/nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "checkedDate": "2026-12-11",
+          "state": "documented"
+        },
+        {
+          "claim": "NVIDIA NIM: Developer Program FAQ",
+          "sourceUrl": "https://docs.api.nvidia.com/nim/docs/product",
+          "checkedDate": "2026-12-11",
+          "state": "documented"
+        }
+      ],
+      "compatibility": {
+        "state": "unknown",
+        "testedAppVersions": [],
+        "platformVersions": [],
+        "note": "asaasinator_validation: not_tested"
+      }
+    },
+    {
+      "id": "openrouter/nemotron-vl-openrouter",
+      "offerId": "openrouter:api:nemotron-vl-openrouter",
+      "kind": "model",
+      "name": "Nemotron 3.5 Super VL",
+      "provider": "OpenRouter",
+      "channel": "api",
+      "capabilities": {
+        "imageInput": {
+          "state": "documented"
+        },
+        "videoInput": {
+          "state": "documented"
+        },
+        "toolCalling": {
+          "state": "documented"
+        },
+        "structuredOutput": {
+          "state": "documented"
+        },
+        "computerUseAdapter": {
+          "state": "unknown"
+        }
+      },
+      "access": {
+        "classification": "account",
+        "requiresAccount": true,
+        "requiresCredits": false,
+        "byok": false,
+        "developmentOnly": false,
+        "promotion": false,
+        "note": "Free with a quota"
+      },
+      "limits": [
+        {
+          "kind": "context",
+          "value": 1000000,
+          "unit": "tokens"
+        },
+        {
+          "kind": "rate",
+          "value": null,
+          "unit": "requests",
+          "note": "Free with a quota - see the provider limits."
+        }
+      ],
+      "contextWindow": 1000000,
+      "modalities": {
+        "input": [
+          "image",
+          "text",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "provenance": [
+        {
+          "claim": "OpenRouter: Nemotron 3.5 Super VL (free)",
+          "sourceUrl": "https://openrouter.ai/nvidia/nemotron-3.5-super-vl:free",
+          "checkedDate": "2026-12-11",
+          "state": "documented"
+        },
+        {
+          "claim": "OpenRouter: Live models metadata",
+          "sourceUrl": "https://openrouter.ai/api/v1/models",
+          "checkedDate": "2026-12-11",
+          "state": "documented"
+        },
+        {
+          "claim": "OpenRouter: Free rate limits",
+          "sourceUrl": "https://openrouter.ai/docs/api_reference/limits",
+          "checkedDate": "2026-12-11",
+          "state": "documented"
+        }
+      ],
+      "compatibility": {
+        "state": "unknown",
+        "testedAppVersions": [],
+        "platformVersions": [],
+        "note": "asaasinator_validation: not_tested"
+      }
+    },
+    {
+      "id": "opencode-zen-console/nemotron-vl-opencode",
+      "offerId": "opencode-zen-console:api:nemotron-vl-opencode",
+      "kind": "model",
+      "name": "Nemotron 3.5 Super VL",
+      "provider": "OpenCode Zen / Console",
+      "channel": "api",
+      "capabilities": {
+        "imageInput": {
+          "state": "documented"
+        },
+        "videoInput": {
+          "state": "unknown"
+        },
+        "toolCalling": {
+          "state": "documented"
+        },
+        "structuredOutput": {
+          "state": "unknown"
+        },
+        "computerUseAdapter": {
+          "state": "unknown"
+        }
+      },
+      "access": {
+        "classification": "limited-promotion",
+        "requiresAccount": true,
+        "requiresCredits": false,
+        "byok": false,
+        "developmentOnly": false,
+        "promotion": true,
+        "note": "Temporarily free in OpenCode"
+      },
+      "limits": [
+        {
+          "kind": "context",
+          "value": 1048576,
+          "unit": "tokens"
+        }
+      ],
+      "contextWindow": 1048576,
+      "modalities": {
+        "input": [
+          "image",
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "provenance": [
+        {
+          "claim": "OpenCode: Zen / Console models",
+          "sourceUrl": "https://opencode.ai/docs/en/zen/",
+          "checkedDate": "2026-12-11",
+          "state": "documented"
+        },
+        {
+          "claim": "Models.dev: Live metadata",
+          "sourceUrl": "https://models.dev/api.json",
+          "checkedDate": "2026-12-11",
+          "state": "documented"
+        }
+      ],
+      "compatibility": {
+        "state": "unknown",
+        "testedAppVersions": [],
+        "platformVersions": [],
+        "note": "asaasinator_validation: not_tested"
+      }
+    },
+    {
+      "id": "opencode-zen-console/subq-opencode",
+      "offerId": "opencode-zen-console:api:subq-opencode",
+      "kind": "model",
+      "name": "SubQ Savant 1.4",
+      "provider": "OpenCode Zen / Console",
+      "channel": "api",
+      "capabilities": {
+        "imageInput": {
+          "state": "documented"
+        },
+        "videoInput": {
+          "state": "unknown"
+        },
+        "toolCalling": {
+          "state": "documented"
+        },
+        "structuredOutput": {
+          "state": "documented"
+        },
+        "computerUseAdapter": {
+          "state": "unknown"
+        }
+      },
+      "access": {
+        "classification": "limited-promotion",
+        "requiresAccount": true,
+        "requiresCredits": false,
+        "byok": false,
+        "developmentOnly": false,
+        "promotion": true,
+        "note": "Temporarily free in OpenCode"
+      },
+      "limits": [
+        {
+          "kind": "context",
+          "value": 4194304,
+          "unit": "tokens"
+        }
+      ],
+      "contextWindow": 4194304,
+      "modalities": {
+        "input": [
+          "image",
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "provenance": [
+        {
+          "claim": "OpenCode: Zen / Console models",
+          "sourceUrl": "https://opencode.ai/docs/en/zen/",
+          "checkedDate": "2026-12-11",
+          "state": "documented"
+        },
+        {
+          "claim": "Models.dev: Live metadata",
+          "sourceUrl": "https://models.dev/api.json",
+          "checkedDate": "2026-12-11",
+          "state": "documented"
+        }
+      ],
+      "compatibility": {
+        "state": "unknown",
+        "testedAppVersions": [],
+        "platformVersions": [],
+        "note": "asaasinator_validation: not_tested"
+      }
+    },
+    {
+      "id": "openrouter/omni-openrouter",
+      "offerId": "openrouter:api:omni-openrouter",
+      "kind": "model",
+      "name": "Nemotron 3 Nano Omni",
+      "provider": "OpenRouter",
+      "channel": "api",
+      "capabilities": {
+        "imageInput": {
+          "state": "documented"
+        },
+        "videoInput": {
+          "state": "documented"
+        },
+        "toolCalling": {
+          "state": "documented"
+        },
+        "structuredOutput": {
+          "state": "unknown"
+        },
+        "computerUseAdapter": {
+          "state": "unknown"
+        }
+      },
+      "access": {
+        "classification": "account",
+        "requiresAccount": true,
+        "requiresCredits": false,
+        "byok": false,
+        "developmentOnly": false,
+        "promotion": false,
+        "note": "Free with a quota"
+      },
+      "limits": [
+        {
+          "kind": "context",
+          "value": 256000,
+          "unit": "tokens"
+        },
+        {
+          "kind": "rate",
+          "value": null,
+          "unit": "requests",
+          "note": "Free with a quota - see the provider limits."
+        }
+      ],
+      "contextWindow": 256000,
+      "modalities": {
+        "input": [
+          "audio",
+          "image",
+          "text",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "provenance": [
+        {
+          "claim": "OpenRouter: Live models metadata",
+          "sourceUrl": "https://openrouter.ai/api/v1/models",
+          "checkedDate": "2026-12-11",
+          "state": "documented"
+        },
+        {
+          "claim": "OpenRouter: Free rate limits",
+          "sourceUrl": "https://openrouter.ai/docs/api_reference/limits",
+          "checkedDate": "2026-12-11",
+          "state": "documented"
+        }
+      ],
+      "compatibility": {
+        "state": "unknown",
+        "testedAppVersions": [],
+        "platformVersions": [],
+        "note": "asaasinator_validation: not_tested"
+      }
+    },
+    {
+      "id": "anthropic-api/claude-desktop-adapter",
+      "offerId": "anthropic-api:adapter:claude-desktop-adapter",
+      "kind": "adapter",
+      "name": "Claude Sonnet 4.6 + Anthropic Computer Use",
+      "provider": "Anthropic API",
+      "channel": "adapter",
+      "capabilities": {
+        "imageInput": {
+          "state": "unknown"
+        },
+        "videoInput": {
+          "state": "unknown"
+        },
+        "toolCalling": {
+          "state": "unknown"
+        },
+        "structuredOutput": {
+          "state": "unknown"
+        },
+        "computerUseAdapter": {
+          "state": "documented"
+        }
+      },
+      "access": {
+        "classification": "account",
+        "requiresAccount": true,
+        "requiresCredits": false,
+        "byok": false,
+        "developmentOnly": false,
+        "promotion": false,
+        "note": "Free access not verified"
+      },
+      "limits": [],
+      "contextWindow": null,
+      "modalities": {
+        "input": [],
+        "output": []
+      },
+      "provenance": [
+        {
+          "claim": "Anthropic: Claude computer use",
+          "sourceUrl": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool",
+          "checkedDate": "2026-12-11",
+          "state": "documented"
+        }
+      ],
+      "compatibility": {
+        "state": "unknown",
+        "testedAppVersions": [],
+        "platformVersions": [],
+        "note": "asaasinator_validation: not_tested"
+      }
+    },
+    {
+      "id": "openai-api/openai-gui-adapter",
+      "offerId": "openai-api:adapter:openai-gui-adapter",
+      "kind": "adapter",
+      "name": "GPT-6 Astra + OpenAI Computer Use",
+      "provider": "OpenAI API",
+      "channel": "adapter",
+      "capabilities": {
+        "imageInput": {
+          "state": "unknown"
+        },
+        "videoInput": {
+          "state": "unknown"
+        },
+        "toolCalling": {
+          "state": "unknown"
+        },
+        "structuredOutput": {
+          "state": "unknown"
+        },
+        "computerUseAdapter": {
+          "state": "documented"
+        }
+      },
+      "access": {
+        "classification": "account",
+        "requiresAccount": true,
+        "requiresCredits": false,
+        "byok": false,
+        "developmentOnly": false,
+        "promotion": false,
+        "note": "Free access not verified"
+      },
+      "limits": [],
+      "contextWindow": null,
+      "modalities": {
+        "input": [],
+        "output": []
+      },
+      "provenance": [
+        {
+          "claim": "OpenAI: Computer use",
+          "sourceUrl": "https://developers.openai.com/api/docs/guides/tools-computer-use",
+          "checkedDate": "2026-12-11",
+          "state": "documented"
+        }
+      ],
+      "compatibility": {
+        "state": "unknown",
+        "testedAppVersions": [],
+        "platformVersions": [],
+        "note": "asaasinator_validation: not_tested"
+      }
+    }
+  ]
+}

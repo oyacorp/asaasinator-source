@@ -1,0 +1,4 @@
+function mount(ctx){var r=ctx.container.querySelector&&ctx.container.querySelector('#app-root')||ctx.container,i=r.querySelector('#info'),m=r.querySelector('#msg');
+ctx.post('sysCall',{op:'diskInfo'}).then(function(x){i.textContent=x&&x.success?JSON.stringify(x.data,null,2):x.error;});
+r.querySelector('#bak').addEventListener('click',function(){ctx.post('sysCall',{op:'backupCreate'}).then(function(x){m.textContent=x&&x.success===false?x.error:'Backup created';});});
+r.querySelector('#rst').addEventListener('click',function(){if(window.confirm('Restore workspace from latest backup?'))ctx.post('sysCall',{op:'backupRestore'}).then(function(x){m.textContent=x&&x.success===false?x.error:'Restored';});});}

@@ -1,0 +1,46 @@
+#!/bin/sh
+# Runs in the binary stage with the current directory set to binary/.
+#
+# The installer media's apt index must match its pool exactly - including the
+# offline dependency closure (target kernel, EFI GRUB, libbrotli1, ...) - or
+# apt rejects the CD source (Release checksum mismatch / invalid Release) or
+# cannot resolve a package. Regenerate Packages, Packages.gz and Release from
+# the final pool.
+#
+# The Release metadata is set explicitly: inheriting it from an existing file
+# is not reliable (a previous truncated Release loses Suite/Codename/...),
+# and cdrom-detect refuses a Release without them. Never redirect into
+# Release directly - write next to it and rename.
+set -eu
+if [ -d dists/trixie/main/binary-amd64 ] && [ -d pool ]; then
+  # The closure is staged into pool/main/aios-extra, but the live pool already
+  # carries some of the same debs (kernel, grub, ...). Drop byte-identical
+  # duplicates so the Packages index has exactly one entry per package file.
+  if [ -d pool/main/aios-extra ]; then
+    for f in pool/main/aios-extra/*.deb; do
+      [ -f "$f" ] || continue
+      b="$(basename "$f")"
+      other="$(find pool -path pool/main/aios-extra -prune -o -name "$b" -print | head -n 1)"
+      if [ -n "$other" ] && cmp -s "$f" "$other"; then
+        rm -f "$f"
+      fi
+    done
+  fi
+  apt-ftparchive packages pool > dists/trixie/main/binary-amd64/Packages
+  gzip -9c dists/trixie/main/binary-amd64/Packages > dists/trixie/main/binary-amd64/Packages.gz
+  (
+    cd dists/trixie
+    apt-ftparchive \
+      -o APT::FTPArchive::Release::Origin=aSaaSinator \
+      -o APT::FTPArchive::Release::Label="aSaaSinator AI/OS" \
+      -o APT::FTPArchive::Release::Suite=trixie \
+      -o APT::FTPArchive::Release::Codename=trixie \
+      -o APT::FTPArchive::Release::Version=13 \
+      -o APT::FTPArchive::Release::Architectures=amd64 \
+      -o APT::FTPArchive::Release::Components=main \
+      -o APT::FTPArchive::Release::Description="aSaaSinator AI/OS installer media" \
+      release . > Release.new
+    mv Release.new Release
+  )
+  echo "[aios] reindexed installer media: $(grep -c '^Package:' dists/trixie/main/binary-amd64/Packages) packages"
+fi
