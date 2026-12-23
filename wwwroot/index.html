@@ -163,6 +163,12 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
   button.ghost{border:1px solid var(--border);background:var(--panel-2);color:var(--text);border-radius:9px;padding:8px 11px;cursor:pointer;font:600 12px var(--font)}
   button.ghost:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
   button.ghost:disabled{opacity:.45;cursor:not-allowed}
+  /* The Hit List is always a dark surface and overrides --text to near-white,
+     while a light theme's --panel-2 stays light: the limited-mode Retry button
+     ended up near-white on near-white in the default theme. Give ghost buttons
+     on that surface their own dark-surface colors instead of theme panel colors. */
+  #hitlistLayer button.ghost{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.28);color:#f3f7ff}
+  #hitlistLayer button.ghost:hover:not(:disabled){background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.45);color:#fff}
   .theme-switch{display:flex;flex-wrap:wrap;gap:5px}
   .theme-switch button{flex:1;padding:7px 3px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--muted);cursor:pointer;font:600 11px var(--font)}
   .theme-switch button.active{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}

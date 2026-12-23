@@ -142,3 +142,124 @@ case ":$PATH:" in
     ;;
 esac
 echo "Uninstall with: ./uninstall.sh"
+
+# ---- Optional local model ------------------------------------------------
+# aSaaSinator works without a local model (Settings -> Local model says the
+# same). This offer runs only after the app install above has fully succeeded;
+# declining, cancelling or failing it never changes that result.
+OLLAMA_MODEL="qwen2.5:0.5b"   # keep in sync with OllamaService.DefaultModel
+
+format_bytes() {
+  awk -v b="$1" 'BEGIN{
+    if (b >= 1000000000) printf "%.1f GB", b/1000000000;
+    else if (b >= 1000000) printf "%.0f MB", b/1000000;
+    else printf "%d bytes", b;
+  }'
+}
+
+# Verified model download size: the public Ollama registry manifest, summing
+# only the layers array (same rule as OllamaService.GetModelSizeAsync). Prints
+# nothing and fails when the size cannot be verified - then no download is
+# offered, so the user is never asked to download an unknown amount.
+ollama_model_size() {
+  local name tag manifest layers total
+  name="${OLLAMA_MODEL%%:*}"
+  tag="${OLLAMA_MODEL#*:}"
+  [ "$tag" = "$OLLAMA_MODEL" ] && tag="latest"
+  manifest="$(curl -fsSL --max-time 20 "https://registry.ollama.ai/v2/library/${name}/manifests/${tag}" 2>/dev/null)" || return 1
+  layers="$(printf '%s' "$manifest" | grep -o '"layers":\[[^]]*\]' || true)"
+  [ -n "$layers" ] || return 1
+  total="$(printf '%s' "$layers" | grep -oE '"size"[[:space:]]*:[[:space:]]*[0-9]+' | grep -oE '[0-9]+$' \
+    | awk '{s+=$1} END{printf "%.0f", s}')"
+  [ -n "$total" ] && [ "$total" -gt 0 ] || return 1
+  printf '%s' "$total"
+}
+
+offer_local_model_setup() {
+  # Only the Debian/Linux package gets this offer; the app install stands on
+  # its own everywhere else too.
+  [ "$(uname -s)" = "Linux" ] || return 0
+  if [ ! -t 0 ]; then
+    echo "Local model (optional): run install.sh from a terminal to be offered Ollama + ${OLLAMA_MODEL}, or set it up later in Settings -> Local model."
+    return 0
+  fi
+  if ! command -v curl >/dev/null 2>&1; then
+    echo "[WARN] curl is missing; skipping the optional local-model setup. aSaaSinator is installed and works without it."
+    return 0
+  fi
+
+  local size
+  if ! size="$(ollama_model_size)"; then
+    echo "[WARN] Could not verify the download size of ${OLLAMA_MODEL}; skipping the optional local-model setup."
+    echo "       aSaaSinator is installed and works without it. Install Ollama from https://ollama.com and pull ${OLLAMA_MODEL} later, or use Settings -> Local model."
+    return 0
+  fi
+
+  local has_ollama=0 has_model=0
+  if command -v ollama >/dev/null 2>&1; then
+    has_ollama=1
+    if ollama list 2>/dev/null | awk 'NR>1{print $1}' | grep -qx "$OLLAMA_MODEL"; then
+      has_model=1
+    fi
+  fi
+
+  echo
+  if [ "$has_model" = 1 ]; then
+    echo "Local model: ${OLLAMA_MODEL} is already installed for Ollama. Select it in Settings -> Local model."
+    return 0
+  fi
+  echo "Optional local model setup"
+  echo "  Model tag: ${OLLAMA_MODEL}"
+  echo "  Model download: $(format_bytes "$size") ($size bytes)"
+  if [ "$has_ollama" = 0 ]; then
+    echo "  Ollama itself is not installed; the official installer from https://ollama.com will run first."
+  fi
+  echo "  aSaaSinator works without this; it can be set up later in Settings -> Local model."
+
+  local ans=""
+  read -r -p "Install Ollama (if missing) and download ${OLLAMA_MODEL} now? [y/N] " ans || ans=""
+  case "$ans" in
+    y|Y|yes|YES) ;;
+    *)
+      echo "Skipped. aSaaSinator is installed; set up a local model anytime in Settings -> Local model."
+      return 0
+      ;;
+  esac
+
+  # A cancel here must never look like a failed app install: keep the message
+  # reassuring and restore the previous INT handling afterwards.
+  local old_int rc=0
+  old_int="$(trap -p INT)"
+  trap 'echo; echo "[INFO] Local-model setup cancelled. aSaaSinator remains installed."' INT
+
+  if [ "$has_ollama" = 0 ]; then
+    echo "Installing Ollama (the official installer may ask for your sudo password)..."
+    curl -fsSL https://ollama.com/install.sh | sh || rc=$?
+  fi
+  if [ "$rc" = 0 ]; then
+    local i
+    for i in $(seq 1 30); do
+      ollama list >/dev/null 2>&1 && break
+      sleep 1
+    done
+    if ! ollama list >/dev/null 2>&1; then
+      echo "[WARN] Ollama is installed but its service is not answering yet."
+      echo "       Start it (sudo systemctl start ollama), then run: ollama pull ${OLLAMA_MODEL}"
+    else
+      echo "Downloading ${OLLAMA_MODEL} ..."
+      ollama pull "$OLLAMA_MODEL" || rc=$?
+    fi
+  else
+    echo "[WARN] The Ollama installation did not complete."
+  fi
+
+  if [ -n "$old_int" ]; then eval "$old_int"; else trap - INT; fi
+  if [ "$rc" = 0 ]; then
+    echo "[OK] ${OLLAMA_MODEL} is ready. Select it in Settings -> Local model (aSaaSinator verifies it with one tiny request)."
+  else
+    echo "[WARN] Local-model setup stopped. aSaaSinator is still installed and works without it."
+  fi
+  return 0
+}
+
+offer_local_model_setup
